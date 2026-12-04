@@ -33,28 +33,15 @@ condstats 里各个 VelocityType 桶之间没有看出差异（同样活跃或�
 # 生成的读写代码里那个 `if (条件)` 分支对 MHWilds 文件永远进不去，字段值只可能是 C# 默认值
 # （0/false/null），不是"作者没用"，是"这个游戏版本的解析代码压根不会碰它"。
 #
-# 判据（tools/scan_version_excluded_fields.py，2026-09-17）：解析 vendor `EFX/*.cs` 里每个
-# 字段的 RszVersion/RszVersionExact 条件文本，还原生成器的拼接规则（单参数→`>= X`；双参数
-# 比较符→`运算符 X`；RszVersionExact→多个 `== X` 用 `||` 连；同一字段/EndAt 范围内的多个条件
-# 按生成器的嵌套 if 语义 `&&` 在一起），代入 `Version = EfxVersion.MHWilds` 求值。同一个
-# `EfxAttributeType` 有时有多个版本专属实现类（如 `TypeGpuMeshTrail` 的 V1/V2、
-# `TypeStrainRibbon` 的 V1/V2/V3），必须用 `mhws_attribute_types.json`（`EfxBridge types`
-# 实际按 MHWilds 解析出来的类名）核对候选字段所在的类是不是 MHWilds 真正用的那个，
-# 扫描脚本天然会把同一枚举名下所有历史实现类的字段都收进来，这一步筛掉了 2 个假阳性
-# （`TypeGpuMeshTrail.unkn3` 属于已被 V2 取代的旧类、`TypeStrainRibbon.unkn1_20_re8` 属于
-# 已被 V3 取代的 V2 类）。剩下 82 个字段里 72 个还能在全语料（9175 个可读文件）里查到实例
-# 并确认 `distinct==1`（恒为默认值，0 例外）；另外 10 个字段所在的 attribute 类型在这份语料
-# 里出现次数是 0（如 `TypeRibbonTrail`/`TypeNodeBillboard`/`PtUvSequence`），没有样本可核对，
-# 但结构性证据本身不依赖样本——读写代码进不去的分支不可能因为语料而有例外。
+# 判据：`tools/scan_version_excluded_fields.py` 解析 vendor `EFX/*.cs` 里每个字段的
+# RszVersion/RszVersionExact 条件，还原生成器的拼接规则，代入 `Version = EfxVersion.MHWilds`
+# 求值；同一个 `EfxAttributeType` 有多个版本实现类时，用 `mhws_attribute_types.json` 核对
+# MHWilds 实际用的是哪个类，剔除旧类的假阳性。2026-12-04 对 0.4 换上的新 vendor
+# （RE-MotionVfxStudio e5e286a）重跑，61 个字段、25 条假阳性。
+# 结构性证据不依赖语料样本——读写代码进不去的分支不会有例外。
 VERSION_EXCLUDED_FIELDS = {
     "ReeLib.Efx.Structs.Basic.EFXAttributeSpawn": {
         "LoopNumDmc5",
-        "UseSpawnFrameInt",
-        "re4_unkn0",
-        "re4_unkn1",
-        "re4_unkn2",
-        "re4_unkn3",
-        "re4_unkn4",
     },
     "ReeLib.Efx.Structs.Basic.EFXAttributeParentOptions": {
         "ParticleUseLocal_re7",
@@ -64,25 +51,26 @@ VERSION_EXCLUDED_FIELDS = {
     "ReeLib.Efx.Structs.Basic.EFXAttributeShaderSettings": {
         "LayerPositive",
         "toggle_re7",
-        "unkn19",
         "toggle_re4",
+        "toggle_dd2",
+        "dd2_unkn2",
         "re8_unkn3",
         "re8_unkn4",
         "re8_unkn5",
-        "unkn25",
-        "unkn26",
-        "unkn27",
-        "unkn28",
-        "unkn29",
+        "ParticleShadingRate",
+        "LightingShadingRate",
+        "ShadowShadingRate",
+        "ZPrepassShadingRate",
+        "StochasticShadingRate",
     },
     "ReeLib.Efx.Structs.Pt.EFXAttributePtBehavior": {
-        "varCount",
+        "PropertyNum",
     },
     "ReeLib.Efx.Structs.Pt.EFXAttributePtColliderAction": {
         "dd2_unkn2",
     },
     "ReeLib.Efx.Structs.Pt.EFXAttributePtCollision": {
-        "unkn13",
+        "ProjectionCorrectDistR",
         "LookNormalDirectionOffset",
         "DelayFrameCollision",
     },
@@ -104,7 +92,7 @@ VERSION_EXCLUDED_FIELDS = {
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeGpuBillboard": {
         "instanceCount",
         "unkn3",
-        "re4Ukn",
+        "BufferType",
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeMeshClip": {
         "mdfPropertyCount",
@@ -118,7 +106,7 @@ VERSION_EXCLUDED_FIELDS = {
         "materialIndices",
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeGpuMesh": {
-        "unkn3",
+        "BufferType",
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeGpuMeshTrailV2": {
         "unkn33",
@@ -133,23 +121,11 @@ VERSION_EXCLUDED_FIELDS = {
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeGpuPolygon": {
         "unkn1",
         "unkn2",
+        "BufferType",
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeRibbonLengthMaterial": {
         "dd2_unkn1",
         "Flags2",
-    },
-    "ReeLib.Efx.Structs.Main.EFXAttributeTypeRibbonChain": {
-        "unkn2_18",
-        "sb_unkn1",
-        "sb_unkn2",
-    },
-    "ReeLib.Efx.Structs.Main.EFXAttributeTypeRibbonFixEnd": {
-        "Flags2",
-    },
-    "ReeLib.Efx.Structs.Main.EFXAttributeTypeRibbonFollow": {
-        "unkn14_re2",
-        "unkn_re7",
-        "unkn_re7_2",
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeRibbonTrail": {
         "FlagsRe4",
@@ -160,28 +136,12 @@ VERSION_EXCLUDED_FIELDS = {
         "unkn2",
         "unkn3",
         "unkn4",
-        "re4_unkn5",
+        "BufferType",
         "UknDmc5",
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeGpuRibbonLength": {
         "unkn1",
-        "unkn_Re4",
-    },
-    "ReeLib.Efx.Structs.Main.EFXAttributeTypeStrainRibbonV3": {
-        "unkn8_0",
-        "unkn8_color1",
-        "unkn8_color2",
-        "unkn8_3",
-        "unkn8_4",
-        "unkn8_5",
-        "unkn8_6",
-    },
-    "ReeLib.Efx.Structs.Main.EFXAttributeTypeStrainRibbonMaterial": {
-        "unkn46",
-        "dd2Unkn",
-    },
-    "ReeLib.Efx.Structs.Main.EFXAttributeTypeStrainRibbonMaterialExpression": {
-        "unkn22",
+        "BufferType",
     },
 }
 
@@ -194,12 +154,11 @@ def _eq3(v): return v == 3
 def _eq0_or_3(v): return v == 0 or v == 3
 def _is_sphere_or_cylinder(v): return v == 1 or v == 2
 
-#: `EFXAttributeAttractor.Flags` 低 2 位是"吸引目标模式"枚举（0=默认/1=未知/2=世界系目标点/
-#: 3=锁定粒子生成点，见 mhws_field_labels.json 该字段的 `bits` 段说明），第 4 位（数值 8）
-#: 是形状系统总开关。这里的 `v` 是 `Flags` 整个字段的原始值，不是解出来的子段值，
-#: 直接按位运算取子段——跟 `_mode_getter()` 读回来的是同一个原始 int。
-def _attract_target_is_world(v): return (v & 3) in (1, 2)  # 模式1未知，保守不隐藏
-def _shape_system_active(v): return (v & 8) != 0
+#: `EFXAttributeAttractor.Flags`（REasy 位名）：位 0–1 attractPosType（0 Offset / 1 Joint /
+#: 2 World / 3 SpawnPos），位 3–4 attractShapeType（0 = 不用形状）。`v` 是 `Flags` 的原始值，
+#: 直接按位取子段。Joint 模式没实测过，保守显示 AttractPosition。
+def _attract_target_is_world(v): return (v & 3) in (1, 2)
+def _attract_shape_active(v): return (v & 24) != 0
 
 
 FIELD_VISIBILITY = {
@@ -215,19 +174,19 @@ FIELD_VISIBILITY = {
         "Size":             ("VelocityType", _eq1),
         "Spread":           ("VelocityType", _eq3),
     },
-    # EmitterShape3D：`RangeDivideNum`/`RangeDivideAxis`（等分数量/等分坐标轴）实机确认只有
+    # EmitterShape3D：`RangeDivideNum`/`DivideAxis`（等分数量/等分坐标轴）实机确认只有
     # ShapeType=0(Box) 用；`RangeDivideHorizontalNum`/`RangeDivideVerticalNum`（横/纵向等分
     # 数量）只有 ShapeType∈{1(Sphere),2(Cylinder)} 用（用户 2026-09-17 实机测试确认，三档形状
     # 互斥，没有交集）。
     #
-    # ⚠ `ScaleHorizontal`/`ScaleVertical` **故意不在这张表里**——之前这里按 §8.4 的 ShapeType
-    # 分桶加过"球+圆柱用 ScaleHorizontal、只有球用 ScaleVertical"两条规则，2026-09-17 用
+    # ⚠ `BoxScaleX`/`BoxScaleZ` **故意不在这张表里**——之前这里按 §8.4 的 ShapeType
+    # 分桶加过"球+圆柱用 BoxScaleX、只有球用 BoxScaleZ"两条规则，2026-09-17 用
     # `EfxBridge condstats EmitterShape3D ShapeType,UseExtension`（联合分桶）复核后发现是错的，
     # 已经撤掉：`UseExtension=false` 时两个字段确实都锁死在中性默认值上（Box/Cylinder 的
-    # ScaleVertical 恒为 `(1.0,0.0)`、Box 的 ScaleHorizontal 也恒为 `(1.0,0.0)`，无一例外），
-    # 但 **`UseExtension=true` 时 Box 的 ScaleHorizontal/ScaleVertical 都出现了大量非默认取值
+    # BoxScaleZ 恒为 `(1.0,0.0)`、Box 的 BoxScaleX 也恒为 `(1.0,0.0)`，无一例外），
+    # 但 **`UseExtension=true` 时 Box 的 BoxScaleX/BoxScaleZ 都出现了大量非默认取值
     # （distinct 11/8，非弧度常数，是 0~2 之间的小数——看着像缩放/锥度系数，不是角度）**，
-    # Cylinder 的 ScaleVertical 同样在 `UseExtension=true` 下出现 38 个非默认取值（同样是
+    # Cylinder 的 BoxScaleZ 同样在 `UseExtension=true` 下出现 38 个非默认取值（同样是
     # 0~1.5 一带的小数，不是 π 的倍数）。也就是说这两个字段被"按形状复用"了：球体上两者都是
     # 弧度角（已实机确认的锥面/补角模型），圆柱体上 Horizontal 仍是角度但 Vertical 变成别的
     # （疑似类似上一代 ES3D 的起止半径/锥度），立方体上两者都变成别的。真正决定"这个字段现在
@@ -242,29 +201,26 @@ FIELD_VISIBILITY = {
     # "存疑"布尔全语料仅 197 个非默认样本（188+5+4），但**这 197 个无一例外 ShapeType=2
     # (Cylinder)**——三个字段互相独立出现（没有两个同时为 true 的样本），但没有一个出现在
     # Box/Sphere 桶里。样本量小，先按 Cylinder-only 门控，字段本身的作用仍未知（不升级
-    # tooltip，只加门控）。这三个字段不受上面 ScaleHorizontal/ScaleVertical 那条撤回的影响——
+    # tooltip，只加门控）。这三个字段不受上面 BoxScaleX/BoxScaleZ 那条撤回的影响——
     # 它们的门控字段是 ShapeType（int），不是 UseExtension（bool），`_mode_getter()` 认得。
     "ReeLib.Efx.Structs.Transforms.EFXAttributeEmitterShape3D": {
         "RangeDivideNum":                       ("ShapeType", _eq0),
-        "RangeDivideAxis":                       ("ShapeType", _eq0),
+        "DivideAxis":                       ("ShapeType", _eq0),
         "RangeDivideHorizontalNum":              ("ShapeType", _is_sphere_or_cylinder),
         "RangeDivideVerticalNum":                ("ShapeType", _is_sphere_or_cylinder),
         "DivideEquidistant":                     ("ShapeType", _eq2),
         "DivideEquidistantCalcOuterCurveData":   ("ShapeType", _eq2),
         "DivideEquidistantRecalcEveryFrameData": ("ShapeType", _eq2),
     },
-    # Attractor：`Flags` 是好几个互不相关的子系统共用一个 uint 拼出来的（低 2 位一个目标点
-    # 模式枚举 + 独立的形状系统开关，中间夹着一个还没验证出效果的单比特），门控字段直接填
-    # "Flags" 自己，谓词按位取子段，不走标准的"整数相等"比较。用户 2026-09-17/18 实机测试：
-    # 模式=2 才会激活 AttractPositionWorld（模式=1 从没单独测出效果，保守不隐藏，模式=0/3
-    # 确认无效）；`Flags` 第 4 位（数值 8）不开，`ShapeRangeX/Y/Z`/`ShapeRotation` 这一整套
-    # 形状参数不生效。取值分布/分档细节见 mhws_field_labels.json 该字段的 `bits` 段。
+    # Attractor：门控字段是 `Flags` 自己，谓词按位取子段。用户 2026-09-17/18 实机测试：
+    # attractPosType=2（World）才用 AttractPosition，0/3 改它没有效果；形状类型为 0 时
+    # AttractShapeSize*/AttractShapeRotation 不生效。
     "ReeLib.Efx.Structs.Misc.EFXAttributeAttractor": {
-        "AttractPositionWorld": ("Flags", _attract_target_is_world),
-        "ShapeRangeX":          ("Flags", _shape_system_active),
-        "ShapeRangeY":          ("Flags", _shape_system_active),
-        "ShapeRangeZ":          ("Flags", _shape_system_active),
-        "ShapeRotation":        ("Flags", _shape_system_active),
+        "AttractPosition":      ("Flags", _attract_target_is_world),
+        "AttractShapeSizeX":    ("Flags", _attract_shape_active),
+        "AttractShapeSizeY":    ("Flags", _attract_shape_active),
+        "AttractShapeSizeZ":    ("Flags", _attract_shape_active),
+        "AttractShapeRotation": ("Flags", _attract_shape_active),
     },
 }
 
@@ -275,15 +231,11 @@ FIELD_VISIBILITY = {
 # 测试发现改任何值都测不出效果，判定是老游戏版本遗留、被同 attribute 的别的字段接管了功能。
 # 证据强度比结构性排除弱（"测不出效果"没法像条件求值一样穷举证明），所以单独放一张表，
 # 不跟 VERSION_EXCLUDED_FIELDS 混在一起——别把这两种证据的置信度混为一谈。
-BEHAVIORALLY_DEAD_FIELDS = {
-    # EFXAttributeAttractor.ForceResist：RE4/DD2 就有的老字段，MHWilds 下全语料 9175 个文件
-    # 1105 个 Attractor 实例里 1104 个恒为 0.0（唯一例外 0.2），用户实机测试改任意值无可见效果；
-    # 同一 attribute 的 MHWilds 专属字段 ForceResistWilds 已确认接管了阻尼/阻力的语义
-    # （2026-09-17，见 tools/vendor-patches/README.md #0006）。
-    "ReeLib.Efx.Structs.Misc.EFXAttributeAttractor": {
-        "ForceResist",
-    },
-}
+#
+# 旧版这里收过 Attractor 的旧名 `ForceResist`（实测改它没有效果）。按 REasy 它是
+# `ReversalForceScaleRandom`，只在粒子进入反推距离以内时起作用，测试特效没开反推距离，
+# 所以测不出来——不是废弃字段，已移出。表暂时为空，保留接口。
+BEHAVIORALLY_DEAD_FIELDS = {}
 
 
 def has_rules(attr_type) -> bool:

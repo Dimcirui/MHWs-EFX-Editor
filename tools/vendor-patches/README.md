@@ -1,3 +1,12 @@
+# vendor-patches（已退役）
+
+0.4 起 `vendor/RE-Engine-Lib` 不再是 submodule，是仓内副本，EFX 结构跟 RE-MotionVfxStudio 的
+`VfxStudio.Core/Formats/EFX/` 同步（字段名取 REasy / re4.exe 的引擎名）。下面 0002–0006 都已经
+在仓内副本里（`git apply --check -R` 全部通过），不用再 apply；以后改 vendor 直接改，规矩见
+CLAUDE.md 铁律 #2。补丁文件和下面的说明留作历史记录。
+
+---
+
 # vendor-patches
 
 `vendor/RE-Engine-Lib` 默认铁律是不改源码（铁律 #2）——发现的缺陷记 `KNOWN_UPSTREAM_ISSUES.md`，

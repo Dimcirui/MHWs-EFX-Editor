@@ -484,6 +484,14 @@ class EFX_RE_OT_export(Operator, ExportHelper):
         except io_tree.ExpressionNotationError as ex:
             self.report({"ERROR"}, str(ex))
             return {"CANCELLED"}
+        if not io_tree.has_current_field_schema(root_col):
+            dropped = io_tree.upgrade_exported_data(root_col, data)
+            msg = "这棵树是旧版插件导入的，已按新字段名导出"
+            if dropped:
+                msg += f"；以下旧字段找不到对应的新字段，值已丢弃：{', '.join(dropped[:12])}"
+                if len(dropped) > 12:
+                    msg += f" 等 {len(dropped)} 处"
+            self.report({"WARNING"}, msg)
         out_path, notice, fatal = _ensure_version_suffix(self.filepath, data)
         if fatal:
             # 补不出合法后缀：拒绝导出，别留一个注定读不回来的文件。

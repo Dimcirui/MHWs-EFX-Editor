@@ -5,10 +5,10 @@ efx_sim/behaviors/billboard3d.py —— `TypeBillboard3D`（面朝相机的片�
 字段（[ATTRIBUTE_TYPES.md](../../ATTRIBUTE_TYPES.md) `TypeBillboard3D`，TypeID 25）：
 
     Color / ColorRange   Color   打包成 `{"rgba": <uint32>}`，低字节是 R
-    SizeX / SizeY        Range   出生时的初始尺寸（米）
-    SizeScalar           Range   整体尺寸倍率
-    Rotation             Range   出生时的初始自转，**弧度**
-    Offset               Range   P0 不消费
+    SizeX / SizeY        {center, spread}   出生时的初始尺寸（米）
+    SizeScalar           {center, spread}   整体尺寸倍率
+    Rotation             {center, spread}   出生时的初始自转，**弧度**
+    Offset               {s, r}             P0 不消费
     ColorRate / Intensity / AlphaRate / EdgeBlendRange / Flags / ShadowType / …  P0 不消费
 
 它占全语料渲染主体的大头（3.39%，7 个 ribbon 变体加起来才 1.49%），所以 P0 只做它一个就
@@ -69,9 +69,9 @@ class TypeBillboard3D(Behavior):
         if f.i("Flags"):
             em.note("TypeBillboard3D.Flags=%d 未参与模拟（疑似混合类型，取值语义未确认）"
                     % f.i("Flags"))
-        if f.sr("Offset") != (0.0, 0.0):
+        if f.pair("Offset") != (0.0, 0.0):
             em.note("TypeBillboard3D.Offset 非 0，未参与模拟")
-        for key in ("ColorRate", "Intensity", "AlphaRate", "EdgeBlendRange"):
+        for key in ("ColorRate", "Intensity", "EdgeBlendRange", "AlphaRate"):
             if f.has(key):
                 em.note("TypeBillboard3D.%s 未参与模拟（P0 只画纯色片）" % key)
 

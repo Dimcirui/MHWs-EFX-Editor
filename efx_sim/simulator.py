@@ -41,7 +41,7 @@ from . import registry as _reg
 from . import rng as _rng
 from . import stages as _stages
 from .config import SimConfig
-from .shapes import FieldView
+from .shapes import FieldView, pair_shape as _pair_shape
 from .state import Particle, RenderItem, Vec3, ViewContext
 from .uvs_table import SimResources
 
@@ -103,125 +103,81 @@ class _ExprCurve(object):
 
 
 #: bit_name -> `(目标字段名, 子键)` 的每类型覆盖表。子键：`None`=整个标量字段；
-#: `"primary"`/`"secondary"`=只改 `{s,r}`/`{r,s}`/`{x,y}` 形状字段的主值/副值（主键按
-#: `_pick_primary_secondary_key()`——`{s,r}` 按 int/float 选 `r`/`s`，`{x,y}` 固定
-#: `x`=min=主值，同 `shapes.py::_primary_secondary()`/`FieldView.xy()` 的既有约定，不
-#: 重新发明）；`"X"`/`"Y"`/`"Z"`=只改向量字段的某一个分量。
+#: `"primary"`/`"secondary"`=只改成对数值的主值/副值（主键 = `shapes.pair_shape()` 的第一个
+#: 键）；`"X"`/`"Y"`/`"Z"`=只改向量字段的某一个分量。
 #:
-#: **"哪个字段"来自 vendor 源码本身**（"...Expression" 类的 `BitNameDict`/`BitNames`
-#: 用 `nameof()` 指向的本地字段，和 sibling 类的字段布局对照确认，不是猜）——bit_name
-#: 常常是语义化标签，不是字段名的机械变形（`appearLife` vs `AppearFrame`，见
-#: `EfxBasics.cs:169`）。**"主值还是副值"这一层是推断**：vendor 没有明说 `XxxRand`/
-#: `XxxRange` 变体一定对应副值，是从"单值字段 + 对应变体字段"这个命名规律反推的，
-#: 没有实机确认，标注来源方便以后复核。
+#: bit 名是 REasy 给的引擎名（`semantics/mhws_bit_names.json`），大多数就是宿主字段名，
+#: 不在表里的走 fallback（首字母大写）。表里只收名字对不上的：`XxxRange` 是同一字段的副值，
+#: `DirectionX` 是 `DirectionVectorX`，`OffsetX` 是 `Offset` 的一个分量，依此类推。
 _EXPR_FIELD_OVERRIDES = {
-    # EfxBasics.cs:158 LifeExpression：bit 1/2/3 有名字（4/5/6 的 XxxRand 变体不在 vendor
-    # 的 BitNameDict 里，目前必然是空 bit_name，不会走到这里，收进表只是保持完整）。
-    ("Life", "appearLife"): ("AppearFrame", "primary"),
-    ("Life", "keepLife"): ("KeepFrame", "primary"),
-    ("Life", "vanishLife"): ("VanishFrame", "primary"),
-    ("Life", "appearLifeRand"): ("AppearFrame", "secondary"),
-    ("Life", "keepLifeRand"): ("KeepFrame", "secondary"),
-    ("Life", "vanishLifeRand"): ("VanishFrame", "secondary"),
+    ("Life", "Appear"): ("AppearFrame", "primary"),
+    ("Life", "Keep"): ("KeepFrame", "primary"),
+    ("Life", "Vanish"): ("VanishFrame", "primary"),
+    ("Life", "AppearRange"): ("AppearFrame", "secondary"),
+    ("Life", "KeepRange"): ("KeepFrame", "secondary"),
+    ("Life", "VanishRange"): ("VanishFrame", "secondary"),
 
-    # EfxBasics.cs:72 SpawnExpression：spawnNum/intervalFrame/emitterDelayFrame 直接对应
-    # 同名 `Int2` 字段（主值=x=min）；*Range 变体在 `EFXAttributeSpawn` 上没有独立字段，
-    # 推断是同一个 Int2 的 y（max）分量。`speed` 在 `EFXAttributeSpawn` 上没有任何对应
-    # 字段，不收进表——按"找不到字段"处理，不瞎猜它到底想改什么。
-    ("Spawn", "spawnNum"): ("SpawnNum", "primary"),
-    ("Spawn", "spawnNumRange"): ("SpawnNum", "secondary"),
-    ("Spawn", "intervalFrame"): ("IntervalFrame", "primary"),
-    ("Spawn", "intervalFrameRange"): ("IntervalFrame", "secondary"),
-    ("Spawn", "emitterDelayFrame"): ("EmitterDelayFrame", "primary"),
-    ("Spawn", "emitterDelayFrameRange"): ("EmitterDelayFrame", "secondary"),
+    ("Spawn", "SpawnNum"): ("SpawnNum", "primary"),
+    ("Spawn", "SpawnNumRange"): ("SpawnNum", "secondary"),
+    ("Spawn", "IntervalFrame"): ("IntervalFrame", "primary"),
+    ("Spawn", "IntervalFrameRange"): ("IntervalFrame", "secondary"),
+    ("Spawn", "EmitterDelayFrame"): ("EmitterDelayFrame", "primary"),
+    ("Spawn", "EmitterDelayFrameRange"): ("EmitterDelayFrame", "secondary"),
 
-    # EfxTransform.cs:118 Transform3DExpression：9 个 bit 分别对应 LocalPosition/
-    # LocalRotation/LocalScale 三个 Vector3 各自的 X/Y/Z 分量。⚠ **`Transform3D` 目前
-    # 不是 efx_sim 里已注册的 behavior**（`efx_sim/behaviors/` 没有 transform3d.py），
-    # 这张表能把 bit_name 定位到正确的字段+分量，但 `_resolve_expr_curves()` 仍会因为
-    # `em._views` 里没有 "Transform3D" 这个 view 而跳过——这是"这个属性本来就没被模拟"，
-    # 不是这张表的问题，见 sim_preview 报告里的说明。
-    ("Transform3D", "translationX"): ("LocalPosition", "X"),
-    ("Transform3D", "translationY"): ("LocalPosition", "Y"),
-    ("Transform3D", "translationZ"): ("LocalPosition", "Z"),
-    ("Transform3D", "rotationX"): ("LocalRotation", "X"),
-    ("Transform3D", "rotationY"): ("LocalRotation", "Y"),
-    ("Transform3D", "rotationZ"): ("LocalRotation", "Z"),
-    ("Transform3D", "scaleX"): ("LocalScale", "X"),
-    ("Transform3D", "scaleY"): ("LocalScale", "Y"),
-    ("Transform3D", "scaleZ"): ("LocalScale", "Z"),
+    ("Transform3D", "LocalPositionX"): ("LocalPosition", "X"),
+    ("Transform3D", "LocalPositionY"): ("LocalPosition", "Y"),
+    ("Transform3D", "LocalPositionZ"): ("LocalPosition", "Z"),
+    ("Transform3D", "LocalRotationX"): ("LocalRotation", "X"),
+    ("Transform3D", "LocalRotationY"): ("LocalRotation", "Y"),
+    ("Transform3D", "LocalRotationZ"): ("LocalRotation", "Z"),
+    ("Transform3D", "LocalScaleX"): ("LocalScale", "X"),
+    ("Transform3D", "LocalScaleY"): ("LocalScale", "Y"),
+    ("Transform3D", "LocalScaleZ"): ("LocalScale", "Z"),
 
-    # EfxVelocity.cs:133 Velocity3DExpression：19 位里 vendor 的 `BitNameDict` 只给 8 位
-    # 起了名，其余是 `unkn3`~`unkn19`（反射表 `semantics/mhws_bit_names.json` 按声明顺序
-    # 补齐的占位名）。**占位名一个都不进表**——`unkn5`(bit4，全语料 198 次)、
-    # `unkn6`(bit5，75 次)、`unkn3`(bit2，34 次) 都是真被作者用过的，但 vendor 自己都没认出
-    # 它们指哪个字段，猜一个进来只会让预览拿错字段算出一条看着合理的假曲线（不把猜测当事实）。
-    # 定位不到的曲线走 `_resolve_expr_target()` 返回 None 那条路，由调用方 note 出来。
-    #
-    # `speed`/`speedRand` -> `Speed` 没有歧义：`EFXAttributeVelocity3D` 上只有一个 `Speed`。
-    # ⚠ `velocity{X,Y,Z}` 落到 `DirectionVector{X,Y,Z}` **比上面两条弱一档**，靠的是字段
-    # **形状**而不是名字：带 `…Random` 变体的 bit 必须落在一个有主/副值的 `via.Range` 上，
-    # 而 `Velocity3D` 上唯一的"逐轴 Range 三元组"就是 `DirectionVectorX/Y/Z`
-    # （`Offset`/`Size` 是 `Vector3`，没有主副值可分）。4 个 Range × 主/副 = 正好 8 位，
-    # 和 vendor 起了名的 8 位严丝合缝。反证也一起记着：vendor 在 [13]~[15] 注释掉了
-    # `vectorX/Y/Z // direction?`，说明它怀疑还有第二组方向——真是那样的话这三条就错了，
-    # 复核时从这里查。
-    ("Velocity3D", "speed"): ("Speed", "primary"),
-    ("Velocity3D", "speedRand"): ("Speed", "secondary"),
-    ("Velocity3D", "velocityX"): ("DirectionVectorX", "primary"),
-    ("Velocity3D", "velocityXRandom"): ("DirectionVectorX", "secondary"),
-    ("Velocity3D", "velocityY"): ("DirectionVectorY", "primary"),
-    ("Velocity3D", "velocityYRandom"): ("DirectionVectorY", "secondary"),
-    ("Velocity3D", "velocityZ"): ("DirectionVectorZ", "primary"),
-    ("Velocity3D", "velocityZRandom"): ("DirectionVectorZ", "secondary"),
+    ("Velocity3D", "Speed"): ("Speed", "primary"),
+    ("Velocity3D", "SpeedRange"): ("Speed", "secondary"),
+    ("Velocity3D", "SpeedCoef"): ("SpeedCoef", "primary"),
+    ("Velocity3D", "SpeedCoefRange"): ("SpeedCoef", "secondary"),
+    ("Velocity3D", "Gravity"): ("GravityRate", "primary"),
+    ("Velocity3D", "GravityRange"): ("GravityRate", "secondary"),
+    ("Velocity3D", "DirectionX"): ("DirectionVectorX", "primary"),
+    ("Velocity3D", "DirectionXRange"): ("DirectionVectorX", "secondary"),
+    ("Velocity3D", "DirectionY"): ("DirectionVectorY", "primary"),
+    ("Velocity3D", "DirectionYRange"): ("DirectionVectorY", "secondary"),
+    ("Velocity3D", "DirectionZ"): ("DirectionVectorZ", "primary"),
+    ("Velocity3D", "DirectionZRange"): ("DirectionVectorZ", "secondary"),
+    ("Velocity3D", "OffsetX"): ("Offset", "X"),
+    ("Velocity3D", "OffsetY"): ("Offset", "Y"),
+    ("Velocity3D", "OffsetZ"): ("Offset", "Z"),
+    ("Velocity3D", "SizeX"): ("Size", "X"),
+    ("Velocity3D", "SizeY"): ("Size", "Y"),
+    ("Velocity3D", "SizeZ"): ("Size", "Z"),
 
-    # --- 以下是**推断**，不是 vendor 源码给的名字（上面全部是）。判据、正对照成绩和
-    # 被否掉的两条判据记在 docs/EXPRESSION_SEMANTICS.md 第 15 节，工具是
-    # `EfxBridge exprhostcorr` + `tools/infer_expression_bit_fields.py`。
-    #
-    # EfxMiscStructs.cs:460 NoiseExpression：`new BitSet(8)`，**没有 BitNameDict**，8 位
-    # 全是 `unkn1`~`unkn8`。本体 `EFXAttributeNoise` 恰好只有 4 个 `via.Range`，声明顺序
-    # LowFrequency / LowFrequencyWidth / HighFrequency / HighFrequencyWidth ——
-    # **8 位 = 4 字段 × 主/副值，没有多余候选**。三条独立线索一致：
-    # ① "偶数位=主值、奇数位=副值"这个形状在四个**有名字**的类型上都成立
-    #    （Life 6=3×2、Spawn 6=3×2、EmitterShape3D 6=3×2、Velocity3D 有名字的 8=4×2）；
-    # ② 全语料用量在每一对里都是偶数位 > 奇数位（320>161、320>152、261>142、181>80），
-    #    和 `speed`(1031) > `speedRand`(351) 同一个形状；
-    # ③ 真实文件对读：`11_guide_006.efx.5571972` 的 `[003] tubu_out` 置位的是 bit2/bit6、
-    #    assign 都是 Multiply、两条公式都是 `1 - SmoothStep(30, 90, TIMER)` —— 按这张表读就是
-    #    "把低频和高频的**振幅**（Width）在第 30~90 帧之间乘到 0"，噪声淡出的标准写法；
-    #    换成"bit2 = LowFrequency"则读成"把频率降到 0"（噪声变得无限慢而不是消失），讲不通。
-    # ⚠ 仍然是推断。现在**接上也不改变任何行为**——`efx_sim/behaviors/` 里没有 noise.py，
-    # `Noise` 不是注册过的 behavior，`em._views` 里没有它这条视图，曲线照样会被跳过并 note。
-    # 等真的实现 `Noise` 的那天，先拿实机确认这四对再让它生效。
-    ("Noise", "unkn1"): ("LowFrequency", "primary"),
-    ("Noise", "unkn2"): ("LowFrequency", "secondary"),
-    ("Noise", "unkn3"): ("LowFrequencyWidth", "primary"),
-    ("Noise", "unkn4"): ("LowFrequencyWidth", "secondary"),
-    ("Noise", "unkn5"): ("HighFrequency", "primary"),
-    ("Noise", "unkn6"): ("HighFrequency", "secondary"),
-    ("Noise", "unkn7"): ("HighFrequencyWidth", "primary"),
-    ("Noise", "unkn8"): ("HighFrequencyWidth", "secondary"),
+    ("Noise", "LowFrequency"): ("LowFrequency", "primary"),
+    ("Noise", "LowFrequencyRange"): ("LowFrequency", "secondary"),
+    ("Noise", "LowFrequencyWidth"): ("LowFrequencyWidth", "primary"),
+    ("Noise", "LowFrequencyWidthRange"): ("LowFrequencyWidth", "secondary"),
+    ("Noise", "HighFrequency"): ("HighFrequency", "primary"),
+    ("Noise", "HighFrequencyRange"): ("HighFrequency", "secondary"),
+    ("Noise", "HighFrequencyWidth"): ("HighFrequencyWidth", "primary"),
+    ("Noise", "HighFrequencyWidthRange"): ("HighFrequencyWidth", "secondary"),
+
+    ("Attractor", "AttractPositionX"): ("AttractPosition", "X"),
+    ("Attractor", "AttractPositionY"): ("AttractPosition", "Y"),
+    ("Attractor", "AttractPositionZ"): ("AttractPosition", "Z"),
+    ("Attractor", "AttractOffsetX"): ("AttractOffset", "X"),
+    ("Attractor", "AttractOffsetY"): ("AttractOffset", "Y"),
+    ("Attractor", "AttractOffsetZ"): ("AttractOffset", "Z"),
 }
 
 
 def _pick_primary_secondary_key(value, which):
-    """`{s,r}`/`{x,y}` 形状的 dict -> `which`（`"primary"`/`"secondary"`）对应的**键名**。
-
-    和 `shapes.py::_primary_secondary()` 同一套判据（镜像，不是重新发明）：`{s,r}` 两个
-    分量都是 int 时主键是 `r`，否则是 `s`；`{x,y}` 固定 `x` 是主值（`MIN_MAX_INT2_FIELDS`
-    的既有约定，见 `shapes.py::FieldView.xy()`）。查不出形状返回 `None`。
-    """
-    if "s" in value and "r" in value:
-        s, r = value["s"], value["r"]
-        is_ranged_int = (isinstance(s, int) and isinstance(r, int)
-                         and not isinstance(s, bool) and not isinstance(r, bool))
-        primary_key, secondary_key = ("r", "s") if is_ranged_int else ("s", "r")
-    elif "x" in value and "y" in value:
-        primary_key, secondary_key = "x", "y"
-    else:
+    """成对数值 dict -> `which`（`"primary"`/`"secondary"`）对应的**键名**，同
+    `shapes.pair_shape()`。不是成对数值返回 `None`。"""
+    shape = _pair_shape(value)
+    if shape is None:
         return None
-    return primary_key if which == "primary" else secondary_key
+    return shape[0] if which == "primary" else shape[1]
 
 
 def _is_plain_scalar(value):

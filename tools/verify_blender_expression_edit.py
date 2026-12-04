@@ -141,6 +141,40 @@ def _structural_no_op(attrs) -> int:
     return count
 
 
+def _clip_tangent_tolerant_diff(a_path: pathlib.Path, b_path: pathlib.Path) -> list:
+    """两份产物字节不同时的退路：dump 成 JSON 深比较，**只有** Clip 切线（路径里含
+    `tangents` / `interpolationData`）的 float 按 `rel_tol=1e-4` 判等，其余叶子必须完全
+    相等。返回不相等的路径（空 = 只差切线精度）。
+
+    Clip 曲线走 Blender 原生 fcurve，切线句柄按 float32 绝对坐标存，一去一回必有一次舍入
+    （`verify_blender_clip_fcurve.py` 模块文档，2026-09-19 用户确认接受）。这里不放宽别处：
+    公式常量掉精度正是这条门禁要抓的，容差不能盖到它。"""
+    import math
+
+    def walk(a, b, path, diffs):
+        if isinstance(a, dict) and isinstance(b, dict):
+            for key in a.keys() | b.keys():
+                if key not in a or key not in b:
+                    diffs.append(f"{path}.{key}: 只有一边有这个键")
+                else:
+                    walk(a[key], b[key], f"{path}.{key}", diffs)
+        elif isinstance(a, list) and isinstance(b, list):
+            if len(a) != len(b):
+                diffs.append(f"{path}: 长度 {len(a)} != {len(b)}")
+            else:
+                for i, (x, y) in enumerate(zip(a, b)):
+                    walk(x, y, f"{path}[{i}]", diffs)
+        elif (isinstance(a, float) or isinstance(b, float)) and (
+                ".tangents." in path or ".interpolationData[" in path):
+            if not math.isclose(float(a), float(b), rel_tol=1e-4, abs_tol=1e-6):
+                diffs.append(f"{path}: {a!r} != {b!r}")
+        elif a != b:
+            diffs.append(f"{path}: {a!r} != {b!r}")
+        return diffs
+
+    return walk(bridge.dump_efx(a_path), bridge.dump_efx(b_path), "$", [])
+
+
 def verify_sample(orig: pathlib.Path, workdir: pathlib.Path, report: Report,
                   kinds_seen: set) -> int:
     """返回这个样本里过了多少条公式（给"一条都没有就报错"用）。`kinds_seen` 收集样本
@@ -190,11 +224,14 @@ def verify_sample(orig: pathlib.Path, workdir: pathlib.Path, report: Report,
     bridge.load_efx(out_data, out_path)
     blender_out = pathlib.Path(out_path)
 
+    same = blender_out.read_bytes() == cli_out.read_bytes()
+    diffs = [] if same else _clip_tangent_tolerant_diff(blender_out, cli_out)
+    if not same and not diffs:
+        print("  [NOTE] 字节不同，只差 Clip 切线的 float32 精度（容差内），不算失败")
     report.check(
-        "全量拆开再拼回之后导出，字节 == 纯 CLI 往返基线",
-        blender_out.read_bytes() == cli_out.read_bytes(),
-        f"{blender_out}（{blender_out.stat().st_size} 字节） != "
-        f"{cli_out}（{cli_out.stat().st_size} 字节）",
+        "全量拆开再拼回之后导出，字节 == 纯 CLI 往返基线（Clip 切线容差内）",
+        not diffs,
+        f"{blender_out} != {cli_out}：{len(diffs)} 处，首例 {diffs[:2]}",
     )
 
     # 3. 产物能读回来
@@ -542,11 +579,10 @@ def verify_tree_parameters(report: Report) -> None:
 def verify_bit_field_positional_matching(report: Report) -> None:
     """`model.expression_bit_index_for_field()` 按**声明顺序**匹配 bit，不比较名字——
     见 docs/EXPRESSION_SEMANTICS.md §7.1c。用真实类型 `EFXAttributeRgbCommonExpression`
-    （`EfxMiscStructs.cs:681`）复现：`BitNameDict` 给 bit0/2/3/5/7/8/9 起的友好名字
-    （`GreenChColor`/`GreenChIntensity`/…）和这些 bit 真正对应的 C# 字段名
-    （`particleColor`/`colorIntensityGreen`/…）完全不一样，旧版按名字反查
-    `mhws_bit_names.json` 会在这几个字段上失败（面板上字段那一行的 [+] 不出现，
-    即使 bit 真实存在）。
+    复现：旧版 vendor 里 bit0/2/3/5/7/8/9 的字段名（`particleColor`/`colorIntensityGreen`/…）
+    和 `BitNameDict` 给的位名（`GreenChColor`/`GreenChIntensity`/…）对不上，按名字反查
+    `mhws_bit_names.json` 会失败。RE-MotionVfxStudio e5e286a 起字段名换成 REasy 的引擎名，
+    其中 5 个和位名一致，bit8/9 仍不一致（位名 `Alpha1`/`Alpha2`，字段 `RedChAlphaToB`/`Alpha`）。
 
     不需要真实 .efx 样本——这是纯类型元数据层面的问题，内存里造一个只含
     `expressionBits`/`expressions`/`expressionBits` 三个必需键的最小 dict 就够触发
@@ -574,33 +610,34 @@ def verify_bit_field_positional_matching(report: Report) -> None:
     )
     attr_type = obj.efx_attr_type
 
-    # 7 个"友好名字 != 字段名"的字段，声明顺序里的下标是已知的（见 docstring）
+    # 旧版字段名和位名对不上的那 7 个字段，声明顺序里的下标是已知的
     want = {
-        "particleColor": 0, "colorIntensityGreen": 2, "colorSaturate": 3,
-        "particleColor2": 5, "colorIntensityRed": 7, "alpha1": 8, "alpha2": 9,
+        "GreenChColor": 0, "GreenChIntensity": 2, "GreenChSaturate": 3,
+        "RedChColor": 5, "RedChIntensity": 7, "RedChAlphaToB": 8, "Alpha": 9,
     }
     got = {name: model.expression_bit_index_for_field(attr_type, name) for name in want}
     report.check(
-        "7 个友好名字被覆盖的字段，按声明顺序都能正确反查到 bit",
+        "旧版名字对不上的 7 个字段，按声明顺序都能正确反查到 bit",
         got == want, f"{got} != {want}",
     )
 
-    # 旧实现（按名字去 mhws_bit_names.json 反查）在这 7 个字段上必须失败——用来确认这条
-    # 检查真的是在测"新旧两种匹配方式的差异"，不是凑巧一直都对（验证纪律：新回归防护
-    # 必须证明把 bug 注回去会 FAIL）。
-    old_names = semantics.get_expression_bit_names(attr_type)
-    old_would_find = {name: (name in old_names) for name in want}
+    # e5e286a 起 7 个里有 5 个字段名和位名一致；bit8/9 的位名仍是 `Alpha1`/`Alpha2`，
+    # 字段叫 `RedChAlphaToB`/`Alpha`，按名字反查还是找不到——位置匹配仍然必要。
+    names = semantics.get_expression_bit_names(attr_type)
+    by_name = {name: (names.index(name) if name in names else None) for name in want}
+    agree = {k: v for k, v in want.items() if k not in ("RedChAlphaToB", "Alpha")}
     report.check(
-        "旧的按名字匹配方式确实找不到这 7 个字段（证明这条检查测的是真问题）",
-        not any(old_would_find.values()), str(old_would_find),
+        "名字已一致的 5 个字段，按名字反查和按位置匹配结果一致",
+        all(by_name[k] == v for k, v in agree.items()), f"{by_name}",
     )
-
-    # 没有名字冲突的普通字段（unkn2 本身就没被 BitNameDict 覆盖）新旧两种方式结果一致，
-    # 确认这次改动没有把简单情况改坏。
     report.check(
-        "没有被 BitNameDict 覆盖的字段（unkn2）新旧匹配方式结果一致",
-        model.expression_bit_index_for_field(attr_type, "unkn2") == 1
-        and old_names.index("unkn2") == 1,
+        "RedChAlphaToB / Alpha 按名字反查找不到（位名是 Alpha1 / Alpha2），证明位置匹配仍有用",
+        by_name["RedChAlphaToB"] is None and by_name["Alpha"] is None, f"{by_name}",
+    )
+    report.check(
+        "其余字段（GreenChAlpha）两种方式结果也一致",
+        model.expression_bit_index_for_field(attr_type, "GreenChAlpha") == 1
+        and names.index("GreenChAlpha") == 1,
     )
 
 

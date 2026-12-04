@@ -7,12 +7,12 @@ efx_sim/behaviors/ribbonlength.py —— `TypeRibbonLength`（定长面片：从
 2=柔体链），MHWs 这边同一个概念被拆成了不同的属性类型；`TypeRibbonLength` 对应的正是
 "定长面片"那一档——没有 `Life`/运动历史输入，几何完全由自身字段解析式给出：
 
-    DirectionX/Y/Z   Range   伸展方向的分量（无量纲），读法同 `Velocity3D.DirectionVectorX/Y/Z`
-                             （各自独立 roll 再合成向量，不是一次性的三维 Range）
-    Length           Range   总长度（游戏单位）
-    Width            Range   宽度（游戏单位）
-    SizeScalar       Range   总体倍率，同时乘 Length 和 Width（同 `TypeBillboard3D.SizeScalar`）
-    ShapeDivision    U32     条带的顶点数（同 EFX-Editor `subdivisionCount`："N 个顶点分
+    DirectionX/Y/Z   {s, r}  伸展方向的分量（无量纲），读法同 `Velocity3D.DirectionVectorX/Y/Z`
+                             （各自独立 roll 再合成向量）
+    Length           {s, r}  总长度（游戏单位）
+    Width            {s, r}  宽度（游戏单位）
+    SizeScalar       {s, r}  总体倍率，同时乘 Length 和 Width（同 `TypeBillboard3D.SizeScalar`）
+    ShapeDivision    S32     条带的顶点数（同 EFX-Editor `subdivisionCount`："N 个顶点分
                              N-1 段"），P0 直接当顶点数用，不做 +1/-1 的猜测
     Color/ColorRange Color   染色模型同 `TypeBillboard3D`，P0 只取 `Color`
 
@@ -25,17 +25,17 @@ P0 只画等宽等色的直条带
 -----------------------
 下面这些字段都还没有语料/实机验证过读法，猜错了比"没做"更容易误导人，P0 不猜、只记 note：
 
-    HeadColor / ColorPlace1 / ColorPlace2 / ColorPlace1Ratio / ColorPlace2Ratio
+    ColorPlaceHead / ColorPlacePlace1 / ColorPlacePlace2 / ColorPlacePlace1Ratio / ColorPlacePlace2Ratio
         看名字像沿长度的颜色渐变（头部色 + 两个中间锚点色 + 各自的位置比例），但具体怎么
         插值、Ratio 的取值范围是不是 [0,1]，没有依据，不实现。
-    HeadScale / ScalePlace1 / ScalePlace2 / ScalePlace1Ratio / ScalePlace2Ratio
+    ScalePlaceHead / ScalePlacePlace1 / ScalePlacePlace2 / ScalePlacePlace1Ratio / ScalePlacePlace2Ratio
         同上，疑似沿长度的宽度渐变（锥形/纺锤形条带）。
     BasingPoint / ReleaseFixEnd / GhostStretch
         疑似生成点锚位 / 脱离时定住末端 / 拉伸相关，语义未定。
     ColorRate / Intensity / AlphaRate / EdgeBlendRange / ShadowMultiplier / FadeSide /
-    TextureRepeatNum
+    TexRepeatNum
         同 `TypeBillboard3D` 的处境：P0 只画纯色片，不做光照/边缘渐变/贴图重复。
-    Flags / BlendFlags / LengthFlags
+    Flags / BlendTypeParamsFlags / FlagsLength
         疑似混合模式/形状变体位标，取值语义未确认，`blend` 恒为 `ALPHA`。
 
 约束：纯 Python，**禁 import bpy**；零第三方依赖。
@@ -52,9 +52,9 @@ _UINT32_MAX = 0xFFFFFFFF
 #: 语料/实机都没验过 Ratio 到底怎么读，但几何（direction/length/width/division）已经足够
 #: 确定，先把定长直条带接上——不consumed 的字段名单见模块说明。
 _NOT_CONSUMED_ALWAYS = ("ColorRate", "Intensity", "AlphaRate", "EdgeBlendRange",
-                        "ShadowMultiplier", "FadeSide", "TextureRepeatNum")
-_NOT_CONSUMED_GRADIENT = ("HeadColor", "ColorPlace1", "ColorPlace2",
-                          "HeadScale", "ScalePlace1", "ScalePlace2")
+                        "ShadowMultiplier", "FadeSide", "TexRepeatNum")
+_NOT_CONSUMED_GRADIENT = ("ColorPlaceHead", "ColorPlacePlace1", "ColorPlacePlace2",
+                          "ScalePlaceHead", "ScalePlacePlace1", "ScalePlacePlace2")
 
 
 def _unpack_rgba(raw):
@@ -85,7 +85,7 @@ class TypeRibbonLength(Behavior):
         f = em.f(TYPE_NAME)
         if f is None:
             return
-        for key in ("Flags", "BlendFlags", "LengthFlags"):
+        for key in ("Flags", "BlendTypeParamsFlags", "FlagsLength"):
             if f.i(key):
                 em.note("TypeRibbonLength.%s=%d 未参与模拟（疑似混合/形状变体，取值语义"
                         "未确认）" % (key, f.i(key)))
@@ -97,7 +97,7 @@ class TypeRibbonLength(Behavior):
                 em.note("TypeRibbonLength.%s 未参与模拟（沿长度的渐变未实现，语义未确认）"
                         % key)
         for key in ("BasingPoint", "ReleaseFixEnd", "GhostStretch"):
-            if f.has(key) and f.sr(key) != (0.0, 0.0):
+            if f.has(key) and f.pair(key) != (0.0, 0.0):
                 em.note("TypeRibbonLength.%s 非默认值，未参与模拟（语义未确认）" % key)
 
     def on_particle_spawn(self, p, em, rng):

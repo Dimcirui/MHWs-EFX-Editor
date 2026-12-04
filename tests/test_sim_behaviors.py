@@ -28,55 +28,78 @@ from efx_sim import SimConfig, Simulator, Vec3, is_render_body_name  # noqa: E40
 
 
 def _rangei(primary, secondary):
-    """`RangeI` 的 JSON 形状：`{r, s}`，**主值在 `r`**。
-
-    副值是"随机量"还是"max"**逐字段不同**（`Life` 的四个 Frame 是 max，`Spawn.LoopNum` /
-    `Velocity3D.SpeedDelayFrame` 是随机量），所以这里只按主值/副值命名，不写死语义——
-    写死了就会像第一版那样把 `SpeedDelayFrame=(5,5)` 当成"延迟 5 帧"，实际是"5 加上 0..5"。
-    """
-    return {"r": int(primary), "s": int(secondary)}
+    """未定型的 `RangeI`：`{s, r}`，主值 s 在前。"""
+    return {"s": int(primary), "r": int(secondary)}
 
 
 def _range(static, random_amount=0.0):
-    """`Range` 的 JSON 形状：`{s, r}`，**主值 s 在前**。"""
+    """未定型的 `Range`：`{s, r}`，主值 s 在前。"""
     return {"s": float(static), "r": float(random_amount)}
 
 
-def _int2(x, y):
-    return {"x": int(x), "y": int(y)}
+def _cs(center, spread=0.0):
+    """`CenterSpread`：center ± spread。"""
+    return {"center": float(center), "spread": float(spread)}
+
+
+def _csi(center, spread=0):
+    return {"center": int(center), "spread": int(spread)}
+
+
+def _mm(lo, hi):
+    """`MinMax`：[min, max]。"""
+    return {"min": float(lo), "max": float(hi)}
+
+
+def _mmi(lo, hi):
+    return {"min": int(lo), "max": int(hi)}
+
+
+def _mexi(lo, hi):
+    """`MinMaxExclusiveI`：[min, maxExclusive)。"""
+    return {"min": int(lo), "maxExclusive": int(hi)}
+
+
+def _me(lo, extra=0.0):
+    """`MinExtra`：min + [0, extra]。"""
+    return {"min": float(lo), "extra": float(extra)}
+
+
+def _mei(lo, extra=0):
+    return {"min": int(lo), "extra": int(extra)}
 
 
 def life_block(appear=0, keep=10, vanish=0, hold=0, flags=0):
-    return ("Life", {"AppearFrame": _rangei(appear, appear),
-                     "KeepFrame": _rangei(keep, keep),
-                     "VanishFrame": _rangei(vanish, vanish),
-                     "KeepHoldFrame": _rangei(hold, hold),
+    return ("Life", {"AppearFrame": _mmi(appear, appear),
+                     "KeepFrame": _mmi(keep, keep),
+                     "VanishFrame": _mmi(vanish, vanish),
+                     "KeepHoldFrame": _mmi(hold, hold),
                      "Flags": flags})
 
 
 def spawn_block(num=1, interval=0, loops=1, delay=0, cap=100):
     return ("Spawn", {"MaxParticles": cap,
-                      "SpawnNum": _int2(num, num),
-                      "IntervalFrame": _int2(interval, interval),
-                      "EmitterDelayFrame": _int2(delay, delay),
-                      "LoopNum": _rangei(loops, 0)})
+                      "SpawnNum": _mmi(num, num),
+                      "IntervalFrame": _mmi(interval, interval),
+                      "EmitterDelayFrame": _mmi(delay, delay),
+                      "LoopNum": _mei(loops, 0)})
 
 
 def billboard_block(size=1.0, rgba=0xFFFFFFFF):
-    return ("TypeBillboard3D", {"SizeX": _range(size), "SizeY": _range(size),
-                                "SizeScalar": _range(1.0), "Rotation": _range(0.0),
+    return ("TypeBillboard3D", {"SizeX": _cs(size), "SizeY": _cs(size),
+                                "SizeScalar": _cs(1.0), "Rotation": _cs(0.0),
                                 "Color": {"rgba": rgba}, "ColorRange": {"rgba": rgba},
                                 "Offset": _range(0.0), "Flags": 0})
 
 
 def polygon_block(width=1.0, height=1.0, up_axis=1, rgba=0xFFFFFFFF):
-    return ("TypePolygon", {"Width": _range(width), "Height": _range(height),
-                            "SizeScalar": _range(1.0),
-                            "RotationOrder": 2, "RotationX": _range(0.0),
-                            "RotationY": _range(0.0), "RotationZ": _range(0.0),
+    return ("TypePolygon", {"Width": _cs(width), "Height": _cs(height),
+                            "SizeScalar": _cs(1.0),
+                            "RotationOrder": 2, "RotationX": _cs(0.0),
+                            "RotationY": _cs(0.0), "RotationZ": _cs(0.0),
                             "OrientDirectionUpVector": up_axis,
                             "Color": {"rgba": rgba}, "ColorRange": {"rgba": rgba},
-                            "Offset": _range(0.0), "Flags": 0, "Flags2": 0})
+                            "Offset": _range(0.0), "BlendTypeParamsFlags": 0, "Flags": 0})
 
 
 def ribbonlength_block(length=1.0, width=1.0, division=4, direction=(0.0, 1.0, 0.0),
@@ -87,21 +110,21 @@ def ribbonlength_block(length=1.0, width=1.0, division=4, direction=(0.0, 1.0, 0
                                  "DirectionY": _range(direction[1]),
                                  "DirectionZ": _range(direction[2]),
                                  "Color": {"rgba": rgba}, "ColorRange": {"rgba": rgba},
-                                 "Flags": 0, "BlendFlags": 0, "LengthFlags": 0})
+                                 "Flags": 0, "BlendTypeParamsFlags": 0, "FlagsLength": 0})
 
 
 def ribbonfollow_block(width=1.0, rgba=0xFFFFFFFF):
     return ("TypeRibbonFollow", {"Width": _range(width), "SizeScalar": _range(1.0),
                                  "Color": {"rgba": rgba}, "ColorRange": {"rgba": rgba},
-                                 "Flags": 0, "BlendFlags": 0})
+                                 "Flags": 0, "BlendTypeParamsFlags": 0})
 
 
 def polygontrail_block(length=1.0, axis=2, rgba=0xFFFFFFFF):
-    return ("TypePolygonTrail", {"Length": _range(length), "Axis": axis,
+    return ("TypePolygonTrail", {"Length": _cs(length), "Axis": axis,
                                  "Color": {"rgba": rgba}, "ColorRange": {"rgba": rgba},
                                  "ColorRate": 1.0, "Intensity": 0.0,
-                                 "EdgeBlendRate": 0.0, "AlphaRate": 0.0,
-                                 "Flags": 0, "re4_unkn": 0, "sb_unkn0": 1.0,
+                                 "EdgeBlendRange": 0.0, "AlphaRate": 0.0,
+                                 "BlendTypeParamsFlags": 0, "Flags": 0, "ShadowMultiplier": 1.0,
                                  "StretchDistance": 0.0, "NumTrailDivision": 0,
                                  "NumVerticalDivision": 0, "NumSplineDivision": 0,
                                  "IntervalFrame": 1})
@@ -113,7 +136,7 @@ def gpupolygon_block(width=1.0, height=1.0, up_axis=1, rgba=0xFFFFFFFF):
                                "RotationX": _range(0.0), "RotationY": _range(0.0),
                                "RotationZ": _range(0.0), "OrientDirectionUpVector": up_axis,
                                "Color": {"rgba": rgba}, "ColorRange": {"rgba": rgba},
-                               "Flags": 0, "BlendFlags": 0, "ParticleNum": 0})
+                               "ParticleNum": 0, "BlendTypeParamsFlags": 0, "BufferType": 0})
 
 
 def gpuribbonlength_block(length=1.0, width=1.0, division=4, direction=(0.0, 1.0, 0.0),
@@ -124,50 +147,50 @@ def gpuribbonlength_block(length=1.0, width=1.0, division=4, direction=(0.0, 1.0
                                     "DirectionY": _range(direction[1]),
                                     "DirectionZ": _range(direction[2]),
                                     "Color": {"rgba": rgba}, "ColorRange": {"rgba": rgba},
-                                    "Flags": 0, "BlendFlags": 0, "ParticleNum": 128})
+                                    "Flags": 0, "BlendTypeParamsFlags": 0, "ParticleNum": 128})
 
 
 def meshv2_block(scale=(1.0, 1.0, 1.0), rotation=(0.0, 0.0, 0.0), rotation_order=2,
                  max_parts=1, rgba=0xFFFFFFFF, emissive_rgba=0x00000000):
     return ("TypeMeshV2", {"RotationOrder": rotation_order,
-                           "RotationX": _range(rotation[0]), "RotationY": _range(rotation[1]),
-                           "RotationZ": _range(rotation[2]),
-                           "ScaleX": _range(scale[0]), "ScaleY": _range(scale[1]),
-                           "ScaleZ": _range(scale[2]), "ScaleMultiplier": _range(1.0),
+                           "RotationX": _cs(rotation[0]), "RotationY": _cs(rotation[1]),
+                           "RotationZ": _cs(rotation[2]),
+                           "SizeX": _cs(scale[0]), "SizeY": _cs(scale[1]),
+                           "SizeZ": _cs(scale[2]), "SizeScalar": _cs(1.0),
                            "Color": {"rgba": rgba}, "ColorRange": {"rgba": rgba},
                            "ColorRate": 1.0,
                            "EmissiveColor": {"rgba": emissive_rgba},
                            "EmissiveRate": 1.0,
-                           "MaxPartsNum": max_parts, "PartsStartNo": _rangei(0, 0),
-                           "PlaySpeed": _range(1.0), "PlaySpeedCoef": _range(1.0),
+                           "MaxPartsNum": max_parts, "PartsStartNo": _mexi(0, 0),
+                           "PlaySpeed": _mm(1.0, 1.0), "PlaySpeedCoef": _cs(1.0),
                            "PlayType": 0, "PlayOrder": 0, "FrontAxis": 1,
                            "Flags": 0, "Flags2": 0})
 
 
 def scaleanim_block(scalar_add=0.0, scalar_coef=1.0, axis_add=(0.0, 0.0, 0.0),
                     axis_coef=(1.0, 1.0, 1.0), size_delay=0):
-    return ("ScaleAnim", {"SizeScalarAdd": _range(scalar_add), "SizeScalarCoef": _range(scalar_coef),
-                          "SizeXAdd": _range(axis_add[0]), "SizeXAddCoef": _range(axis_coef[0]),
-                          "SizeYAdd": _range(axis_add[1]), "SizeYAddCoef": _range(axis_coef[1]),
-                          "SizeZAdd": _range(axis_add[2]), "SizeZAddCoef": _range(axis_coef[2]),
+    return ("ScaleAnim", {"SizeScalarAdd": _cs(scalar_add), "SizeScalarCoef": _cs(scalar_coef),
+                          "SizeXAdd": _cs(axis_add[0]), "SizeXAddCoef": _cs(axis_coef[0]),
+                          "SizeYAdd": _cs(axis_add[1]), "SizeYAddCoef": _cs(axis_coef[1]),
+                          "SizeZAdd": _cs(axis_add[2]), "SizeZAddCoef": _cs(axis_coef[2]),
                           "SizeDelayFrame": _rangei(size_delay, 0)})
 
 
-def scaleanim_delay_block(frame_delay=0, unkn2=0):
-    return ("ScaleAnimDelayFrame", {"frameDelay": frame_delay, "unkn2": unkn2})
+def scaleanim_delay_block(frame_delay=0, delay_random=0):
+    return ("ScaleAnimDelayFrame", {"DelayFrameS": frame_delay, "DelayFrameR": delay_random})
 
 
 def rotateanim_block(add=(0.0, 0.0, 0.0), coef=(1.0, 1.0, 1.0), delay=0, flags=0):
     return ("RotateAnim", {"Flags": flags,
-                           "RotationAddX": _range(add[0]), "RotationAddY": _range(add[1]),
-                           "RotationAddZ": _range(add[2]),
-                           "RotationCoefX": _range(coef[0]), "RotationCoefY": _range(coef[1]),
-                           "RotationCoefZ": _range(coef[2]),
+                           "RotationAddX": _cs(add[0]), "RotationAddY": _cs(add[1]),
+                           "RotationAddZ": _cs(add[2]),
+                           "RotationCoefX": _cs(coef[0]), "RotationCoefY": _cs(coef[1]),
+                           "RotationCoefZ": _cs(coef[2]),
                            "RotationDelayFrame": _rangei(delay, 0)})
 
 
-def rotateanim_delay_block(frame_delay=0, unkn2=0):
-    return ("RotateAnimDelayFrame", {"frameDelay": frame_delay, "unkn2": unkn2})
+def rotateanim_delay_block(frame_delay=0, delay_random=0):
+    return ("RotateAnimDelayFrame", {"DelayFrameS": frame_delay, "DelayFrameR": delay_random})
 
 
 # ---------------------------------------------------------------------------
@@ -207,12 +230,12 @@ class TestLife(unittest.TestCase):
         self.assertLess(seen[-2], max(seen))         # 淡出
 
     def test_min_max_is_a_range_not_static_plus_random(self):
-        """`(r=10, s=20)` 是"10 到 20"，不是"10 加上 0..20"。
+        """`{min: 10, max: 20}` 是"10 到 20"，不是"10 加上 0..20"。
 
         故障模式：按 (静态值,随机量) 读的话寿命会是 10..30，上界差 50%。
         """
-        block = ("Life", {"AppearFrame": _rangei(0, 0), "KeepFrame": _rangei(10, 20),
-                          "VanishFrame": _rangei(0, 0), "KeepHoldFrame": _rangei(0, 0),
+        block = ("Life", {"AppearFrame": _mmi(0, 0), "KeepFrame": _mmi(10, 20),
+                          "VanishFrame": _mmi(0, 0), "KeepHoldFrame": _mmi(0, 0),
                           "Flags": 0})
         lifes = set()
         for seed in range(30):
@@ -332,16 +355,26 @@ class TestSpawn(unittest.TestCase):
 # EmitterShape3D
 # ---------------------------------------------------------------------------
 
+def _io(inner, outer):
+    """`InnerOuter`：发射形状的内 / 外边界。"""
+    return {"inner": float(inner), "outer": float(outer)}
+
+
+def _ss(start, span):
+    """`StartSpan`：start + t·span。"""
+    return {"start": float(start), "span": float(span)}
+
+
 def shape_block(shape, rx=(0.0, 1.0), ry=(0.0, 1.0), rz=(0.0, 1.0),
                 sh=(1.0, 0.0), sv=(1.0, 0.0), use_ext=False,
                 divide_axis=0, divide_num=0, divide_h=0, divide_v=0):
     return ("EmitterShape3D", {
         "ShapeType": shape,
-        "RangeX": _range(*rx), "RangeY": _range(*ry), "RangeZ": _range(*rz),
-        "ScaleHorizontal": _range(*sh), "ScaleVertical": _range(*sv),
+        "RangeX": _io(*rx), "RangeY": _io(*ry), "RangeZ": _io(*rz),
+        "BoxScaleX": _ss(*sh), "BoxScaleZ": _ss(*sv),
         "UseExtension": use_ext,
         "LocalRotation": {"X": 0.0, "Y": 0.0, "Z": 0.0}, "RotationOrder": 2,
-        "RangeDivideAxis": divide_axis, "RangeDivideNum": divide_num,
+        "DivideAxis": divide_axis, "RangeDivideNum": divide_num,
         "RangeDivideHorizontalNum": divide_h,
         "RangeDivideVerticalNum": divide_v, "RotationCorrect": 0,
     })
@@ -404,7 +437,7 @@ class TestEmitterShape3D(unittest.TestCase):
         """用不上 `Scale*` 的形状必须走整圈 / 全扫的兜底，**绝不能读那个 `(1.0, 0.0)`**。
 
         故障模式：照读会得到"起始角 1 弧度、跨度 0"——一个恒定的假角度。语料里 Box 的
-        `ScaleHorizontal` 99.2% 是 `(1.0, 0.0)`、Cylinder 的 `ScaleVertical` 92.6% 是
+        `BoxScaleX` 99.2% 是 `(1.0, 0.0)`、Cylinder 的 `BoxScaleZ` 92.6% 是
         `(1.0, 0.0)`，那是"本形状用不上"的中性值，不是角度（见 SIM_PORT_PLAN §8.4）。
 
         ⚠ 这条**直接测 `_sweep()`**，不通过采样结果间接测：Box 分支压根不调 `_sweep()`，
@@ -418,37 +451,37 @@ class TestEmitterShape3D(unittest.TestCase):
                                                       SHAPE_SPHERE, _sweep)
         from efx_sim.shapes import FieldView
 
-        f = FieldView({"ScaleHorizontal": _range(1.0, 0.0),
-                       "ScaleVertical": _range(1.0, 0.0)}, "EmitterShape3D")
+        f = FieldView({"BoxScaleX": _ss(1.0, 0.0),
+                       "BoxScaleZ": _ss(1.0, 0.0)}, "EmitterShape3D")
 
         # 用不上的组合 -> 兜底值，不是 (1.0, 0.0)
-        for shape, key in ((SHAPE_BOX, "ScaleHorizontal"), (SHAPE_BOX, "ScaleVertical"),
-                           (SHAPE_CYLINDER, "ScaleVertical")):
+        for shape, key in ((SHAPE_BOX, "BoxScaleX"), (SHAPE_BOX, "BoxScaleZ"),
+                           (SHAPE_CYLINDER, "BoxScaleZ")):
             start, span = _sweep(f, key, shape, True)
             self.assertNotEqual((start, span), (1.0, 0.0),
                                 "%s/%s 读到了中性默认值" % (shape, key))
-            self.assertAlmostEqual(abs(span), 2 * math.pi if key == "ScaleHorizontal"
+            self.assertAlmostEqual(abs(span), 2 * math.pi if key == "BoxScaleX"
                                    else math.pi, places=6)
 
         # 用得上的组合 -> 如实读字段
-        for shape, key in ((SHAPE_SPHERE, "ScaleHorizontal"), (SHAPE_SPHERE, "ScaleVertical"),
-                           (SHAPE_CYLINDER, "ScaleHorizontal")):
+        for shape, key in ((SHAPE_SPHERE, "BoxScaleX"), (SHAPE_SPHERE, "BoxScaleZ"),
+                           (SHAPE_CYLINDER, "BoxScaleX")):
             self.assertEqual(_sweep(f, key, shape, True), (1.0, 0.0))
 
     def test_sweep_requires_use_extension(self):
         """`UseExtension` 关闭时，即使形状真的用得上这个字段，也必须走整圈/全扫兜底——
         2026-09-17 全语料 `condstats ShapeType,UseExtension` 联合分桶确认：`UseExtension=
-        false` 时 Sphere/Cylinder 的 `ScaleHorizontal`/`ScaleVertical` 恒为中性/全扫默认值，
+        false` 时 Sphere/Cylinder 的 `BoxScaleX`/`BoxScaleZ` 恒为中性/全扫默认值，
         无一例外。"""
         from efx_sim.behaviors.emittershape3d import SHAPE_CYLINDER, SHAPE_SPHERE, _sweep
         from efx_sim.shapes import FieldView
 
-        f = FieldView({"ScaleHorizontal": _range(0.0, math.pi / 2),
-                       "ScaleVertical": _range(0.0, math.pi / 4)}, "EmitterShape3D")
-        for shape, key in ((SHAPE_SPHERE, "ScaleHorizontal"), (SHAPE_SPHERE, "ScaleVertical"),
-                           (SHAPE_CYLINDER, "ScaleHorizontal")):
+        f = FieldView({"BoxScaleX": _ss(0.0, math.pi / 2),
+                       "BoxScaleZ": _ss(0.0, math.pi / 4)}, "EmitterShape3D")
+        for shape, key in ((SHAPE_SPHERE, "BoxScaleX"), (SHAPE_SPHERE, "BoxScaleZ"),
+                           (SHAPE_CYLINDER, "BoxScaleX")):
             start, span = _sweep(f, key, shape, False)
-            self.assertAlmostEqual(abs(span), 2 * math.pi if key == "ScaleHorizontal"
+            self.assertAlmostEqual(abs(span), 2 * math.pi if key == "BoxScaleX"
                                    else math.pi, places=6,
                                    msg="%s/%s 在 UseExtension=False 时没有走全扫兜底" % (shape, key))
 
@@ -458,14 +491,14 @@ class TestEmitterShape3D(unittest.TestCase):
         self.assertEqual([p.as_tuple() for p in a], [p.as_tuple() for p in b])
 
     def test_box_taper_scales_x_and_z_independently_when_extension_on(self):
-        """`UseExtension` 打开后 `ScaleHorizontal`→X 轴锥度、`ScaleVertical`→Z 轴锥度
+        """`UseExtension` 打开后 `BoxScaleX`→X 轴锥度、`BoxScaleZ`→Z 轴锥度
         （2026-09-17 实机双向换算测试确认，见 emittershape3d 模块说明）。`(s,r)=(1,1)` 在
         `t=1`（`+hi_y` 端）应该把该轴放大到 2 倍，`(1,0)` 的另一轴保持不变。"""
         block = shape_block(0, rx=(0.0, 1.0), ry=(1.0, 1.0), rz=(0.0, 1.0),
                             sh=(1.0, 1.0), sv=(1.0, 0.0), use_ext=True)
         for p in self._positions(block):
-            self.assertLessEqual(abs(p.x), 2.0 + 1e-9, "X 轴没有按 ScaleHorizontal 放大到 2 倍")
-            self.assertLessEqual(abs(p.z), 1.0 + 1e-9, "Z 轴不该受 ScaleHorizontal 影响")
+            self.assertLessEqual(abs(p.x), 2.0 + 1e-9, "X 轴没有按 BoxScaleX 放大到 2 倍")
+            self.assertLessEqual(abs(p.z), 1.0 + 1e-9, "Z 轴不该受 BoxScaleX 影响")
 
     def test_height_taper_is_not_clamped_to_nonnegative(self):
         """负缩放是真实存在的效果（2026-09-17 实机确认，Box 的水平/垂直锥度取负值有对应
@@ -473,8 +506,8 @@ class TestEmitterShape3D(unittest.TestCase):
         from efx_sim.behaviors.emittershape3d import _height_taper
         from efx_sim.shapes import FieldView
 
-        f = FieldView({"ScaleHorizontal": _range(1.0, -3.0)}, "EmitterShape3D")
-        scale = _height_taper(f, "ScaleHorizontal", True, 1.0)  # s=1, r=-3, t=1 -> -2
+        f = FieldView({"BoxScaleX": _ss(1.0, -3.0)}, "EmitterShape3D")
+        scale = _height_taper(f, "BoxScaleX", True, 1.0)  # s=1, r=-3, t=1 -> -2
         self.assertAlmostEqual(scale, -2.0, places=6, msg="负缩放被钳成了非负数")
 
     def test_sphere_is_bounded_by_outer_radius(self):
@@ -588,7 +621,7 @@ class TestEmitterShape3D(unittest.TestCase):
         这条线段，不能只剩最外端一个点。
 
         径向棱原来只在"空心"（内半径 != 0）时才画，于是这种组合整个塌掉：实测球
-        `RangeXYZ=(0,2)`、`ScaleHorizontal=(360, 0)` 时，粒子占 `Y[0, 1.88]`，而线框
+        `RangeXYZ=(0,2)`、`BoxScaleX=(360, 0)` 时，粒子占 `Y[0, 1.88]`，而线框
         三条零长度线段全挤在 `(0.16, 1.92, -0.54)` 一个点上——"框和粒子对不对得上"
         这个唯一用途直接失效。
         """
@@ -644,7 +677,7 @@ class TestEmitterShape3D(unittest.TestCase):
                             for a, b in segs), "扫描终点没有封口竖棱")
 
     def test_box_range_divide_snaps_axis_to_discrete_planes(self):
-        """`RangeDivideAxis`=X(0)、`RangeDivideNum`=3：X 不再连续取值，钉死在 3 个均分点
+        """`DivideAxis`=X(0)、`RangeDivideNum`=3：X 不再连续取值，钉死在 3 个均分点
         `{-1, 0, 1}` 之一（用户描述，2026-09-17）；Y/Z 不受影响，照旧连续。"""
         pts = self._positions(shape_block(0, rx=(0.0, 1.0), ry=(0.0, 1.0), rz=(0.0, 1.0),
                                           divide_axis=0, divide_num=3), n=200)
@@ -706,7 +739,7 @@ class TestEmitterShape3D(unittest.TestCase):
                                              divide_axis=0, divide_num=3))
         box_xs = {pt.x for seg in box_segs for pt in seg}
         self.assertTrue(any(abs(x) < 1e-6 for x in box_xs),
-                        "Box 线框缺 X=0 那个中间切面——没跟着 RangeDivideAxis/Num 变")
+                        "Box 线框缺 X=0 那个中间切面——没跟着 DivideAxis/Num 变")
 
         sphere_segs = self._outline(shape_block(1, rx=(0.0, 1.0), ry=(0.0, 1.0), rz=(0.0, 1.0),
                                                  divide_v=5))
@@ -763,14 +796,14 @@ def vel_block(speed=1.0, coef=1.0, gravity=0.0, vtype=0, direction=(0.0, 1.0, 0.
               size=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), spread=0.0):
     return ("Velocity3D", {
         "VelocityType": vtype,
-        "DirectionVectorX": _range(direction[0]), "DirectionVectorY": _range(direction[1]),
-        "DirectionVectorZ": _range(direction[2]),
+        "DirectionVectorX": _cs(direction[0]), "DirectionVectorY": _cs(direction[1]),
+        "DirectionVectorZ": _cs(direction[2]),
         "Size": {"X": size[0], "Y": size[1], "Z": size[2]},
         "Offset": {"X": offset[0], "Y": offset[1], "Z": offset[2]},
-        "Speed": _range(speed), "SpeedCoef": _range(coef), "GravityRate": _range(gravity),
-        "SpeedDelayFrame": _rangei(0, 0), "GravityDelayFrame": _rangei(0, 0),
-        "InheritRate": _range(0.0), "InheritDistance": _range(0.0),
-        "Spread": _range(spread),
+        "Speed": _cs(speed), "SpeedCoef": _cs(coef), "GravityRate": _cs(gravity),
+        "SpeedDelayFrame": _csi(0, 0), "GravityDelayFrame": _csi(0, 0),
+        "InheritRate": _cs(0.0), "InheritDistance": _mm(0.0, 0.0),
+        "Spread": _me(spread),
     })
 
 
@@ -942,7 +975,7 @@ class TestVelocity3D(unittest.TestCase):
 
     def test_delay_frames_hold_the_particle_still(self):
         block = ("Velocity3D", dict(vel_block(speed=2.0)[1],
-                                    SpeedDelayFrame=_rangei(5, 0)))  # 静态 5、不随机
+                                    SpeedDelayFrame=_csi(5, 0)))  # 静态 5、不随机
         sim = Simulator([spawn_block(loops=1), life_block(keep=100), block],
                         SimConfig(seed=1))
         sim.run(5)
@@ -959,9 +992,9 @@ def parentoptions_block(use_local=1, rate=1.0, const_frame=0, const_release_fram
         "RelationScl": {"x": 0, "y": 0, "z": 0},
         "ParticleUseLocal_re7": 0,
         "ParticleUseLocal": use_local,
-        "ConstInheritRate": _range(rate, 0.0),
-        "ConstFrame": _rangei(const_frame, 0),
-        "ConstReleaseFrame": _rangei(const_release_frame, 0),
+        "ConstInheritRate": _cs(rate, 0.0),
+        "ConstFrame": _mei(const_frame, 0),
+        "ConstReleaseFrame": _mei(const_release_frame, 0),
         "ConstInheritReleaseRate": const_release_rate,
         "PragUkn1": 0, "PragUkn2": 0, "BoneName": "",
     })
@@ -1078,7 +1111,7 @@ class TestPolygon(unittest.TestCase):
         OrientDirectionUpVector=1 时，游戏内法线是 game +Y——这条数据本身就是纠正模型的
         依据，绝不能再退回去。"""
         block = ("TypePolygon", dict(polygon_block(up_axis=1)[1],
-                                     RotationX=_range(1.5707963267948966)))
+                                     RotationX=_cs(1.5707963267948966)))
         sim = Simulator([spawn_block(loops=1), life_block(keep=10), block], SimConfig(seed=1))
         sim.step()
         it = sim.build_render()[0]
@@ -1146,13 +1179,13 @@ class TestRibbonLength(unittest.TestCase):
 
     def test_gradient_fields_are_noted_not_silently_dropped(self):
         block = ("TypeRibbonLength", dict(ribbonlength_block()[1],
-                                          HeadColor={"rgba": 0xFFFFFFFF},
-                                          HeadScale=2.0))
+                                          ColorPlaceHead={"rgba": 0xFFFFFFFF},
+                                          ScalePlaceHead=2.0))
         sim = Simulator([spawn_block(loops=1), life_block(keep=10), block],
                         SimConfig(seed=1))
         sim.step()
-        self.assertTrue(any("HeadColor" in n for n in sim.em.notes))
-        self.assertTrue(any("HeadScale" in n for n in sim.em.notes))
+        self.assertTrue(any("ColorPlaceHead" in n for n in sim.em.notes))
+        self.assertTrue(any("ScalePlaceHead" in n for n in sim.em.notes))
 
 
 # ---------------------------------------------------------------------------
@@ -1252,32 +1285,23 @@ class TestRibbonFollow(unittest.TestCase):
 
     def test_gradient_and_unconfirmed_fields_are_noted_not_silently_dropped(self):
         block = ("TypeRibbonFollow", dict(ribbonfollow_block()[1],
-                                          HeadColor={"rgba": 0xFFFFFFFF},
-                                          HeadScale=2.0, ShapeDivision=3,
-                                          StretchDistance={"X": 1e-45, "Y": 4.0}))
+                                          ColorPlaceHead={"rgba": 0xFFFFFFFF},
+                                          ScalePlaceHead=2.0, ShapeDivision=3,
+                                          StretchDistance=_range(4.0, 0.0)))
         sim = Simulator([spawn_block(loops=1), life_block(keep=10), block],
                         SimConfig(seed=1))
         sim.step()
-        self.assertTrue(any("HeadColor" in n for n in sim.em.notes))
-        self.assertTrue(any("HeadScale" in n for n in sim.em.notes))
+        self.assertTrue(any("ColorPlaceHead" in n for n in sim.em.notes))
+        self.assertTrue(any("ScalePlaceHead" in n for n in sim.em.notes))
         self.assertTrue(any("ShapeDivision" in n for n in sim.em.notes))
         self.assertTrue(any("StretchDistance" in n for n in sim.em.notes))
 
-    def test_follow_flags_common_sentinel_is_not_noted(self):
-        """`FollowFlags=3212836864`（按位重解释成 float 是 -1.0）是语料里 94% 的常见档，
-        不该被当成"异常配置"刷屏。"""
-        block = ("TypeRibbonFollow", dict(ribbonfollow_block()[1], FollowFlags=3212836864))
-        sim = Simulator([spawn_block(loops=1), life_block(keep=10), block],
-                        SimConfig(seed=1))
-        sim.step()
-        self.assertFalse(any("FollowFlags" in n for n in sim.em.notes))
-
     def test_follow_flags_uncommon_value_is_noted(self):
-        block = ("TypeRibbonFollow", dict(ribbonfollow_block()[1], FollowFlags=123456))
+        block = ("TypeRibbonFollow", dict(ribbonfollow_block()[1], FlagsFollow=123456))
         sim = Simulator([spawn_block(loops=1), life_block(keep=10), block],
                         SimConfig(seed=1))
         sim.step()
-        self.assertTrue(any("FollowFlags" in n for n in sim.em.notes))
+        self.assertTrue(any("FlagsFollow" in n for n in sim.em.notes))
 
 
 # ---------------------------------------------------------------------------
@@ -1458,11 +1482,11 @@ class TestScaleAnim(unittest.TestCase):
         sim.run(3)
         self.assertGreater(p.scale.x, 1.0)
 
-    def test_scale_anim_delay_frame_unkn2_is_noted(self):
+    def test_scale_anim_delay_frame_random_part_is_noted(self):
         sim = Simulator([spawn_block(loops=1), life_block(keep=10),
-                         scaleanim_block(scalar_add=0.1), scaleanim_delay_block(unkn2=7)],
+                         scaleanim_block(scalar_add=0.1), scaleanim_delay_block(delay_random=7)],
                         SimConfig(seed=1))
-        self.assertTrue(any("unkn2" in n for n in sim.em.notes))
+        self.assertTrue(any("DelayFrameR" in n for n in sim.em.notes))
 
     def test_scale_anim_delay_frame_alone_is_not_reported_as_unsupported(self):
         """伴生属性没有自己的钩子，但注册过，不该被误报成'未模拟'——它的数据确实被
@@ -1515,12 +1539,12 @@ class TestRotateAnim(unittest.TestCase):
         sim.run(3)
         self.assertGreater(sim.em.particles[0].rot.x, 0.0)
 
-    def test_flags_and_unkn2_are_noted(self):
+    def test_flags_and_delay_random_are_noted(self):
         sim = Simulator([spawn_block(loops=1), life_block(keep=10),
-                         rotateanim_block(flags=3), rotateanim_delay_block(unkn2=5)],
+                         rotateanim_block(flags=3), rotateanim_delay_block(delay_random=5)],
                         SimConfig(seed=1))
         self.assertTrue(any("RotateAnim.Flags" in n for n in sim.em.notes))
-        self.assertTrue(any("unkn2" in n for n in sim.em.notes))
+        self.assertTrue(any("DelayFrameR" in n for n in sim.em.notes))
 
     def test_delay_frame_alone_is_not_reported_as_unsupported(self):
         sim = Simulator([spawn_block(loops=1), life_block(keep=10),
@@ -1678,15 +1702,14 @@ if __name__ == "__main__":
 # ---------------------------------------------------------------------------
 
 def uvs_block(seq=0, lo=0, hi=1, speed=1.0, flags=1):
-    """`SequenceNo` 是 RangeI 索引语义（主值 r = 实际下标，副值 s 恒为 r+1）；
-    `PatternNo` 是 RangeI 的**起始帧号范围**（左闭右开 `[lo, hi)`）；
-    `PlaySpeed` 是 **Range**(float) min/max。
+    """`SequenceNo` 是 `[min, maxExclusive)`（实际下标 = min，maxExclusive 恒为 min+1）；
+    `PatternNo` 是**起始帧号范围** `[min, maxExclusive)`；`PlaySpeed` 是 `[min, max]`。
 
     `flags` 默认 1 = 循环（`Flags` bit0-1 的播放模式）。**默认不能用 0**——0 是
     “只显示起始帧”，那样每个动画测试都会静止，反而看不出回归。"""
-    return ("UVSequence", {"SequenceNo": _rangei(seq, seq + 1),
-                           "PatternNo": _rangei(lo, hi),
-                           "PlaySpeed": _range(speed, speed),
+    return ("UVSequence", {"SequenceNo": _mexi(seq, seq + 1),
+                           "PatternNo": _mexi(lo, hi),
+                           "PlaySpeed": _mm(speed, speed),
                            "Flags": flags, "UVSPath": "Art/VFX/UVS/x.uvs"})
 
 
@@ -1957,11 +1980,9 @@ class TestUVSequence(unittest.TestCase):
 def nodraw_block():
     return ("TypeNoDraw", {"Flags": 0, "Color": {"rgba": 0xFFFFFFFF},
                            "ColorRange": {"rgba": 0xFFFFFFFF}, "RotationOrder": 0,
-                           "Rotation": {"x": 0.0, "y": 0.0, "z": 0.0},
-                           "RotationRandom": {"x": 0.0, "y": 0.0, "z": 0.0},
-                           "Size": {"x": 1.0, "y": 1.0, "z": 1.0},
-                           "SizeRandom": {"x": 0.0, "y": 0.0, "z": 0.0},
-                           "unkn14": 0.0, "unkn15": 0.0})
+                           "RotationX": _cs(0.0), "RotationY": _cs(0.0), "RotationZ": _cs(0.0),
+                           "SizeX": _cs(1.0), "SizeY": _cs(1.0), "SizeZ": _cs(1.0),
+                           "SizeScalar": _range(1.0)})
 
 
 class TestNoDraw(unittest.TestCase):
@@ -2046,138 +2067,113 @@ class TestPtLife(unittest.TestCase):
         self.assertFalse(any("不会召唤 Action" in n for n in sim.em.notes), sim.em.notes)
 
 
-def attractor_block(flags=0, pos_world=(0.0, 0.0, 0.0), pos_local=(0.0, 0.0, 0.0),
-                    force_static=0.0, force_birand=0.0, resist=0.0, max_dist=-1.0,
-                    zone_radius=0.0, zone_mult=(1.0, 0.0)):
+def attractor_block(flags=0, position=(0.0, 0.0, 0.0), offset=(0.0, 0.0, 0.0),
+                    force=0.0, force_random=0.0, reversal=1.0, reversal_dist=0.0,
+                    resist=0.0, influence=-1.0, atten_radius=0.0, atten_rate=(1.0, 0.0),
+                    delay=(0.0, 0.0)):
     return ("Attractor", {
         "Flags": flags,
-        "AttractPositionWorld": {"X": pos_world[0], "Y": pos_world[1], "Z": pos_world[2]},
-        "AttractPositionLocal": {"X": pos_local[0], "Y": pos_local[1], "Z": pos_local[2]},
-        "ForceStatic": force_static, "ForceBiRand": force_birand,
-        "ForceResistWilds": resist, "MaxAttractDistance": max_dist,
-        "MultZoneRadius": zone_radius, "ZoneVelocityMultiplier": _range(*zone_mult),
-        "AttractAxisBias": 0.0, "SpawnDelay": _range(0.0, 0.0), "unkn1": 0.0,
+        "AttractPosition": {"X": position[0], "Y": position[1], "Z": position[2]},
+        "AttractOffset": {"X": offset[0], "Y": offset[1], "Z": offset[2]},
+        "ForceScale": force, "ForceScaleRandom": force_random,
+        "ReversalForceScale": reversal, "ReversalForceScaleRandom": 0.0,
+        "ReversalDistance": reversal_dist, "ReversalDistanceRandom": 0.0,
+        "ForceResist": resist, "InfluenceRadius": influence,
+        "AttenuationRadius": atten_radius, "AttenuationRate": _range(*atten_rate),
+        "DelayFrame": _range(*delay),
+        "AttractShapeSizeX": _range(0.0, 0.0), "AttractShapeSizeY": _range(0.0, 0.0),
+        "AttractShapeSizeZ": _range(0.0, 0.0),
+        "AttractShapeRotation": {"X": 0.0, "Y": 0.0, "Z": 0.0},
     })
 
 
 class TestAttractor(unittest.TestCase):
+    """`Attractor` 只写 `p.vel`（FORCE 阶段），位置积分靠 `Velocity3D`（INTEGRATE 阶段），
+    所以每个用例都搭一个 `speed=0` 的 Velocity3D。"""
 
-    def test_local_offset_pulls_toward_target_by_default(self):
-        """模式=0（默认）：只有 AttractPositionLocal 生效，正的 ForceStatic 把粒子拉向它。
+    def _sim(self, attractor, extra=(), frames=0, **cfg):
+        blocks = [spawn_block(loops=1), life_block(keep=1000), vel_block(speed=0.0)]
+        blocks.extend(extra)
+        blocks.append(attractor)
+        sim = Simulator(blocks, SimConfig(seed=1, **cfg))
+        if frames:
+            sim.run(frames)
+        return sim
 
-        `Attractor` 只写 `p.vel`（FORCE 阶段），位置积分靠 `Velocity3D`（INTEGRATE 阶段）
-        ——测试必须搭一个 `speed=0` 的 Velocity3D 兜底，否则 `p.vel` 再怎么变化，`p.pos`
-        永远是 (0,0,0)（真出过这个坑：第一版测试忘了搭，全部按"没生效"误报）。
-        """
-        sim = Simulator([spawn_block(loops=1), life_block(keep=1000), vel_block(speed=0.0),
-                         attractor_block(pos_local=(5.0, 0.0, 0.0), force_static=2.0,
-                                         resist=1.0)],
-                        SimConfig(seed=1))
-        sim.run(60)
-        p = sim.em.particles[0]
-        self.assertGreater(p.pos.x, 0.5, "正 ForceStatic 应该把粒子往 +X 的目标点拉")
+    def test_offset_pulls_toward_target(self):
+        sim = self._sim(attractor_block(offset=(5.0, 0.0, 0.0), force=2.0), frames=60)
+        self.assertGreater(sim.em.particles[0].pos.x, 0.5)
 
-    def test_world_component_only_active_in_world_mode(self):
-        """`AttractPositionWorld` 只在 Flags 低 2 位=2 时生效，模式=0 下改它必须无效果。"""
-        still = Simulator([spawn_block(loops=1), life_block(keep=1000), vel_block(speed=0.0),
-                           attractor_block(flags=0, pos_world=(5.0, 0.0, 0.0),
-                                           force_static=2.0, resist=1.0)],
-                          SimConfig(seed=1))
-        still.run(30)
-        self.assertEqual(still.em.particles[0].pos.as_tuple(), (0.0, 0.0, 0.0),
-                         "模式=0 时 AttractPositionWorld 不该生效")
+    def test_pull_has_constant_magnitude(self):
+        """吸引加速度大小恒定，与距离无关（RE4 exe 公式）。"""
+        near = self._sim(attractor_block(offset=(1.0, 0.0, 0.0), force=2.0))
+        far = self._sim(attractor_block(offset=(50.0, 0.0, 0.0), force=2.0))
+        near.step()
+        far.step()
+        self.assertAlmostEqual(near.em.particles[0].vel.x, far.em.particles[0].vel.x, places=6)
 
-        moved = Simulator([spawn_block(loops=1), life_block(keep=1000), vel_block(speed=0.0),
-                           attractor_block(flags=2, pos_world=(5.0, 0.0, 0.0),
-                                           force_static=2.0, resist=1.0)],
-                          SimConfig(seed=1))
-        moved.run(30)
-        self.assertGreater(moved.em.particles[0].pos.x, 0.5,
-                           "模式=2 时 AttractPositionWorld 应该生效")
+    def test_position_only_used_in_world_mode(self):
+        still = self._sim(attractor_block(flags=0, position=(5.0, 0.0, 0.0), force=2.0),
+                          frames=30)
+        self.assertEqual(still.em.particles[0].pos.as_tuple(), (0.0, 0.0, 0.0))
+        moved = self._sim(attractor_block(flags=2, position=(5.0, 0.0, 0.0), force=2.0),
+                          frames=30)
+        self.assertGreater(moved.em.particles[0].pos.x, 0.1)
 
-    def test_mode_three_targets_each_particles_own_spawn_point(self):
-        """模式=3：目标点是粒子自己的出生点，不是共享的一个点——不同出生位置的粒子
-        应该各自停在（或围绕）自己的出生点附近，不会互相靠拢到同一处。"""
+    def test_spawn_pos_mode_keeps_particles_near_own_spawn_point(self):
         sim = Simulator([spawn_block(num=20, loops=1), life_block(keep=1000), vel_block(speed=0.0),
                          shape_block(0, rx=(-5.0, 5.0), ry=(0.0, 0.0), rz=(0.0, 0.0)),
-                         attractor_block(flags=3, force_static=3.0, resist=2.0)],
+                         attractor_block(flags=3, force=3.0, resist=2.0)],
                         SimConfig(seed=1))
         sim.run(60)
         self.assertTrue(sim.em.particles)
         for p in sim.em.particles:
-            self.assertLess((p.pos - p.spawn_pos).length(), 1.0,
-                            "模式=3 应该让粒子留在自己的出生点附近，而不是漂去共享目标点")
+            self.assertLess((p.pos - p.spawn_pos).length(), 1.0)
 
-    def test_negative_force_static_repels(self):
-        sim = Simulator([spawn_block(loops=1), life_block(keep=1000), vel_block(speed=0.0),
-                         attractor_block(pos_local=(5.0, 0.0, 0.0), force_static=-2.0,
-                                         resist=1.0)],
-                        SimConfig(seed=1))
-        sim.run(30)
-        self.assertLess(sim.em.particles[0].pos.x, -0.1,
-                        "负 ForceStatic 应该把粒子推离目标点，不是拉过去")
+    def test_negative_force_repels(self):
+        sim = self._sim(attractor_block(offset=(5.0, 0.0, 0.0), force=-2.0), frames=30)
+        self.assertLess(sim.em.particles[0].pos.x, -0.1)
 
-    def test_beyond_max_distance_gets_no_force_at_all(self):
-        """实机原话是"超出距离完全不受力"——不是弹簧力减弱，是彻底不计算。"""
-        far = Simulator([spawn_block(loops=1), life_block(keep=1000),
-                         attractor_block(pos_local=(100.0, 0.0, 0.0), force_static=5.0,
-                                         resist=1.0, max_dist=1.0)],
-                        SimConfig(seed=1))
-        far.run(30)
-        self.assertEqual(far.em.particles[0].vel.as_tuple(), (0.0, 0.0, 0.0),
-                         "超出 MaxAttractDistance 应该完全不受力")
+    def test_inside_reversal_distance_pushes_out(self):
+        """反推距离以内，加速度方向反过来，大小 = ForceScale × ReversalForceScale。"""
+        sim = self._sim(attractor_block(offset=(1.0, 0.0, 0.0), force=2.0, reversal=1.0,
+                                        reversal_dist=5.0))
+        sim.step()
+        self.assertLess(sim.em.particles[0].vel.x, 0.0)
 
-        unlimited = Simulator([spawn_block(loops=1), life_block(keep=1000),
-                              attractor_block(pos_local=(100.0, 0.0, 0.0), force_static=5.0,
-                                              resist=1.0, max_dist=-1.0)],
-                             SimConfig(seed=1))
-        unlimited.run(30)
-        self.assertGreater(unlimited.em.particles[0].vel.x, 0.0,
-                           "-1 是无限制哨兵值，不该被当成距离阈值 -1")
+    def test_beyond_influence_radius_gets_no_force(self):
+        far = self._sim(attractor_block(offset=(100.0, 0.0, 0.0), force=5.0, influence=1.0),
+                        frames=30)
+        self.assertEqual(far.em.particles[0].vel.as_tuple(), (0.0, 0.0, 0.0))
+        unlimited = self._sim(attractor_block(offset=(100.0, 0.0, 0.0), force=5.0,
+                                              influence=-1.0), frames=30)
+        self.assertGreater(unlimited.em.particles[0].vel.x, 0.0)
 
-    def test_zone_multiplies_velocity_instead_of_applying_spring_force(self):
-        """死区内是逐帧速度乘数，弹簧力完全不参与——不能两者都算。
-
-        目标点故意放在跟初速度不同的轴（X）上：如果弹簧力偷偷跟乘数一起算，
-        `vel.x` 会因为被拉向目标点而偏离 0（初速度在 X 轴上是 0），单看 `vel.z`
-        （初速度所在轴）测不出这个泄漏——之前的第一版就是因为轴选得不对，
-        注入这个 bug 都不会 FAIL。
-        """
+    def test_attenuation_zone_multiplies_velocity(self):
         sim = Simulator([spawn_block(loops=1), life_block(keep=1000),
                          vel_block(speed=2.0, direction=(0.0, 0.0, 1.0)),
-                         attractor_block(pos_local=(3.0, 0.0, 0.0), force_static=50.0,
-                                         resist=0.0, zone_radius=10.0, zone_mult=(0.5, 0.0))],
+                         attractor_block(offset=(3.0, 0.0, 0.0), force=0.0,
+                                         atten_radius=10.0, atten_rate=(0.5, 0.0))],
                         SimConfig(seed=1))
         sim.step()
-        p = sim.em.particles[0]
-        # 粒子出生在死区内（离目标点 3 远，半径 10）：Z 轴速度应该恰好被乘了 0.5，
-        # X 轴速度应该仍是 0——如果弹簧力偷偷参与了计算，X 轴会因为被拉向目标点而非零。
-        self.assertAlmostEqual(p.vel.z, 1.0, places=6)
-        self.assertAlmostEqual(p.vel.x, 0.0, places=6,
-                               msg="弹簧力不该在死区内生效，X 轴速度不该偏离 0")
+        self.assertAlmostEqual(sim.em.particles[0].vel.z, 1.0, places=6)
 
-    def test_damping_is_a_continuous_drag_not_a_per_frame_multiply(self):
-        """阻尼是 `accel -= damping * vel` 累进积分，不是 `vel *= (1 - damping)` 直接乘。
-
-        两者只有 `dt == 1` 时才会重合；`per_second`（默认单位）下 `dt = 1/fps != 1`，
-        用错公式这条断言就会假：错误实现在 60fps 下 1 帧后是 `2.0*(1-0.5)=1.0`，
-        正确实现是 `2.0*(1-0.5*dt)≈1.983`。
-        """
+    def test_force_resist_is_per_component_quadratic_drag(self):
+        """v −= 0.5 · ForceResist · v·|v| · min(dt, 1/60)，各分量独立。"""
         sim = Simulator([spawn_block(loops=1), life_block(keep=1000),
                          vel_block(speed=2.0, direction=(1.0, 0.0, 0.0)),
-                         attractor_block(force_static=0.0, resist=0.5)],
+                         attractor_block(force=0.0, resist=0.5)],
                         SimConfig(seed=1, fps=60))
         sim.step()
-        dt = sim.config.dt()
-        expected = 2.0 * (1.0 - 0.5 * dt)
-        self.assertAlmostEqual(sim.em.particles[0].vel.x, expected, places=5)
+        dt = min(sim.config.dt(), 1.0 / 60.0)
+        self.assertAlmostEqual(sim.em.particles[0].vel.x, 2.0 - 0.5 * 0.5 * 4.0 * dt, places=5)
 
-    def test_unknown_mode_falls_back_to_default_and_notes(self):
-        sim = Simulator([spawn_block(loops=1), life_block(keep=100), vel_block(speed=0.0),
-                         attractor_block(flags=1, pos_local=(5.0, 0.0, 0.0),
-                                         force_static=2.0, resist=1.0)],
-                        SimConfig(seed=1))
-        sim.run(10)
-        self.assertGreater(sim.em.particles[0].pos.x, 0.0,
-                           "模式=1 未知，应该退回默认（仅局部偏移）行为，而不是不动")
-        self.assertTrue(any("unknMode" in n for n in sim.em.notes), sim.em.notes)
+    def test_delay_frame_postpones_attraction(self):
+        sim = self._sim(attractor_block(offset=(5.0, 0.0, 0.0), force=2.0, delay=(10.0, 0.0)),
+                        frames=5)
+        self.assertEqual(sim.em.particles[0].vel.as_tuple(), (0.0, 0.0, 0.0))
+
+    def test_joint_mode_falls_back_to_offset_and_notes(self):
+        sim = self._sim(attractor_block(flags=1, offset=(5.0, 0.0, 0.0), force=2.0), frames=10)
+        self.assertGreater(sim.em.particles[0].pos.x, 0.0)
+        self.assertTrue(any("骨骼" in n for n in sim.em.notes), sim.em.notes)

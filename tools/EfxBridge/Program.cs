@@ -1837,9 +1837,9 @@ static int RunExprRotationStats(string[] args)
                     rotationFormulasSeen++;
                     var assignType = bitName switch
                     {
-                        "rotationX" => (int)texpr.rotationX,
-                        "rotationY" => (int)texpr.rotationY,
-                        "rotationZ" => (int)texpr.rotationZ,
+                        "rotationX" => (int)texpr.LocalRotationX,
+                        "rotationY" => (int)texpr.LocalRotationY,
+                        "rotationZ" => (int)texpr.LocalRotationZ,
                         _ => -1,
                     };
                     examples.Add(new
@@ -3950,7 +3950,7 @@ static int RunPtBehaviorCatalog(string[] args)
                         dtBucket.InnerUnkn[v.variable.unkn] = dtBucket.InnerUnkn.GetValueOrDefault(v.variable.unkn) + 1;
                         dtBucket.InnerSize[v.variable.size] = dtBucket.InnerSize.GetValueOrDefault(v.variable.size) + 1;
                         var nameKey = bstr + "::" + name;
-                        string? dataHex = v.variable is ReeLib.Efx.Structs.Pt.PtBehaviorVariableDataPrefabUnknown unk
+                        string? dataHex = v.variable is ReeLib.Efx.Structs.Pt.PtBehaviorVariableRaw unk
                             ? Convert.ToHexString(unk.data ?? Array.Empty<byte>())
                             : null;
                         if (dtBucket.Samples.Count < 40 && dtBucket.SeenNames.Add(nameKey))

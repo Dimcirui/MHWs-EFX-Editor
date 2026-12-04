@@ -197,11 +197,8 @@ def _draw_scalar_prop(layout, node, text: str = "", prop_name: str | None = None
 def _draw_sr_pair(cols, node, primary_text: str, secondary_text: str, entry=None) -> bool:
     """把一个 `{s,r}` 节点画成两列并排：**主值在左，副值在右**。画不了返回 False。
 
-    主值是哪个子节点由 `model.sr_children_ordered()` 定（`Range` 是 `s`、`RangeI` 是 `r`），
-    **不要在这里写死 `s`** ——`Range`/`RangeI` 的 key 集合完全相同，写死会让全部 46 个
-    `RangeI` 字段的两列标签反过来（`Spawn.LoopNum` 的 `(r=1,s=0)` 会显示成"静态 0 / 随机 1"，
-    而真实语义是"循环 1 次、不随机"）。依据见 model.sr_children_ordered() 与
-    docs/SIM_PORT_PLAN.md §8.6。
+    主值是哪个子节点由 `model.sr_children_ordered()` 定（语义化键按 `PAIR_KEY_LABELS` 的顺序，
+    `{s, r}` 是 `s`），别在这里自己挑键。
 
     `entry` 给了就按"角度显示"开关把 FLOAT 分量改画 `degrees_value`——弧度制角度字段的
     `via.Range` 形状（如 `TypeMeshV2.RotationX` / `Velocity3D.Spread`）两个分量都是角度值，
@@ -243,12 +240,12 @@ _DERIVED_FIELD_KEYS = frozenset({
     "componentsCount", "parameterCount", "indicesCount",
     "matExpressionCount", "matExpressionSize", "materialExpressionsCount",
     # PtBehavior
-    "behaviorStringLength", "varCount", "varCount_mhws",
+    "ClassNameLength", "PropertyNum", "varCount_mhws",
     # 材质 / 贴图（TypeMesh 系列）——texPaths 是各条 property 的 texturePath 的汇总副本，
     # 贴图路径本身仍然在每条 property 自己那一行上可编辑
-    "texCount", "texBlockLength", "texPathBlockLength", "texPaths",
+    "TextureNum", "texBlockLength", "texPathBlockLength", "texPaths",
     # PtColorMixer
-    "colorCount",
+    "ColorListNum",
     # 这两个 vendor 不管，是我们自己在 io_tree._refresh_derived_sizes() 里算的，见上面说明
     "propertiesDataSize", "unknDataSize",
 })
@@ -273,7 +270,7 @@ def draw_node(layout, node, attr_type: str | None = None, root_obj=None, attr_ow
     entry = semantics.get_field_entry(attr_type, node.key) if attr_type else None
     if attr_type is not None:
         # 按 ShapeType 之类的兄弟字段切换 label/tooltip/unit——同一个存储槽位在不同模式下
-        # 是完全不同的量（EmitterShape3D 的 ScaleHorizontal/ScaleVertical），见
+        # 是完全不同的量（EmitterShape3D 的 BoxScaleX/BoxScaleZ），见
         # field_label_variants.py 的说明。查不到规则的类型/字段原样返回 entry，零开销。
         entry = field_label_variants.resolve_entry(
             attr_type, node.key, entry,
@@ -392,6 +389,26 @@ def draw_node(layout, node, attr_type: str | None = None, root_obj=None, attr_ow
         _draw_field_help_icon(row, entry)
         return
 
+    pair_info = model.typed_pair_info(node) if dtype == "OBJECT" else None
+    if pair_info is not None:
+        # 语义化成对数值（{center, spread} / {min, max} / {min, maxExclusive} …）：两列，
+        # 标签就是键的语义，主值在左，见 model.PAIR_KEY_LABELS。
+        primary, secondary, labels, keys = pair_info
+        row = layout.row(align=True)
+        split = row.split(factor=_FIELD_SPLIT_FACTOR, align=True)
+        _draw_label(split, label_text)
+        _draw_sr_pair(split.row(align=True), node, labels[0], labels[1], entry)
+        _draw_field_help_icon(row, entry)
+        if keys == ("min", "max") and node.key in model._MIN_MAX_FIELD_NAMES                 and model.node_scalar(secondary) < model.node_scalar(primary):
+            warn = layout.row()
+            warn.alert = True
+            warn.label(text=T("attribute.min_max_crash_warning"), icon="ERROR", translate=False)
+        elif keys == ("min", "maxExclusive")                 and model.node_scalar(secondary) <= model.node_scalar(primary):
+            warn = layout.row()
+            warn.alert = True
+            warn.label(text=T("attribute.half_open_empty_warning"), icon="ERROR", translate=False)
+        return
+
     if dtype == "OBJECT" and model.is_min_max_node(node):
         # SpawnNum/IntervalFrame/EmitterDelayFrame：序列化形状跟普通二维向量一样是 {x, y}，
         # 但实测语义是 min/max（见 model.is_min_max_node() 的说明）。画成 Min/Max 两列，
@@ -413,8 +430,8 @@ def draw_node(layout, node, attr_type: str | None = None, root_obj=None, attr_ow
     # `{s,r}` 形状的四种语义。**主值（左列）由 model.sr_children_ordered() 定**，
     # 四个分支都不许写死 `s`——见 _draw_sr_pair() 的说明。
     if dtype == "OBJECT" and model.is_sr_index_node(node):
-        # SequenceNo：实测 s 恒等于 r+1(或+4)、随机只在 [0,r] 里选——r 才是实际生效的索引，
-        # s 疑似只是配套计数。它是 RangeI，主值正好也是 r，和统一规律自洽。
+        # 保留分支：旧版 `SequenceNo` 的 `{s,r}` 是 (计数, 索引)。新版已是
+        # `{min, maxExclusive}`，`_SR_INDEX_FIELD_NAMES` 为空，这里不会命中。
         row = layout.row(align=True)
         split = row.split(factor=_FIELD_SPLIT_FACTOR, align=True)
         _draw_label(split, label_text)
@@ -447,7 +464,7 @@ def draw_node(layout, node, attr_type: str | None = None, root_obj=None, attr_ow
         return
 
     if dtype == "OBJECT" and model.is_sr_start_span_node(node, attr_type):
-        # EmitterShape3D.ScaleHorizontal/ScaleVertical：(起始角, 扫描跨度)，弧度。
+        # EmitterShape3D.BoxScaleX/BoxScaleZ：(起始角, 扫描跨度)，弧度。
         # 标成 Static/Random 会让人把"我要 360 度"填进第一格（那是起始角），跨度留 0、
         # 形状塌成一条辐条——实测踩过，所以这两格必须各自写清楚是什么。
         row = layout.row(align=True)
@@ -2356,7 +2373,7 @@ _AXIS_GROUPS: dict = {
     ],
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeMeshV2": [
         ("旋转", "Rotation", [("X", "RotationX"), ("Y", "RotationY"), ("Z", "RotationZ")]),
-        ("缩放", "Scale", [("X", "ScaleX"), ("Y", "ScaleY"), ("Z", "ScaleZ")]),
+        ("大小", "Size", [("X", "SizeX"), ("Y", "SizeY"), ("Z", "SizeZ")]),
     ],
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeBillboard3D": [
         ("大小", "Size", [("X", "SizeX"), ("Y", "SizeY")]),
@@ -2372,30 +2389,24 @@ _AXIS_GROUPS: dict = {
         ("缩放变化速率", "Size Change Rate", [("X", "SizeXAdd"), ("Y", "SizeYAdd"), ("Z", "SizeZAdd")]),
         ("缩放变化加速度", "Size Change Accel", [("X", "SizeXAddCoef"), ("Y", "SizeYAddCoef"), ("Z", "SizeZAddCoef")]),
     ],
-    # Transform3DModifier：全部 54 个 unknN 都是纯量字段，没有一个是真正的 via.Range 复合
-    # 类型——但 unkn1/unkn2 这类"值+随机值"仍然是同一个概念的两个物理字段（见
-    # semantics/mhws_field_labels.json 对应 evidence），axis 元组用 3 项
-    # (轴标签, 值字段名, 随机值字段名) 而不是通常的 2 项，触发 _draw_axis_group() 里
-    # 的并排绘制分支（同一行画两个独立字段，不是拆一个 Range 节点的 s/r）。
     "ReeLib.Efx.Structs.Transforms.EFXAttributeTransform3DModifier": [
-        ("位移", "Position", [("X", "unkn1", "unkn2"), ("Y", "unkn3", "unkn4"), ("Z", "unkn5", "unkn6")]),
-        ("旋转", "Rotation", [("X", "unkn7", "unkn8"), ("Y", "unkn9", "unkn10"), ("Z", "unkn11", "unkn12")]),
-        ("缩放增量", "Scale Delta", [("X", "unkn13", "unkn14"), ("Y", "unkn15", "unkn16"), ("Z", "unkn17", "unkn18")]),
-        ("位移速度", "Velocity", [("X", "unkn19", "unkn20"), ("Y", "unkn23", "unkn24"), ("Z", "unkn27", "unkn28")]),
-        ("位移速度变动系数", "Velocity Coefficient", [("X", "unkn21", "unkn22"), ("Y", "unkn25", "unkn26"), ("Z", "unkn29", "unkn30")]),
-        ("旋转角速度", "Angular Velocity", [("X", "unkn31", "unkn32"), ("Y", "unkn35", "unkn36"), ("Z", "unkn39", "unkn40")]),
-        ("角速度变动系数", "Angular Velocity Coefficient", [("X", "unkn33", "unkn34"), ("Y", "unkn37", "unkn38"), ("Z", "unkn41", "unkn42")]),
-        ("缩放速度", "Scale Velocity", [("X", "unkn43", "unkn44"), ("Y", "unkn47", "unkn48"), ("Z", "unkn51", "unkn52")]),
-        ("缩放速度变动系数", "Scale Velocity Coefficient", [("X", "unkn45", "unkn46"), ("Y", "unkn49", "unkn50"), ("Z", "unkn53", "unkn54")]),
+        ("位移", "Translation", [(a, "Translate" + a) for a in "XYZ"]),
+        ("旋转", "Rotation", [(a, "Rotate" + a) for a in "XYZ"]),
+        ("缩放增量", "Scale Delta", [(a, "Scale" + a) for a in "XYZ"]),
+        ("位移速度", "Translation Velocity", [(a, "Translate" + a + "Add") for a in "XYZ"]),
+        ("位移速度系数", "Translation Velocity Coef", [(a, "Translate" + a + "AddCoef") for a in "XYZ"]),
+        ("角速度", "Rotation Velocity", [(a, "Rotate" + a + "Add") for a in "XYZ"]),
+        ("角速度系数", "Rotation Velocity Coef", [(a, "Rotate" + a + "AddCoef") for a in "XYZ"]),
+        ("缩放速度", "Scale Velocity", [(a, "Scale" + a + "Add") for a in "XYZ"]),
+        ("缩放速度系数", "Scale Velocity Coef", [(a, "Scale" + a + "AddCoef") for a in "XYZ"]),
     ],
-    # EFXAttributeAttractor：`ForceStatic`/`ForceBiRand` 是两个独立 float（不是一个 via.Range
-    # 节点），版本可用性不同（`ForceStatic` 恒可用，`ForceBiRand` 只在 DD2+），拆分原因见
-    # vendor 源码注释和 tools/vendor-patches/README.md #0007。用单轴（空标签）的 3/4 项写法
-    # 拼成一行，副值列文案传 "BiRand" 而不是默认的 "Random"——实测是双向对称随机
-    # `[Static-x, Static+x]`，标成 Random 会让人以为是标准 `[Static, Static+Random]`，
-    # 见 docs/PITFALLS.md #29。
+    # Attractor 的吸引力和随机幅度是两个独立 float，拼成一行；随机幅度是 ForceScale ± 本值，
+    # 副值列写 "±Random"。
     "ReeLib.Efx.Structs.Misc.EFXAttributeAttractor": [
-        ("力", "Force", [("", "ForceStatic", "ForceBiRand", "BiRand")]),
+        ("吸引力", "Force Scale", [("", "ForceScale", "ForceScaleRandom", "±Random")]),
+        ("反推力", "Reversal Force", [("", "ReversalForceScale", "ReversalForceScaleRandom", "±Random")]),
+        ("反推距离", "Reversal Distance", [("", "ReversalDistance", "ReversalDistanceRandom", "±Random")]),
+        ("区域尺寸", "Region Size", [(a, "AttractShapeSize" + a) for a in "XYZ"]),
     ],
 }
 
@@ -2407,7 +2418,7 @@ def _resolve_axis_groups(attr_type: str | None, node_by_key: dict):
 
     每根轴是 `(轴标签, 字段名)`（单字段，常见情形）或 `(轴标签, 值字段名, 随机值字段名[, 副值
     列文案])`（两个独立纯量字段拼一行，见 `EFXAttributeTransform3DModifier` 那批 unknN；第 4
-    项是可选的纯文本列头覆盖，比如 `EFXAttributeAttractor.Force` 用 "BiRand"，**不是字段名**，
+    项是可选的纯文本列头覆盖，比如 Attractor 的吸引力用 "±Random"，**不是字段名**，
     不能跟着 `axis[1:]` 一起当字段名找）——固定取 `axis[1:2]`（单字段）或 `axis[1:3]`
     （双字段+可选文案），两种形状都吃得下。"""
     group_at: dict = {}
@@ -2439,12 +2450,8 @@ def _draw_axis_group(layout, attr_type: str, label_zh: str, label_en: str, axes,
         _draw_label(split, axis_label)
         cols = split.row(align=True)
         if len(axis) >= 3:
-            # 两个独立纯量字段（不是一个 Range 节点拆出来的 s/r）拼一行——
-            # `EFXAttributeTransform3DModifier` 那批 unknN "值/随机值" 对，见
-            # `_AXIS_GROUPS` 头部说明。标签默认沿用 sr_pair 的 Static/Random 措辞；
-            # 第 4 项可选，覆盖副值列的文案（比如 EFXAttributeAttractor.Force 那对
-            # 实测是双向对称随机、不是标准 [Static,Static+Random]，标成 Random 会
-            # 误导，用 "BiRand" 区分）。
+            # 两个独立纯量字段（不是一个成对节点）拼一行，如 Attractor 的
+            # ForceScale / ForceScaleRandom。第 4 项可选，覆盖副值列的文案。
             value_key, jitter_key = axis[1], axis[2]
             jitter_text = axis[3] if len(axis) >= 4 else "Random"
             value_node = node_by_key[value_key]
@@ -2460,7 +2467,10 @@ def _draw_axis_group(layout, attr_type: str, label_zh: str, label_en: str, axes,
         base = axis[1]
         node = node_by_key[base]
         entry = semantics.get_field_entry(attr_type, base)
-        if model.is_static_random_node(node, attr_type):
+        pair_info = model.typed_pair_info(node)
+        if pair_info is not None:
+            _draw_sr_pair(cols, node, pair_info[2][0], pair_info[2][1], entry)
+        elif model.is_static_random_node(node, attr_type):
             _draw_sr_pair(cols, node, "Static", "Random", entry)
         elif model.is_sr_min_max_node(node) or model.is_pair_min_max_node(node, attr_type):
             half_open = model.is_half_open_max_node(node)

@@ -241,7 +241,7 @@ def _verify_bookkeeping_hidden(obj, report) -> None:
     report.check("记账字段不出现在字段列表里", not leaked, str(leaked))
 
     exported = io_tree.export_attribute_object(obj)
-    present = [k for k in ("propertiesDataSize", "texCount", "texPathBlockLength", "texPaths")
+    present = [k for k in ("propertiesDataSize", "TextureNum", "texPathBlockLength", "texPaths")
                if k in exported]
     report.check("记账字段仍然照常导出（隐藏的是界面不是数据）", len(present) == 4, str(present))
 
@@ -470,22 +470,24 @@ def verify(efx_path: pathlib.Path, mdf_path: str, workdir: pathlib.Path, report:
     _verify_mismatch_marking(node, obj, mdf_path, report)
     _verify_texture_branch(root_col, node, material_path, entries, workdir, report)
 
-    # ---- 把 bug 注回去，确认防护真的会 FAIL（验证纪律）-------------------
+    # ---- 停掉我们这层的重算，vendor 自己也要把 propertiesDataSize 算对 -------
+    # 0.4 起 vendor 写出前按 `properties.Count * MdfProperty.GetSize()` 重算
+    # （`EfxTypeMesh.cs`，同步自 RE-MotionVfxStudio），`io_tree._refresh_derived_sizes()`
+    # 降为第二道。旧版这里断言"停掉重算导出必须失败"，前提已经不成立。
     bpy.ops.efx_re.mdf_property_add(candidate=str(pick["utf8Hash"]))
+    expected = len(node.children)
     original = io_tree._refresh_derived_sizes
     io_tree._refresh_derived_sizes = lambda attr_dict, version: None
     try:
-        broken = _export(root_col, workdir / "broken.efx")
-        bridge.dump_efx(broken)
-        injected_fails = False
-    except Exception:
-        injected_fails = True
+        unrefreshed = _export(root_col, workdir / "unrefreshed.efx")
+        props, size = _read_back_properties(unrefreshed)
     finally:
         io_tree._refresh_derived_sizes = original
     report.check(
-        "停掉 propertiesDataSize 重算之后，同样的导出必须失败",
-        injected_fails,
-        "防护无效：不重算 propertiesDataSize 也能写出可读的文件，说明这条检查测不到东西",
+        "停掉我们这层的 propertiesDataSize 重算，vendor 写出的文件仍然条数和字节长度都对",
+        props is not None and len(props) == expected and size == expected * 32,
+        f"读回 {None if props is None else len(props)} 条 / {size} 字节，应为 {expected} 条 / "
+        f"{expected * 32} 字节",
     )
 
 

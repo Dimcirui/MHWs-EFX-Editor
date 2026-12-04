@@ -6,14 +6,15 @@ efx_sim/behaviors/rotateanim.py —— `RotateAnim`（逐帧旋转动画，写 `
 "Coef" 是这个量本身每帧要乘一次的系数），但只有**逐轴一组**——MHWs 的 `RotateAnim` 没有
 `ScaleAnim.SizeScalarAdd` 那种"三轴同步"的整体分量，`RotationAddX/Y/Z` 各自独立：
 
-    RotationAddX/Y/Z    Range   每帧加到 p.rot 对应分量上的角度增量（弧度）
-    RotationCoefX/Y/Z   Range   上面那个增量本身每帧的衰减/增长系数（1=不变）
-    RotationDelayFrame  RangeI  延迟多少帧才开始（三轴共用一个延迟，不像 ScaleAnim 分两组）
+    RotationAddX/Y/Z    {center, spread}  每帧加到 p.rot 对应分量上的角度增量（弧度）
+    RotationCoefX/Y/Z   {center, spread}  上面那个增量本身每帧的衰减/增长系数（1=不变）
+    RotationDelayFrame  {s, r} 整数       延迟多少帧才开始（三轴共用一个延迟，不像 ScaleAnim 分两组）
 
 `RotateAnimDelayFrame`（TypeID 86，独立的伴生属性，同 `ScaleAnimDelayFrame` 的地位）
 --------------------------------------------------------------------------------
-只有 `frameDelay`/`unkn2`，处理方式照抄 `scaleanim.py::ScaleAnimDelayFrame` 那一节：
-当整体启动延迟，`unkn2` 不消费、非 0 时 note，注册一个空壳类避免被误报"未模拟"。
+只有 `DelayFrameS`/`DelayFrameR`（REasy 里是一对 static/random 的两半），处理方式照抄
+`scaleanim.py::ScaleAnimDelayFrame` 那一节：`DelayFrameS` 当整体启动延迟，`DelayFrameR`
+不消费、非 0 时 note，注册一个空壳类避免被误报"未模拟"。
 
 写进 `p.rot` 之后，谁读、怎么读是各渲染体自己的事
 --------------------------------------------------
@@ -69,9 +70,9 @@ class RotateAnim(Behavior):
         if f.i("Flags"):
             em.note("RotateAnim.Flags=%d 未参与模拟（取值语义未确认）" % f.i("Flags"))
         delay_f = em.f(DELAY_TYPE_NAME)
-        if delay_f is not None and delay_f.i("unkn2"):
-            em.note("RotateAnimDelayFrame.unkn2=%d 未参与模拟（取值语义未确认）"
-                    % delay_f.i("unkn2"))
+        if delay_f is not None and delay_f.i("DelayFrameR"):
+            em.note("RotateAnimDelayFrame.DelayFrameR=%d 未参与模拟（随机部分的取法未确认）"
+                    % delay_f.i("DelayFrameR"))
         for name in _NOT_WIRED_RENDER_BODIES:
             if em.f(name) is not None:
                 em.note("RotateAnim 未接入 %s 的渲染（屏幕空间自转需要相机朝向标定，"
@@ -84,7 +85,7 @@ class RotateAnim(Behavior):
         mode = em.config.random_dist
 
         delay_f = em.f(DELAY_TYPE_NAME)
-        start_delay = max(0, delay_f.i("frameDelay")) if delay_f is not None else 0
+        start_delay = max(0, delay_f.i("DelayFrameS")) if delay_f is not None else 0
         start_delay += max(0, f.roll_int("RotationDelayFrame", rng, mode))
 
         vel = [f.roll("RotationAddX", rng, mode), f.roll("RotationAddY", rng, mode),

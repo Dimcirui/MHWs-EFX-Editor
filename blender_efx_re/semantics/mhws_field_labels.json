@@ -444,22 +444,6 @@
         ]
       }
     },
-    "ReeLib.Efx.Structs.Transforms.EFXAttributeTransform2DExpression": {
-      "scaleX": {
-        "label_zh": "X 缩放",
-        "confidence": "direct_translation_self_evident",
-        "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
-        "tester": "user+assistant",
-        "date": "2026-09-09"
-      },
-      "scaleY": {
-        "label_zh": "Y 缩放",
-        "confidence": "direct_translation_self_evident",
-        "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
-        "tester": "user+assistant",
-        "date": "2026-09-09"
-      }
-    },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeBillboard3D": {
       "Flags": {
         "label_zh": "标志位",
@@ -473,13 +457,35 @@
             "mask": 4,
             "label_zh": "启用强度",
             "label_en": "Enable Intensity",
-            "items": [[0, "关闭", "Off"], [1, "启用", "On"]]
+            "items": [
+              [
+                0,
+                "关闭",
+                "Off"
+              ],
+              [
+                1,
+                "启用",
+                "On"
+              ]
+            ]
           },
           {
             "mask": 16,
             "label_zh": "启用颜色随机范围",
             "label_en": "Enable Color Range",
-            "items": [[0, "关闭", "Off"], [1, "启用", "On"]]
+            "items": [
+              [
+                0,
+                "关闭",
+                "Off"
+              ],
+              [
+                1,
+                "启用",
+                "On"
+              ]
+            ]
           }
         ]
       },
@@ -520,14 +526,14 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "AlphaRate": {
+      "EdgeBlendRange": {
         "label_zh": "透明度倍率",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "EdgeBlendRange": {
+      "AlphaRate": {
         "label_zh": "边缘融合范围",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
@@ -596,14 +602,14 @@
       }
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeBillboard3DExpression": {
-      "color": {
+      "Color": {
         "label_zh": "颜色",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
         "tester": "user+assistant",
         "date": "2026-09-09"
       },
-      "colorRange": {
+      "ColorAlpha": {
         "label_zh": "颜色范围",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
@@ -755,21 +761,21 @@
         "date": "2026-09-10",
         "unit": "angle_radians"
       },
-      "ScaleX": {
+      "SizeX": {
         "label_zh": "X 轴缩放",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ScaleY": {
+      "SizeY": {
         "label_zh": "Y 轴缩放",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ScaleZ": {
+      "SizeZ": {
         "label_zh": "Z 轴缩放",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
@@ -799,22 +805,6 @@
         "date": "2026-09-10"
       }
     },
-    "ReeLib.Efx.Structs.Transforms.EFXAttributeVelocity2DExpression": {
-      "speed": {
-        "label_zh": "初速度",
-        "confidence": "borrowed_short_label_from_mhwi",
-        "evidence": "字段名对照姊妹项目 EFX-Editor（MHWI）同名/近似字段得出短标签提示，只借用了 MHWI 的中文短标签措辞，未采纳其详细 tooltip 内容——两边引擎（RE Engine vs MT Framework）字段名相同不代表取值语义/计算方式完全一致，未逐一验证",
-        "tester": "user+assistant",
-        "date": "2026-09-09"
-      },
-      "gravity": {
-        "label_zh": "重力",
-        "confidence": "direct_translation_self_evident",
-        "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
-        "tester": "user+assistant",
-        "date": "2026-09-09"
-      }
-    },
     "ReeLib.Efx.Structs.Transforms.EFXAttributeVelocity3D": {
       "Flags": {
         "label_zh": "标志位",
@@ -828,13 +818,35 @@
             "mask": 1,
             "label_zh": "启用继承速度比例 (A)",
             "label_en": "Enable Inherit Rate (A)",
-            "items": [[0, "关闭", "Off"], [1, "启用", "On"]]
+            "items": [
+              [
+                0,
+                "关闭",
+                "Off"
+              ],
+              [
+                1,
+                "启用",
+                "On"
+              ]
+            ]
           },
           {
             "mask": 2,
             "label_zh": "启用继承速度比例 (B)",
             "label_en": "Enable Inherit Rate (B)",
-            "items": [[0, "关闭", "Off"], [1, "启用", "On"]]
+            "items": [
+              [
+                0,
+                "关闭",
+                "Off"
+              ],
+              [
+                1,
+                "启用",
+                "On"
+              ]
+            ]
           }
         ]
       },
@@ -953,14 +965,14 @@
       }
     },
     "ReeLib.Efx.Structs.Transforms.EFXAttributeVelocity3DExpression": {
-      "speed": {
+      "Speed": {
         "label_zh": "初速度",
         "confidence": "borrowed_short_label_from_mhwi",
         "evidence": "字段名对照姊妹项目 EFX-Editor（MHWI）同名/近似字段得出短标签提示，只借用了 MHWI 的中文短标签措辞，未采纳其详细 tooltip 内容——两边引擎（RE Engine vs MT Framework）字段名相同不代表取值语义/计算方式完全一致，未逐一验证",
         "tester": "user+assistant",
         "date": "2026-09-09"
       },
-      "velocityX": {
+      "DirectionX": {
         "label_zh": "X 基准点偏置",
         "tooltip_zh": "逐轴速度计算的基准偏置分量，配合 divergence 类字段使用；具体公式未知。",
         "confidence": "borrowed_short_label_from_mhwi",
@@ -968,7 +980,7 @@
         "tester": "user+assistant",
         "date": "2026-09-09"
       },
-      "velocityY": {
+      "DirectionY": {
         "label_zh": "Y 基准点偏置",
         "tooltip_zh": "见 velocityX。",
         "confidence": "borrowed_short_label_from_mhwi",
@@ -976,7 +988,7 @@
         "tester": "user+assistant",
         "date": "2026-09-09"
       },
-      "velocityZ": {
+      "DirectionZ": {
         "label_zh": "Z 基准点偏置",
         "tooltip_zh": "见 velocityX。",
         "confidence": "borrowed_short_label_from_mhwi",
@@ -1131,7 +1143,7 @@
         "tester": "user (live test 2026-09-17) + assistant",
         "date": "2026-09-17"
       },
-      "RangeDivideAxis": {
+      "DivideAxis": {
         "label_zh": "等分坐标轴",
         "tooltip_zh": "选这根轴当均分的垂线方向。仅立方体生效。",
         "confidence": "confirmed",
@@ -1155,7 +1167,7 @@
         "date": "2026-09-17",
         "tooltip_zh": "开启后改变基础形状轮廓（立方体变四棱锥、球体两侧内凹、圆柱变圆锥），常与等分间隔搭配使用。"
       },
-      "ScaleHorizontal": {
+      "BoxScaleX": {
         "label_zh": "水平扫描",
         "tooltip_zh": "含义随形状变化（见 evidence）；需勾选“启用扩展”才生效。",
         "confidence": "likely",
@@ -1163,7 +1175,7 @@
         "tester": "user (live test 2026-09-17) + assistant",
         "date": "2026-09-17"
       },
-      "ScaleVertical": {
+      "BoxScaleZ": {
         "label_zh": "垂直扫描",
         "tooltip_zh": "含义随形状变化（见 evidence）；需勾选“启用扩展”才生效。",
         "confidence": "likely",
@@ -1249,14 +1261,14 @@
         "tester": "user+assistant",
         "date": "2026-09-09"
       },
-      "projectionOffset": {
+      "ProjectionOffset": {
         "label_zh": "投影偏移",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
         "tester": "user+assistant",
         "date": "2026-09-09"
       },
-      "projectionDist": {
+      "ProjectionDist": {
         "label_zh": "投影距离",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
@@ -1348,7 +1360,7 @@
       }
     },
     "ReeLib.Efx.Structs.Transforms.EFXAttributeTransform3DModifier": {
-      "unkn0": {
+      "Flags": {
         "label_zh": "启用功能位图",
         "tooltip_zh": "按位标记本 Modifier 启用了哪几组子功能？具体位含义未逐位破解。",
         "confidence": "guess",
@@ -1356,15 +1368,7 @@
         "tester": "assistant (corpus value-distribution fingerprinting)",
         "date": "2026-09-17"
       },
-      "unkn1": {
-        "label_zh": "X 轴位移",
-        "tooltip_zh": "推测：一次性生成时的随机位移，X 轴分量。",
-        "confidence": "guess",
-        "evidence": "结构位置对称于已确认的 unkn7~unkn12（旋转静态角度+随机值三对）：unkn1~unkn6 紧跟在开关位图 unkn0 之后、旋转静态角度组之前，同样是三对 (值,随机值) 排列。取值是普通小数量级（非弧度常数），猜测是位移而非角度；具体单位（是否和 Transform3D.LocalPosition 一样是米）未经游戏内实测确认",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn2": {
+      "TranslateX": {
         "label_zh": "X 轴位移随机值",
         "tooltip_zh": "见 unkn1，X 轴位移在此基础上的随机浮动范围。",
         "confidence": "guess",
@@ -1372,15 +1376,7 @@
         "tester": "assistant (corpus value-distribution fingerprinting)",
         "date": "2026-09-17"
       },
-      "unkn3": {
-        "label_zh": "Y 轴位移",
-        "tooltip_zh": "见 unkn1。",
-        "confidence": "guess",
-        "evidence": "见 unkn1 的 evidence；取值范围比 X/Z 更宽（最大到 ±7.0），三轴不对称，但 EmitterShape3D 等其它属性里 Y 轴（游戏坐标系的竖直轴）表现和 X/Z 不同也有先例",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn4": {
+      "TranslateY": {
         "label_zh": "Y 轴位移随机值",
         "tooltip_zh": "见 unkn1。",
         "confidence": "guess",
@@ -1388,15 +1384,7 @@
         "tester": "assistant (corpus value-distribution fingerprinting)",
         "date": "2026-09-17"
       },
-      "unkn5": {
-        "label_zh": "Z 轴位移",
-        "tooltip_zh": "见 unkn1。",
-        "confidence": "guess",
-        "evidence": "见 unkn1 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn6": {
+      "TranslateZ": {
         "label_zh": "Z 轴位移随机值",
         "tooltip_zh": "见 unkn1。",
         "confidence": "guess",
@@ -1404,16 +1392,7 @@
         "tester": "assistant (corpus value-distribution fingerprinting)",
         "date": "2026-09-17"
       },
-      "unkn7": {
-        "label_zh": "X 轴旋转角度",
-        "unit": "angle_radians",
-        "tooltip_zh": "弧度制欧拉角，X 轴旋转角度。",
-        "confidence": "likely",
-        "evidence": "010 Editor 模板 RE_EFX_STRUCTS.btx 里 Transform3DModifier 结构体按物理顺序排列 RotationX/rotationXJitter/RotationY/rotationYJitter/RotationZ/rotationZJitter 六个字段，逐字段带中文注释，但该结构体在 C# 侧全部 54 个字段都叫 unkn0~unkn53，按名字或按整体顺序都对不上（结构体前段字段数量两边不一致，见 unkn0/unkn1 附近的错位）。用 EfxBridge fieldstats 对真实语料（9168/9221 文件解析成功，6400 个实例）逐字段统计取值分布，发现 unkn7~unkn12 六个字段的实测值全部是 π 的整数分之一（如 3.1415927、1.5707964、0.5235988、0.34906587 等典型角度制弧度值），与模板同一位置的六个角度字段完全吻合，据此按局部顺序对齐（不是对整个结构体做顺序对齐）",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-10"
-      },
-      "unkn8": {
+      "RotateX": {
         "label_zh": "X 轴旋转随机值",
         "unit": "angle_radians",
         "tooltip_zh": "见 unkn7（rotationXJitter，X 轴旋转角度的随机浮动范围）。",
@@ -1422,16 +1401,7 @@
         "tester": "assistant (corpus value-distribution fingerprinting)",
         "date": "2026-09-10"
       },
-      "unkn9": {
-        "label_zh": "Y 轴旋转角度",
-        "unit": "angle_radians",
-        "tooltip_zh": "见 unkn7。",
-        "confidence": "likely",
-        "evidence": "见 unkn7 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-10"
-      },
-      "unkn10": {
+      "RotateY": {
         "label_zh": "Y 轴旋转随机值",
         "unit": "angle_radians",
         "tooltip_zh": "见 unkn7。取值呈双峰分布（0 或 π 各约一半），更像是否翻转 180 度的开关而不是连续随机范围。",
@@ -1440,16 +1410,7 @@
         "tester": "assistant (corpus value-distribution fingerprinting)",
         "date": "2026-09-10"
       },
-      "unkn11": {
-        "label_zh": "Z 轴旋转角度",
-        "unit": "angle_radians",
-        "tooltip_zh": "见 unkn7。",
-        "confidence": "likely",
-        "evidence": "见 unkn7 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-10"
-      },
-      "unkn12": {
+      "RotateZ": {
         "label_zh": "Z 轴旋转随机值",
         "unit": "angle_radians",
         "tooltip_zh": "见 unkn7。",
@@ -1458,15 +1419,7 @@
         "tester": "assistant (corpus value-distribution fingerprinting)",
         "date": "2026-09-10"
       },
-      "unkn13": {
-        "label_zh": "X 轴缩放增量",
-        "tooltip_zh": "推测：一次性生成时叠加到基础缩放上的随机增量，X 轴分量，0=不额外缩放。",
-        "confidence": "guess",
-        "evidence": "unkn13/unkn15/unkn17（X/Y/Z 三轴同位字段）取值分布逐值完全相同，对应的 unkn14/unkn16/unkn18（随机值字段）也彼此完全相同——典型的'三轴独立开槽、编辑器里常三轴填同一个值'模式。**改判为加法增量而非乘法倍率**（2026-09-17 修正）：93.6%（6006/6412）恒为 0.0，只有约 6% 落在 1.0/0.78/0.7/0.8/1.5/1.2/2.0/3.0 附近——如果 1.0 是'不缩放'的中性值，全语料理应以 1.0 为压倒性众数（像 Transform3D.LocalScale 那样），但实际众数是 0.0，说明这是叠加在基础缩放（Transform3D.LocalScale，默认 1.0）之上的**增量**，0 表示不叠加、非零时是'额外放大/缩小多少'。和已确认的'变动系数'字段（unkn33 等，众数确实在 1.0 附近）不是同一种量，不要混用同一套'1=中性'的读法。结构位置紧跟在已确认的旋转静态角度组（unkn7~unkn12）之后，猜测三段静态随机（位移 unkn1~6/旋转 unkn7~12/缩放 unkn13~18）到此结束",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn14": {
+      "ScaleX": {
         "label_zh": "X 轴缩放增量随机值",
         "tooltip_zh": "见 unkn13。",
         "confidence": "guess",
@@ -1474,15 +1427,7 @@
         "tester": "assistant (corpus value-distribution fingerprinting)",
         "date": "2026-09-17"
       },
-      "unkn15": {
-        "label_zh": "Y 轴缩放增量",
-        "tooltip_zh": "见 unkn13。",
-        "confidence": "guess",
-        "evidence": "见 unkn13 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn16": {
+      "ScaleY": {
         "label_zh": "Y 轴缩放增量随机值",
         "tooltip_zh": "见 unkn13。",
         "confidence": "guess",
@@ -1490,15 +1435,7 @@
         "tester": "assistant (corpus value-distribution fingerprinting)",
         "date": "2026-09-17"
       },
-      "unkn17": {
-        "label_zh": "Z 轴缩放增量",
-        "tooltip_zh": "见 unkn13。",
-        "confidence": "guess",
-        "evidence": "见 unkn13 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn18": {
+      "ScaleZ": {
         "label_zh": "Z 轴缩放增量随机值",
         "tooltip_zh": "见 unkn13。",
         "confidence": "guess",
@@ -1506,15 +1443,7 @@
         "tester": "assistant (corpus value-distribution fingerprinting)",
         "date": "2026-09-17"
       },
-      "unkn19": {
-        "label_zh": "X 轴位移速度",
-        "tooltip_zh": "推测：逐帧叠加的持续位移速度，X 轴分量。",
-        "confidence": "guess",
-        "evidence": "结构对齐已确认的 unkn31~unkn42（持续旋转角速度，三轴各 4 字段：速度/随机值/变动系数/变动系数随机值）：unkn19~unkn30 紧跟在三段静态随机之后、旋转角速度组之前，同样是三轴各 4 字段排列，且 unkn21/25/29 三个字段和已确认的'变动系数'（unkn33/37/41）一样呈 0.0/~1.0 双峰分布，unkn22/26 也和'变动系数随机值'一样恒为 0（fieldstats 键名带 .value 后缀，C# 反射判定为 nullable）；第三轴对应的 unkn30 虽然取值同样近乎恒为 0，但 C# 侧类型是普通 float 而非 nullable，和前两轴不完全一致，此处按同一组处理但注明类型上的这个小差异。命名参照姊妹项目 TRANSFORM3D behavior 的 translation velocity 分组（docs/SIM_PORT_PLAN.md §5.1）。取值量级不是弧度常数，猜测对应位移而非角度。未做游戏内实测",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn20": {
+      "TranslateXAdd": {
         "label_zh": "X 轴位移速度随机值",
         "tooltip_zh": "见 unkn19。",
         "confidence": "guess",
@@ -1522,7 +1451,7 @@
         "tester": "assistant (corpus value-distribution fingerprinting)",
         "date": "2026-09-17"
       },
-      "unkn21": {
+      "TranslateXAddCoef": {
         "label_zh": "X 轴位移速度变动系数",
         "tooltip_zh": "1=匀速，大于 1 加速，小于 1 减速。",
         "confidence": "guess",
@@ -1530,253 +1459,7 @@
         "tester": "assistant (corpus value-distribution fingerprinting)",
         "date": "2026-09-17"
       },
-      "unkn22": {
-        "label_zh": "X 轴位移速度变动随机值",
-        "tooltip_zh": "见 unkn21，在变动系数基础上叠加的随机波动，绝大多数情况下不设置。",
-        "confidence": "guess",
-        "evidence": "见 unkn19 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn23": {
-        "label_zh": "Y 轴位移速度",
-        "tooltip_zh": "见 unkn19。",
-        "confidence": "guess",
-        "evidence": "见 unkn19 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn24": {
-        "label_zh": "Y 轴位移速度随机值",
-        "tooltip_zh": "见 unkn19。",
-        "confidence": "guess",
-        "evidence": "见 unkn19 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn25": {
-        "label_zh": "Y 轴位移速度变动系数",
-        "tooltip_zh": "见 unkn21。",
-        "confidence": "guess",
-        "evidence": "见 unkn19 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn26": {
-        "label_zh": "Y 轴位移速度变动随机值",
-        "tooltip_zh": "见 unkn22。",
-        "confidence": "guess",
-        "evidence": "见 unkn19 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn27": {
-        "label_zh": "Z 轴位移速度",
-        "tooltip_zh": "见 unkn19。",
-        "confidence": "guess",
-        "evidence": "见 unkn19 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn28": {
-        "label_zh": "Z 轴位移速度随机值",
-        "tooltip_zh": "见 unkn19。",
-        "confidence": "guess",
-        "evidence": "见 unkn19 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn29": {
-        "label_zh": "Z 轴位移速度变动系数",
-        "tooltip_zh": "见 unkn21。",
-        "confidence": "guess",
-        "evidence": "见 unkn19 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn30": {
-        "label_zh": "Z 轴位移速度变动随机值",
-        "tooltip_zh": "见 unkn22。绝大多数情况下不设置（恒为 0）。",
-        "confidence": "guess",
-        "evidence": "见 unkn19 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn31": {
-        "label_zh": "X 轴随机方向旋转角速度",
-        "unit": "angle_radians",
-        "tooltip_zh": "弧度制（1 度约 0.0175）。控制持续旋转的角速度，不是静态角度。",
-        "confidence": "likely",
-        "evidence": "同一结构体（Transform3DModifier）继续用取值分布指纹法对齐：确认 unkn0=unkn1_0、unkn29=unkn1_29、unkn45=unkn1_45（外加已确认的 unkn7=RotationX）后，发现这三个锚点相对模板物理顺序的偏移量都恒为 +2（模板比 C# 侧多出 unknSeqNum、mhws_unkn0 两个开头字段，此后全程无漂移），据此把偏移量应用到模板里 x/x1/x2/x3/y/y1/y2/y3/z/z1/z2/z3 这十二个具名字段，逐个用 EfxBridge fieldstats 全语料统计核实：unkn31/35/39（x/y/z 基准角速度）取值都是角度制整数分之弧度、unkn32/36/40（x1/y1/z1 随机值）同样是角度制但幅度更小、unkn33/37/41（x2/y2/z2 变动值）取值高度集中在 1.0 附近（与模板注释\"1匀速，大于1加速小于1减速\"精确吻合）、unkn34.value/unkn38/unkn42（x3/y3/z3 变动随机值）几乎恒为 0（与模板注释\"在上面值基础上随机加减\"这种极少用到的三级微调项吻合，unkn34 甚至在 C# 反射里被识别成 nullable 字段）——x/y/z 三组分布形状两两对应，内部自洽",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-10"
-      },
-      "unkn32": {
-        "label_zh": "X 轴角速度随机值",
-        "unit": "angle_radians",
-        "tooltip_zh": "见 unkn31。",
-        "confidence": "likely",
-        "evidence": "见 unkn31 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-10"
-      },
-      "unkn33": {
-        "label_zh": "X 轴角速度变动系数",
-        "tooltip_zh": "1=匀速，大于 1 加速，小于 1 减速；近 70% 的实例取值恰为 1.0。",
-        "confidence": "likely",
-        "evidence": "见 unkn31 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-10"
-      },
-      "unkn34": {
-        "label_zh": "X 轴角速度变动随机值",
-        "tooltip_zh": "在 unkn33（变动系数）基础上叠加的随机波动，绝大多数情况下不设置（恒为 0）。",
-        "confidence": "likely",
-        "evidence": "见 unkn31 的 evidence；该字段在 C# 反射里表现为 nullable（EfxBridge fieldstats 输出键名是 unkn34.value 而非 unkn34），与模板注释里\"在上面值基础上随机加减\"这种极少用到的三级微调项定位一致",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-10"
-      },
-      "unkn35": {
-        "label_zh": "Y 轴随机方向旋转角速度",
-        "unit": "angle_radians",
-        "tooltip_zh": "见 unkn31。",
-        "confidence": "likely",
-        "evidence": "见 unkn31 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-10"
-      },
-      "unkn36": {
-        "label_zh": "Y 轴角速度随机值",
-        "unit": "angle_radians",
-        "tooltip_zh": "见 unkn31。",
-        "confidence": "likely",
-        "evidence": "见 unkn31 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-10"
-      },
-      "unkn37": {
-        "label_zh": "Y 轴角速度变动系数",
-        "tooltip_zh": "见 unkn33。",
-        "confidence": "likely",
-        "evidence": "见 unkn31 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-10"
-      },
-      "unkn38": {
-        "label_zh": "Y 轴角速度变动随机值",
-        "tooltip_zh": "见 unkn34。",
-        "confidence": "likely",
-        "evidence": "见 unkn31 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-10"
-      },
-      "unkn39": {
-        "label_zh": "Z 轴随机方向旋转角速度",
-        "unit": "angle_radians",
-        "tooltip_zh": "见 unkn31。",
-        "confidence": "likely",
-        "evidence": "见 unkn31 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-10"
-      },
-      "unkn40": {
-        "label_zh": "Z 轴角速度随机值",
-        "unit": "angle_radians",
-        "tooltip_zh": "见 unkn31。",
-        "confidence": "likely",
-        "evidence": "见 unkn31 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-10"
-      },
-      "unkn41": {
-        "label_zh": "Z 轴角速度变动系数",
-        "tooltip_zh": "见 unkn33。",
-        "confidence": "likely",
-        "evidence": "见 unkn31 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-10"
-      },
-      "unkn42": {
-        "label_zh": "Z 轴角速度变动随机值",
-        "tooltip_zh": "见 unkn34。目前不设置（恒为 0）。",
-        "confidence": "likely",
-        "evidence": "见 unkn31 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-10"
-      },
-      "unkn43": {
-        "label_zh": "X 轴缩放速度",
-        "tooltip_zh": "推测：逐帧叠加的持续缩放变化速度，X 轴分量。",
-        "confidence": "guess",
-        "evidence": "结构对齐已确认的 unkn31~unkn42（持续旋转角速度）和新猜出的 unkn19~unkn30（持续位移速度）：排在旋转角速度组之后，同样是三轴各 4 字段（速度/随机值/变动系数/变动系数随机值）。unkn45/49/53 和'变动系数'一样呈 0.0/~1.0 双峰分布，unkn46/48/50/54 和'变动系数随机值'一样恒为 0（部分是 nullable ukn_type，部分是恒为 0 的普通 float，和 unkn19~30 那组一样存在类型不完全统一的小差异）。unkn43 和 unkn51（X 组 vs Z 组的'速度'字段）取值分布近乎逐值重合，是三轴共用同一批预设数值、支持它们是同一参数三个轴分量的直接证据。命名参照姊妹项目'scale velocity'分组。未做游戏内实测",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn44": {
-        "label_zh": "X 轴缩放速度随机值",
-        "tooltip_zh": "见 unkn43。目前不设置（恒为 0）。",
-        "confidence": "guess",
-        "evidence": "见 unkn43 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn45": {
-        "label_zh": "X 轴缩放速度变动系数",
-        "tooltip_zh": "1=不变，大于 1 越缩越快，小于 1 越缩越慢。",
-        "confidence": "guess",
-        "evidence": "见 unkn43 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn46": {
-        "label_zh": "X 轴缩放速度变动随机值",
-        "tooltip_zh": "见 unkn45，在变动系数基础上叠加的随机波动，绝大多数情况下不设置。",
-        "confidence": "guess",
-        "evidence": "见 unkn43 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn47": {
-        "label_zh": "Y 轴缩放速度",
-        "tooltip_zh": "见 unkn43。",
-        "confidence": "guess",
-        "evidence": "见 unkn43 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn48": {
-        "label_zh": "Y 轴缩放速度随机值",
-        "tooltip_zh": "见 unkn43。目前不设置（恒为 0）。",
-        "confidence": "guess",
-        "evidence": "见 unkn43 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn49": {
-        "label_zh": "Y 轴缩放速度变动系数",
-        "tooltip_zh": "见 unkn45。",
-        "confidence": "guess",
-        "evidence": "见 unkn43 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn50": {
-        "label_zh": "Y 轴缩放速度变动随机值",
-        "tooltip_zh": "见 unkn46。",
-        "confidence": "guess",
-        "evidence": "见 unkn43 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn51": {
-        "label_zh": "Z 轴缩放速度",
-        "tooltip_zh": "见 unkn43。取值分布和 unkn43（X 轴）近乎逐值重合。",
-        "confidence": "guess",
-        "evidence": "见 unkn43 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn52": {
+      "RotateXAddCoef": {
         "label_zh": "Z 轴缩放速度随机值",
         "tooltip_zh": "见 unkn43。目前不设置（恒为 0）。",
         "confidence": "guess",
@@ -1784,15 +1467,7 @@
         "tester": "assistant (corpus value-distribution fingerprinting)",
         "date": "2026-09-17"
       },
-      "unkn53": {
-        "label_zh": "Z 轴缩放速度变动系数",
-        "tooltip_zh": "见 unkn45。",
-        "confidence": "guess",
-        "evidence": "见 unkn43 的 evidence",
-        "tester": "assistant (corpus value-distribution fingerprinting)",
-        "date": "2026-09-17"
-      },
-      "unkn54": {
+      "ScaleZAddCoef": {
         "label_zh": "Z 轴缩放速度变动随机值",
         "tooltip_zh": "见 unkn46。目前不设置（恒为 0），也可能是结构体末尾的版本预留字段。",
         "confidence": "guess",
@@ -1902,13 +1577,35 @@
             "mask": 1,
             "label_zh": "启用绿通道颜色随机范围",
             "label_en": "Enable Green Channel Color Range",
-            "items": [[0, "关闭", "Off"], [1, "启用", "On"]]
+            "items": [
+              [
+                0,
+                "关闭",
+                "Off"
+              ],
+              [
+                1,
+                "启用",
+                "On"
+              ]
+            ]
           },
           {
             "mask": 2,
             "label_zh": "启用红通道颜色随机范围",
             "label_en": "Enable Red Channel Color Range",
-            "items": [[0, "关闭", "Off"], [1, "启用", "On"]]
+            "items": [
+              [
+                0,
+                "关闭",
+                "Off"
+              ],
+              [
+                1,
+                "启用",
+                "On"
+              ]
+            ]
           }
         ]
       },
@@ -2084,7 +1781,7 @@
         "date": "2026-09-10"
       }
     },
-    "ReeLib.Efx.Structs.Main.EFXAttributeTypeRibbonLength": {
+    "ReeLib.Efx.Structs.Main.EFXAttributeTypeRibbonLengthV2": {
       "Width": {
         "label_zh": "粒子宽度",
         "confidence": "likely",
@@ -2123,7 +1820,7 @@
         "tester": "assistant (vendor source physical order + corpus stats cross-check)",
         "date": "2026-09-10"
       },
-      "HeadColor": {
+      "ColorPlaceHead": {
         "label_zh": "渐变色影响程度（存疑）",
         "tooltip_zh": "实际是颜色类型字段，作用未知。",
         "confidence": "guess",
@@ -2131,14 +1828,14 @@
         "tester": "assistant (vendor source physical order cross-check, 语义存疑)",
         "date": "2026-09-10"
       },
-      "ColorPlace1": {
+      "ColorPlacePlace1": {
         "label_zh": "渐变色 1",
         "confidence": "likely",
         "evidence": "见 HeadColor 的 evidence，对应模板第二个 color1",
         "tester": "assistant (vendor source physical order cross-check)",
         "date": "2026-09-10"
       },
-      "ColorPlace2": {
+      "ColorPlacePlace2": {
         "label_zh": "渐变色 2",
         "confidence": "likely",
         "evidence": "见 HeadColor 的 evidence，对应模板 color2",
@@ -2187,7 +1884,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "TextureRepeatNum": {
+      "TexRepeatNum": {
         "label_zh": "贴图重复次数",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
@@ -2201,7 +1898,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "HeadScale": {
+      "ScalePlaceHead": {
         "label_zh": "头部缩放",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
@@ -2210,7 +1907,7 @@
       }
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeGpuRibbonLength": {
-      "BlendFlags": {
+      "BlendTypeParamsFlags": {
         "label_zh": "混合模式（存疑）",
         "tooltip_zh": "0=粒子显示黑色，2=不显示黑色。",
         "confidence": "guess",
@@ -2232,7 +1929,7 @@
         "tester": "assistant (vendor source physical order cross-check)",
         "date": "2026-09-10"
       },
-      "TextureRepeatNum": {
+      "TexRepeatNum": {
         "label_zh": "碰撞检测（存疑）",
         "tooltip_zh": "0=无碰撞，1=碰撞；也可能是贴图重复次数，实际作用未知。",
         "confidence": "guess",
@@ -2309,15 +2006,6 @@
         "confidence": "guess",
         "evidence": "010 Editor 模板 MHWs-EFX-Template / RE_EFX_STRUCTS.btx 对应字段注释（tools/mine_btx_semantics.py 自动匹配挖出，未做游戏内验证）",
         "tester": "assistant",
-        "date": "2026-09-10"
-      }
-    },
-    "ReeLib.Efx.Structs.Transforms.EFXAttributeVelocity2D": {
-      "unkn1_6": {
-        "tooltip_zh": "粒子运动速度随机值（配合 unkn1_5 的基准速度使用）。",
-        "confidence": "guess",
-        "evidence": "010 模板对应字段实际叫 null1_6（模板作者按语料统计发现它经常是 0），按模板物理顺序紧跟在 unkn1_5（注释\"粒子运动速度，小于1减速大于1加速\"）之后，两边字段编号在这个区间内保持一致（都从 0 开始编号且没有版本门控插队），所以判定是它的随机值搭档",
-        "tester": "assistant (template physical order cross-check)",
         "date": "2026-09-10"
       }
     },
@@ -2579,7 +2267,7 @@
         "tester": "assistant (vendor source physical order cross-check)",
         "date": "2026-09-10"
       },
-      "ConeDirection": {
+      "ConeDir": {
         "label_zh": "锥体方向",
         "confidence": "likely",
         "evidence": "010 模板对应字段实际叫 ConeDiraction（拼写少一个 e），按 vendor 源码字段类型序列对齐确认",
@@ -2683,7 +2371,7 @@
       }
     },
     "ReeLib.Efx.Structs.Misc.EFXAttributeRgbWater": {
-      "mhws_unkn": {
+      "SpecularIntensity": {
         "label_zh": "高光亮度",
         "tooltip_zh": "疑为高光亮度，作用未知。",
         "confidence": "likely",
@@ -2691,7 +2379,7 @@
         "tester": "assistant (vendor source physical order cross-check)",
         "date": "2026-09-10"
       },
-      "SpecularIntensity": {
+      "SpecularCurve": {
         "label_zh": "高光饱和度（存疑）",
         "tooltip_zh": "高光强度；是饱和度还是亮度未知。",
         "confidence": "guess",
@@ -2843,16 +2531,9 @@
       }
     },
     "ReeLib.Efx.Structs.Basic.EFXAttributeShaderSettings": {
-      "color0": {
+      "ShadowColor": {
         "label_zh": "颜色 0",
         "tooltip_zh": "着色器使用的颜色参数，具体用途未知。",
-        "confidence": "direct_translation_self_evident",
-        "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
-        "tester": "assistant",
-        "date": "2026-09-10"
-      },
-      "ColorBrightness": {
-        "label_zh": "颜色亮度",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
         "tester": "assistant",
@@ -2897,7 +2578,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "HighPass": {
+      "LoPass": {
         "label_zh": "高通（存疑）",
         "tooltip_zh": "数值越高，闪烁幅度越强，作用未知。",
         "confidence": "guess",
@@ -2905,7 +2586,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "LowPass": {
+      "HiPass": {
         "label_zh": "低通（存疑）",
         "tooltip_zh": "数值越高，闪烁越平滑，作用未知。",
         "confidence": "guess",
@@ -2930,7 +2611,7 @@
         "date": "2026-09-10",
         "unit": "angle_radians"
       },
-      "DrawDistance": {
+      "Distance": {
         "label_zh": "绘制距离",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未参考 MHWI 的详细说明内容",
@@ -3021,189 +2702,272 @@
       "Flags": {
         "label_zh": "模式标志位",
         "label_en": "Mode Flags",
-        "tooltip_zh": "低 2 位决定吸引目标怎么算，另一位开关决定要不要用形状化的吸引区域。",
-        "tooltip_en": "Low 2 bits pick how the attract target is computed; another bit turns the shaped attraction region on.",
+        "tooltip_zh": "低 2 位选吸引目标，第 3 位绑定骨骼，第 4-5 位选吸引区域形状，第 6 位让形状跟随旋转。",
+        "tooltip_en": "Low 2 bits pick the attract target, bit 3 binds to a joint, bits 4-5 pick the region shape, bit 6 makes the shape inherit rotation.",
         "confidence": "likely",
-        "evidence": "用户 2026-09-17/18 实机测试：低 2 位是吸引目标模式枚举——0=默认（仅 AttractPositionLocal 生效）、2=AttractPositionWorld 叠加生效、3=目标点变成粒子自身生成点（AttractPositionWorld/Local 全部失效）；1 从未单独测出效果。数值 4 那一位单独测、配合枚举1测、配合形状系统测均无可见效果。数值 8 是形状系统总开关，8+16 会把方形/十字构造切换成圆柱构造，16 单独出现时等价于不开（Shape 系统本身要靠 8）。全语料只出现过 {0,2,3,5,8,16,18,21,24,26} 十种取值。",
-        "tester": "user (in-game)",
-        "date": "2026-09-18",
+        "evidence": "位名取自 REasy 引擎字段（attractPosType / bindJoint / attractShapeType / attractShapeInheritRotation）。用户 2026-09-17/18 实机测试与之吻合：低 2 位=2 时世界系目标点生效，=3 时目标变成粒子自身生成点；值 1（Joint）和第 3 位单独测都没有可见效果（测试特效没挂骨骼）；形状值 3 测出圆柱构造。全语料只出现过 {0,2,3,5,8,16,18,21,24,26}。",
+        "tester": "user (in-game) + REasy",
+        "date": "2026-12-04",
         "bits": [
           {
             "mask": 3,
-            "label_zh": "吸引位置",
-            "label_en": "Attract Position",
+            "label_zh": "吸引目标",
+            "label_en": "Attract Target",
             "items": [
-              [0, "发射器位置", "Emitter Position"],
-              [1, "unknMode", "unknMode"],
-              [2, "世界中心（推测）", "World Center (guess)"],
-              [3, "粒子生成位置", "Particle Spawn Position"]
+              [
+                0,
+                "发射器位置 + 偏移",
+                "Emitter + Offset"
+              ],
+              [
+                1,
+                "骨骼",
+                "Joint"
+              ],
+              [
+                2,
+                "世界坐标",
+                "World"
+              ],
+              [
+                3,
+                "粒子生成位置",
+                "Spawn Position"
+              ]
             ]
           },
           {
             "mask": 4,
-            "label_zh": "未知开关",
-            "label_en": "Unknown Toggle",
+            "label_zh": "绑定骨骼",
+            "label_en": "Bind Joint",
             "items": [
-              [0, "关", "Off"],
-              [1, "开", "On"]
+              [
+                0,
+                "关",
+                "Off"
+              ],
+              [
+                1,
+                "开",
+                "On"
+              ]
             ]
           },
           {
             "mask": 24,
-            "label_zh": "形状",
-            "label_en": "Shape",
+            "label_zh": "区域形状",
+            "label_en": "Region Shape",
             "items": [
-              [0, "球形", "Sphere"],
-              [1, "立方体", "Box"],
-              [2, "unknSphereShape", "unknSphereShape"],
-              [3, "圆柱体", "Cylinder"]
+              [
+                0,
+                "球形",
+                "Sphere"
+              ],
+              [
+                1,
+                "立方体",
+                "Box"
+              ],
+              [
+                2,
+                "未知",
+                "Unknown"
+              ],
+              [
+                3,
+                "圆柱体",
+                "Cylinder"
+              ]
+            ]
+          },
+          {
+            "mask": 32,
+            "label_zh": "形状跟随旋转",
+            "label_en": "Shape Inherits Rotation",
+            "items": [
+              [
+                0,
+                "关",
+                "Off"
+              ],
+              [
+                1,
+                "开",
+                "On"
+              ]
             ]
           }
         ]
       },
-      "AttractPositionWorld": {
+      "AttractPosition": {
         "label_zh": "世界系目标点",
         "label_en": "World Target Position",
-        "tooltip_zh": "只在「吸引位置」选到「世界中心」时生效，和局部偏移叠加。",
-        "tooltip_en": "Only active when \"Attract Position\" is set to \"World Center\"; adds onto the local offset.",
+        "tooltip_zh": "吸引目标设为「世界坐标」时使用的目标点，和偏移叠加。",
+        "tooltip_en": "Target point used when Attract Target is World; adds onto the offset.",
         "confidence": "confirmed",
-        "evidence": "用户实机测试：Flags 低 2 位=2 时该字段被激活，改 XYZ 会让粒子整体飞向对应方向偏移的一个固定位置，跟角色/摄像机转动无关；=0/3 时改任意值都测不出效果。",
-        "tester": "user (in-game)",
-        "date": "2026-09-18"
+        "evidence": "用户实机测试：Flags 低 2 位=2 时改 XYZ 会让粒子飞向一个固定的世界位置，跟角色、摄像机转动无关；=0/3 时改任意值都没有效果。",
+        "tester": "user (in-game) + REasy",
+        "date": "2026-12-04"
       },
-      "AttractPositionLocal": {
-        "label_zh": "局部偏移目标点",
-        "label_en": "Local Offset Target",
-        "tooltip_zh": "相对发射器的吸引目标偏移，恒生效，跟随发射器移动。",
-        "tooltip_en": "Attract target offset relative to the emitter; always active and follows the emitter.",
+      "AttractOffset": {
+        "label_zh": "目标偏移",
+        "label_en": "Target Offset",
+        "tooltip_zh": "叠加在吸引目标上的偏移，跟随发射器移动。",
+        "tooltip_en": "Offset added to the attract target; follows the emitter.",
         "confidence": "confirmed",
-        "evidence": "用户实机测试：单独改 X/Y/Z 任意一维都能让粒子精确朝对应坐标轴偏移吸引目标点，效果和 AttractPositionWorld 相同、可矢量叠加。字节上原本是 vendor 声明的 `ForceScale.s/.r`+`ReversalForceScale.s`，边界切错位置，详见 tools/vendor-patches/README.md #0006。",
-        "tester": "user (in-game)",
-        "date": "2026-09-17"
+        "evidence": "用户实机测试：单独改 X/Y/Z 任意一维，吸引目标都会精确沿对应轴偏移，和世界系目标点可矢量叠加。",
+        "tester": "user (in-game) + REasy",
+        "date": "2026-12-04"
       },
-      "ForceStatic": {
+      "ForceScale": {
         "label_zh": "吸引力",
         "label_en": "Attract Force",
-        "tooltip_zh": "拉向目标点的力度，数值越大粒子往返振荡得越快。",
-        "tooltip_en": "Pull strength toward the target; higher values oscillate faster.",
+        "tooltip_zh": "拉向目标点的加速度，数值越大粒子往返振荡得越快。",
+        "tooltip_en": "Acceleration toward the target; higher values oscillate faster.",
         "confidence": "confirmed",
-        "evidence": "用户实机测试：固定粒子生命周期 120 帧，此值=1 时粒子刚好在 120 帧内跑到镜像位置，=3.5 时刚好跑完一整个振荡周期回到原位——数值越大周期越短，是弹簧力常数。原名 ReversalForceScale.r，字段边界纠正见 #0006。",
-        "tester": "user (in-game)",
-        "date": "2026-09-17"
+        "evidence": "用户实机测试：生命周期 120 帧时，此值=1 粒子刚好在 120 帧内跑到镜像位置，=3.5 刚好跑完一个振荡周期回到原位。",
+        "tester": "user (in-game) + REasy",
+        "date": "2026-12-04"
       },
-      "ForceBiRand": {
-        "label_zh": "吸引力浮动幅度",
-        "label_en": "Force Fluctuation",
-        "tooltip_zh": "每个粒子的吸引力在「吸引力」±此值之间随机取值。",
-        "tooltip_en": "Per-particle force randomizes within ± this amount of the base attract force.",
+      "ForceScaleRandom": {
+        "label_zh": "吸引力随机幅度",
+        "label_en": "Attract Force Random",
+        "tooltip_zh": "每个粒子的吸引力在「吸引力」± 此值之间随机。",
+        "tooltip_en": "Each particle picks its force within ± this amount of Attract Force.",
         "confidence": "confirmed",
-        "evidence": "用户实机测试：配合 ForceStatic=1 时表现等价于力在 0~1 间逐粒子随机；取正值 x 和负值 -x 效果完全相同，只有对称双向公式 [Static-x, Static+x] 能解释，不是标准 [Static, Static+Random]。详见 docs/PITFALLS.md #29。原名 ReversalDistance.s。",
-        "tester": "user (in-game)",
-        "date": "2026-09-17"
+        "evidence": "用户实机测试：取 x 和 -x 效果相同，只有对称的 [ForceScale-x, ForceScale+x] 能解释，不是 [ForceScale, ForceScale+x]。",
+        "tester": "user (in-game) + REasy",
+        "date": "2026-12-04"
+      },
+      "ReversalForceScale": {
+        "label_zh": "反推力",
+        "label_en": "Reversal Force",
+        "tooltip_zh": "粒子进入「反推距离」以内后，吸引变成推出，推力 = 吸引力 × 此值。",
+        "tooltip_en": "Inside Reversal Distance the pull turns into a push of Attract Force times this value.",
+        "confidence": "likely",
+        "evidence": "名字取自 REasy 引擎字段，公式取自 RE4 exe（k = 距离 > ReversalDistance ? 1 : -ReversalForceScale）。语料多为 1；反推距离为 0 时不起作用。",
+        "tester": "REasy",
+        "date": "2026-12-04"
+      },
+      "ReversalForceScaleRandom": {
+        "label_zh": "反推力随机幅度",
+        "label_en": "Reversal Force Random",
+        "tooltip_zh": "「反推力」的逐粒子随机幅度。",
+        "tooltip_en": "Per-particle random range of Reversal Force.",
+        "confidence": "likely",
+        "evidence": "名字取自 REasy 引擎字段。全语料 1105 个实例里 1104 个为 0；用户实机测试单改此值没有可见效果，符合反推力本身为 0 时随机幅度不起作用。",
+        "tester": "user (in-game) + REasy",
+        "date": "2026-12-04"
+      },
+      "ReversalDistance": {
+        "label_zh": "反推距离",
+        "label_en": "Reversal Distance",
+        "tooltip_zh": "到目标点的距离小于这个值时吸引变为推出，粒子会停在这层壳附近；0 = 不反推。",
+        "tooltip_en": "Inside this distance from the target the pull becomes a push, so particles settle near this shell; 0 = no reversal.",
+        "confidence": "likely",
+        "evidence": "名字取自 REasy 引擎字段，公式见反推力。用户实机测试此前看到\"0.5 粒子明显变慢、1.0 粒子几乎不动\"，当时理解成阻力；实际是粒子在反推壳层内外来回被推拉，停在壳附近。",
+        "tester": "user (in-game) + REasy",
+        "date": "2026-12-04"
+      },
+      "ReversalDistanceRandom": {
+        "label_zh": "反推距离随机幅度",
+        "label_en": "Reversal Distance Random",
+        "tooltip_zh": "「反推距离」的逐粒子随机幅度。",
+        "tooltip_en": "Per-particle random range of Reversal Distance.",
+        "confidence": "likely",
+        "evidence": "名字取自 REasy 引擎字段；未单独实机测试。",
+        "tester": "REasy",
+        "date": "2026-12-04"
       },
       "ForceResist": {
-        "label_zh": "阻力（已废弃）",
-        "label_en": "Resistance (Deprecated)",
-        "tooltip_zh": "MHWilds 下未生效，作用被下方的阻尼系数取代。",
-        "tooltip_en": "Has no effect in MHWilds; superseded by the damping field below.",
-        "confidence": "confirmed",
-        "evidence": "全语料 1105 个实例 1104 个恒为 0.0（唯一例外 0.2），用户实机测试改任意值无可见效果。已通过 field_visibility.BEHAVIORALLY_DEAD_FIELDS 在面板隐藏。",
-        "tester": "user (in-game)",
-        "date": "2026-09-17"
-      },
-      "ForceResistWilds": {
-        "label_zh": "阻力系数",
-        "label_en": "Drag",
-        "tooltip_zh": "跟速度成正比的阻力，数值越大粒子越快慢下来，接近 1 时粒子基本不动。",
-        "tooltip_en": "Drag proportional to velocity; near 1 the particle barely moves.",
-        "confidence": "confirmed",
-        "evidence": "用户实机测试：给 0.5 粒子运动明显变慢，给 1.0 粒子看不出运动。2026-09-18 用户订正：不是逐帧乘法衰减（那样速度只会单调趋于零），实际表现是让粒子维持在某个速度继续运动，符合阻力项 accel -= damping*vel（跟弹簧力一起积分）而不是 vel *= (1-damping) 直接乘。原名 unknWild1，类型订正+改名见 #0006，模拟实现见 efx_sim/behaviors/attractor.py。",
-        "tester": "user (in-game)",
-        "date": "2026-09-18"
-      },
-      "MaxAttractDistance": {
-        "label_zh": "最大作用距离",
-        "label_en": "Max Attract Distance",
-        "tooltip_zh": "粒子与目标点距离超过这个值就完全不受吸引力；-1 表示不限距离。",
-        "tooltip_en": "Beyond this distance the force has no effect at all; -1 means unlimited.",
-        "confidence": "confirmed",
-        "evidence": "用户实机测试：ES3D 球壳半径=0.5m 时该值需精确 ≥ 0.5 粒子才会被吸引，半径改成 1m 时需要 ≥ 1.0，证实是距离阈值。语料里 84% 取 -1（无限制哨兵值），此前误判的\"非 -1 就全体静止\"现象正是超出有限阈值导致完全无力。原名 unknWild3.r。",
-        "tester": "user (in-game)",
-        "date": "2026-09-17"
-      },
-      "AttractAxisBias": {
-        "label_zh": "坐标轴偏置力（推测）",
-        "label_en": "Axis Bias (guess)",
-        "tooltip_zh": "疑似让粒子沿坐标轴独立收缩；负值可能使粒子经过目标点附近后高速沿某轴飞出。",
-        "tooltip_en": "Suspected to pull particles independently along each axis; negative values may fling particles out along an axis after passing near the target.",
-        "confidence": "guess",
-        "evidence": "用户实机观测：取正值时粒子群从球壳收缩成正八面体、再收缩成十字，单粒子追踪确认轨迹是直线段（排除旋转/切向力）。上述\"独立收缩+负值高速飞出\"是用户推导结论，未逐条单独实机验证。原名 unknWild3.s。",
-        "tester": "user (in-game)",
-        "date": "2026-09-18"
-      },
-      "MultZoneRadius": {
-        "label_zh": "速度乘区半径",
-        "label_en": "Velocity-Multiplier Zone Radius",
-        "tooltip_zh": "粒子进入这个半径内的胶囊形区域后，额外叠加下面的逐帧速度乘数，正常引力不受影响。",
-        "tooltip_en": "Inside this capsule-shaped radius, the velocity multiplier below is additionally applied every frame on top of normal attraction.",
-        "confidence": "confirmed",
-        "evidence": "用户实机测试：MZR=0.1,ZVM=0.5 时粒子收在两个偏置点连线上；ES3D 放大、MZR=0.5,ZVM=0 时粒子停在胶囊体表面且两端密度更高，证实区域形状是胶囊而非两个独立球。ZVM=1 时无论 MZR 多大表现都不变，证实这是叠加在正常引力之上的额外乘数，不是切换掉正常引力的独立模式。原名 unknWild4.s。",
-        "tester": "user (in-game)",
-        "date": "2026-09-17"
-      },
-      "ZoneVelocityMultiplier": {
-        "label_zh": "区域速度乘数",
-        "label_en": "Zone Velocity Multiplier",
-        "tooltip_zh": "区域内每帧额外乘到粒子速度上，1=无影响，小于 1 减速、大于 1 加速。",
-        "tooltip_en": "Extra per-frame multiplier on particle velocity inside the zone; 1 = no effect, below 1 slows down, above 1 speeds up.",
+        "label_zh": "阻力",
+        "label_en": "Force Resist",
+        "tooltip_zh": "按速度各分量分别计算的阻力，越大粒子越快停下；各轴独立衰减，所以粒子群会沿坐标轴收拢。",
+        "tooltip_en": "Drag applied to each velocity component separately; higher stops particles sooner. Axes decay independently, so the cloud collapses along the axes.",
         "confidence": "likely",
-        "evidence": "用户实机测试：Static=1 时无论 MultZoneRadius 多大表现都不变（证实是额外叠加的乘数，不是切换的独立模式）；<1 明显减速，>1 明显加速。是否遵守标准 Static+Random 公式还是像 ForceBiRand 那样双向对称，尚未验证。原名 unknWild4.r+unknWild5.s，字段边界纠正见 #0006。",
-        "tester": "user (in-game)",
-        "date": "2026-09-17"
+        "evidence": "名字取自 REasy 引擎字段。用户实机观测：取正值时粒子群从球壳收缩成正八面体、再收缩成十字，单粒子轨迹是直线段，符合逐分量（二次）阻力；负值使粒子高速飞出是推断，未单独验证。",
+        "tester": "user (in-game) + REasy",
+        "date": "2026-12-04"
       },
-      "SpawnDelay": {
-        "label_zh": "生成延迟（推测）",
-        "label_en": "Spawn Delay (guess)",
-        "tooltip_zh": "疑似吸引效果生效前的延迟，单位未知。",
-        "tooltip_en": "Suspected delay before the attraction effect kicks in; unit unknown.",
-        "confidence": "guess",
-        "evidence": "未逐条单独实机验证，取值分布上看像是一对 Static/Random，公式和单位都待确认。原名 unknWild5.r+unknWild6.s，字段边界纠正见 #0006。",
-        "tester": "assistant (corpus statistics)",
-        "date": "2026-09-17"
+      "InfluenceRadius": {
+        "label_zh": "作用半径",
+        "label_en": "Influence Radius",
+        "tooltip_zh": "粒子与目标点距离超过这个值就不受吸引；-1 表示不限距离。",
+        "tooltip_en": "Beyond this distance from the target the force has no effect; -1 means unlimited.",
+        "confidence": "confirmed",
+        "evidence": "用户实机测试：ES3D 球壳半径 0.5m 时该值需 ≥ 0.5 粒子才被吸引，半径 1m 时需 ≥ 1.0。语料里 84% 取 -1。",
+        "tester": "user (in-game) + REasy",
+        "date": "2026-12-04"
       },
-      "ShapeRangeX": {
-        "label_zh": "形状范围 X（推测）",
-        "label_en": "Shape Range X (guess)",
-        "confidence": "guess",
-        "evidence": "用户实机测试：改这一对数值会让 MultZoneRadius 定义的胶囊区域沿某轴伸缩，具体是不是\"从 Min 延伸到 Max\"这个几何关系还没确定，先不写 tooltip。语料上 secondLtFirst 只有 4/1105 例违反 min<=max（判定是个别脏数据，不是模型错误）。这套参数是不是真的\"定义一个空间形状\"也还没最终结论——实测给三轴都设 1 时看到的是一个恒定正对摄像机的正方形边框，角色自转不会带着它转，这不是典型的世界/局部空间几何体行为。原名 unknWild6.r+unknWild7.s，字段边界纠正见 #0006。",
-        "tester": "user (in-game)",
-        "date": "2026-09-18"
+      "AttenuationRadius": {
+        "label_zh": "衰减半径",
+        "label_en": "Attenuation Radius",
+        "tooltip_zh": "粒子进入这个半径后，速度每帧额外乘上「衰减率」，正常吸引不受影响。",
+        "tooltip_en": "Inside this radius the particle velocity is additionally multiplied by Attenuation Rate every frame, on top of normal attraction.",
+        "confidence": "confirmed",
+        "evidence": "用户实机测试：半径 0.1、衰减率 0.5 时粒子收在两个偏移点连线上；半径 0.5、衰减率 0 时粒子停在胶囊体表面；衰减率 1 时半径多大都没有变化，说明是叠加的乘数。",
+        "tester": "user (in-game) + REasy",
+        "date": "2026-12-04"
       },
-      "ShapeRangeY": {
-        "label_zh": "形状范围 Y（推测）",
-        "label_en": "Shape Range Y (guess)",
-        "confidence": "guess",
-        "evidence": "同 ShapeRangeX，语料 secondLtFirst 5/1105 例违反。原名 unknWild7.r+unknWild8.s。",
-        "tester": "user (in-game)",
-        "date": "2026-09-18"
-      },
-      "ShapeRangeZ": {
-        "label_zh": "形状范围 Z（推测）",
-        "label_en": "Shape Range Z (guess)",
-        "confidence": "guess",
-        "evidence": "同 ShapeRangeX，语料 secondLtFirst 0/1105 例违反，但主值恒为 0，min/max 和 static/random 在这个字段上无法区分。原名 unknWild8.r+unknWild9.s。",
-        "tester": "user (in-game)",
-        "date": "2026-09-18"
-      },
-      "ShapeRotation": {
-        "label_zh": "形状朝向",
-        "label_en": "Shape Rotation",
-        "tooltip_zh": "形状区域的朝向（弧度制）。",
-        "tooltip_en": "Orientation of the shape region, in radians.",
+      "AttenuationRate": {
+        "label_zh": "衰减率",
+        "label_en": "Attenuation Rate",
+        "tooltip_zh": "衰减半径内每帧乘到速度上的系数：1 不变，小于 1 减速，大于 1 加速。",
+        "tooltip_en": "Per-frame multiplier on velocity inside the attenuation radius: 1 = no change, below 1 slows, above 1 speeds up.",
         "confidence": "likely",
-        "evidence": "用户实机测试：Y 分量确认绕全局 Y 轴转动（会带着 Flags=8+unkn3 那套方向分裂轴一起转）；X/Z 分量也确认是角度，但各自绕哪根轴、旋转顺序未验证。原名 unknWild9.r/unknWild10/endwilds，字段边界纠正见 #0006。",
-        "tester": "user (in-game)",
-        "date": "2026-09-18"
+        "evidence": "用户实机测试：中心值 1 时无变化，<1 减速，>1 加速。随机幅度的公式未验证。",
+        "tester": "user (in-game) + REasy",
+        "date": "2026-12-04"
+      },
+      "DelayFrame": {
+        "label_zh": "延迟帧数",
+        "label_en": "Delay Frames",
+        "tooltip_zh": "粒子生成后过多少帧才开始受吸引。",
+        "tooltip_en": "Frames after spawn before the attraction starts.",
+        "confidence": "likely",
+        "evidence": "名字和单位取自 REasy 引擎字段；未单独实机测试。",
+        "tester": "REasy",
+        "date": "2026-12-04"
+      },
+      "AttractShapeSizeX": {
+        "label_zh": "区域尺寸 X",
+        "label_en": "Region Size X",
+        "tooltip_zh": "吸引区域在 X 轴上的尺寸，形状由 Flags 的「区域形状」决定。",
+        "tooltip_en": "Size of the attract region along X; the shape comes from Region Shape in Flags.",
+        "confidence": "likely",
+        "evidence": "名字取自 REasy 引擎字段。用户实机测试：改这一组数值会让衰减区域沿对应轴伸缩；三轴都设 1 时看到一个始终正对摄像机的方框，几何关系还没完全弄清。",
+        "tester": "user (in-game) + REasy",
+        "date": "2026-12-04"
+      },
+      "AttractShapeSizeY": {
+        "label_zh": "区域尺寸 Y",
+        "label_en": "Region Size Y",
+        "tooltip_zh": "吸引区域在 Y 轴上的尺寸，形状由 Flags 的「区域形状」决定。",
+        "tooltip_en": "Size of the attract region along Y; the shape comes from Region Shape in Flags.",
+        "confidence": "likely",
+        "evidence": "名字取自 REasy 引擎字段。用户实机测试：改这一组数值会让衰减区域沿对应轴伸缩；三轴都设 1 时看到一个始终正对摄像机的方框，几何关系还没完全弄清。",
+        "tester": "user (in-game) + REasy",
+        "date": "2026-12-04"
+      },
+      "AttractShapeSizeZ": {
+        "label_zh": "区域尺寸 Z",
+        "label_en": "Region Size Z",
+        "tooltip_zh": "吸引区域在 Z 轴上的尺寸，形状由 Flags 的「区域形状」决定。",
+        "tooltip_en": "Size of the attract region along Z; the shape comes from Region Shape in Flags.",
+        "confidence": "likely",
+        "evidence": "名字取自 REasy 引擎字段。用户实机测试：改这一组数值会让衰减区域沿对应轴伸缩；三轴都设 1 时看到一个始终正对摄像机的方框，几何关系还没完全弄清。",
+        "tester": "user (in-game) + REasy",
+        "date": "2026-12-04"
+      },
+      "AttractShapeRotation": {
+        "label_zh": "区域旋转",
+        "label_en": "Region Rotation",
+        "tooltip_zh": "吸引区域的朝向（弧度）。",
+        "tooltip_en": "Orientation of the attract region, in radians.",
+        "confidence": "likely",
+        "evidence": "用户实机测试：Y 分量绕全局 Y 轴转动；X/Z 也是角度，各自的轴和旋转顺序未验证。",
+        "tester": "user (in-game) + REasy",
+        "date": "2026-12-04"
       },
       "boneName": {
         "label_zh": "父骨骼（内联副本）",
@@ -3230,21 +2994,21 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "alpha": {
+      "ColorAlpha": {
         "label_zh": "透明度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "color2": {
+      "HeadColor": {
         "label_zh": "颜色2（可能是自发光色，表达式赋值方式）",
         "confidence": "guess",
         "evidence": "vendor 源码注释 \"may be emissive color\"，作者本人标注不确定，未做游戏内验证",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "color3": {
+      "Place1Color": {
         "label_zh": "颜色3（可能是自发光色，表达式赋值方式）",
         "confidence": "guess",
         "evidence": "vendor 源码注释 \"may be emissive color\"，作者本人标注不确定，未做游戏内验证",
@@ -3253,21 +3017,21 @@
       }
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeRibbonParticleMaterialExpression": {
-      "color1": {
+      "HeadColor": {
         "label_zh": "颜色1（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译；这是 Expression 子系统的赋值方式开关字段，不是颜色值本身",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "color2": {
+      "Place1Color": {
         "label_zh": "颜色2（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "color3": {
+      "Place2Color": {
         "label_zh": "颜色3（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -3276,63 +3040,63 @@
       }
     },
     "ReeLib.Efx.Structs.Transforms.EFXAttributePtTransform3DExpression": {
-      "posX": {
+      "LocalPositionX": {
         "label_zh": "位置X（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "posY": {
+      "LocalPositionY": {
         "label_zh": "位置Y（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 posX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "posZ": {
+      "LocalPositionZ": {
         "label_zh": "位置Z（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 posX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rotationX": {
+      "LocalRotationX": {
         "label_zh": "旋转X（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 posX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rotationY": {
+      "LocalRotationY": {
         "label_zh": "旋转Y（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 posX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rotationZ": {
+      "LocalRotationZ": {
         "label_zh": "旋转Z（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 posX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "scaleX": {
+      "LocalScaleX": {
         "label_zh": "缩放X（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 posX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "scaleY": {
+      "LocalScaleY": {
         "label_zh": "缩放Y（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 posX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "scaleZ": {
+      "LocalScaleZ": {
         "label_zh": "缩放Z（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 posX",
@@ -3451,63 +3215,63 @@
       }
     },
     "ReeLib.Efx.Structs.Transforms.EFXAttributeTransform3DExpression": {
-      "translationX": {
+      "LocalPositionX": {
         "label_zh": "位置X（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "translationY": {
+      "LocalPositionY": {
         "label_zh": "位置Y（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 translationX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "translationZ": {
+      "LocalPositionZ": {
         "label_zh": "位置Z（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 translationX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rotationX": {
+      "LocalRotationX": {
         "label_zh": "旋转X（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 translationX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rotationY": {
+      "LocalRotationY": {
         "label_zh": "旋转Y（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 translationX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rotationZ": {
+      "LocalRotationZ": {
         "label_zh": "旋转Z（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 translationX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "scaleX": {
+      "LocalScaleX": {
         "label_zh": "缩放X（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 translationX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "scaleY": {
+      "LocalScaleY": {
         "label_zh": "缩放Y（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 translationX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "scaleZ": {
+      "LocalScaleZ": {
         "label_zh": "缩放Z（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 translationX",
@@ -3583,7 +3347,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "RotationOrder": {
+      "Order": {
         "label_zh": "旋转轴顺序",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + 枚举类型 RotationOrder 已足以说明作用，直接翻译",
@@ -3668,49 +3432,49 @@
       }
     },
     "ReeLib.Efx.Structs.Misc.EFXAttributeRgbCommonExpression": {
-      "particleColor": {
+      "GreenChColor": {
         "label_zh": "粒子颜色（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用；这是 Expression 子系统的赋值方式开关字段，不是颜色值本身",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "colorIntensityGreen": {
+      "GreenChIntensity": {
         "label_zh": "绿色通道强度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 里 GreenChIntensity 已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "colorSaturate": {
+      "GreenChSaturate": {
         "label_zh": "颜色饱和度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 里 GreenChSaturate 已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "particleColor2": {
+      "RedChColor": {
         "label_zh": "粒子颜色2（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "colorIntensityRed": {
+      "RedChIntensity": {
         "label_zh": "红色通道强度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 里 RedChIntensity 已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "alpha1": {
+      "RedChAlphaToB": {
         "label_zh": "透明度1（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 里 Alpha1 已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "alpha2": {
+      "Alpha": {
         "label_zh": "透明度2（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 里 Alpha2 已足以说明作用，直接翻译",
@@ -3741,8 +3505,8 @@
         "date": "2026-09-10"
       }
     },
-    "ReeLib.Efx.Structs.Main.EFXAttributeTypeRibbonFollow": {
-      "BlendFlags": {
+    "ReeLib.Efx.Structs.Main.EFXAttributeTypeRibbonFollowV2": {
+      "BlendTypeParamsFlags": {
         "label_zh": "混合标志位",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未拆解具体位含义",
@@ -3812,7 +3576,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "TextureRepeatNum": {
+      "TexRepeatNum": {
         "label_zh": "贴图重复次数",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -3833,7 +3597,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "FollowFlags": {
+      "FlagsFollow": {
         "label_zh": "跟随标志位",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未拆解具体位含义",
@@ -3861,63 +3625,63 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ColorPlace1": {
+      "ColorPlacePlace1": {
         "label_zh": "颜色渐变点1",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ColorPlace2": {
+      "ColorPlacePlace2": {
         "label_zh": "颜色渐变点2",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ColorPlace1Ratio": {
+      "ColorPlacePlace1Ratio": {
         "label_zh": "颜色渐变点1位置",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ColorPlace2Ratio": {
+      "ColorPlacePlace2Ratio": {
         "label_zh": "颜色渐变点2位置",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "HeadScale": {
+      "ScalePlaceHead": {
         "label_zh": "头部大小",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ScalePlace1": {
+      "ScalePlacePlace1": {
         "label_zh": "大小渐变点1",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ScalePlace2": {
+      "ScalePlacePlace2": {
         "label_zh": "大小渐变点2",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ScalePlace1Ratio": {
+      "ScalePlacePlace1Ratio": {
         "label_zh": "大小渐变点1位置",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ScalePlace2Ratio": {
+      "ScalePlacePlace2Ratio": {
         "label_zh": "大小渐变点2位置",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -3968,42 +3732,42 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "WaveFrequency": {
+      "VerticalFrequency": {
         "label_zh": "波动频率",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "WaveAmplitude": {
+      "VerticalAmplitude": {
         "label_zh": "波动幅度",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "WaveAmplitudeCoef": {
+      "VerticalTimer": {
         "label_zh": "波动幅度系数",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "WaveOffset": {
+      "HorizontalFrequency": {
         "label_zh": "波动偏移",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "WaveTimer": {
+      "HorizontalAmplitude": {
         "label_zh": "波动计时器",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "SpinInit": {
+      "HorizontalTimer": {
         "label_zh": "旋转初始值",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -4089,7 +3853,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "AreaPosition": {
+      "AreaOffset": {
         "label_zh": "区域位置",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -4159,7 +3923,7 @@
       }
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeGpuRibbonFollow": {
-      "BlendFlags": {
+      "BlendTypeParamsFlags": {
         "label_zh": "混合标志位",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未拆解具体位含义",
@@ -4208,7 +3972,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "FollowFlags": {
+      "Flags": {
         "label_zh": "跟随标志位",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未拆解具体位含义",
@@ -4259,7 +4023,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "mTableRange": {
+      "TableRange": {
         "label_zh": "表格取值范围",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -4296,49 +4060,49 @@
       }
     },
     "ReeLib.Efx.Structs.Transforms.EFXAttributeEmitterShape3DExpression": {
-      "rangeXMin": {
+      "RangeX": {
         "label_zh": "X范围下限（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rangeXMax": {
+      "RangeXRange": {
         "label_zh": "X范围上限（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 rangeXMin",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rangeYMin": {
+      "RangeY": {
         "label_zh": "Y范围下限（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 rangeXMin",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rangeYMax": {
+      "RangeYRange": {
         "label_zh": "Y范围上限（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 rangeXMin",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rangeZMin": {
+      "RangeZ": {
         "label_zh": "Z范围下限（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 rangeXMin",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rangeZMax": {
+      "RangeZRange": {
         "label_zh": "Z范围上限（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 rangeXMin",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "spawnNum": {
+      "RangeDivideNum": {
         "label_zh": "生成数量（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
@@ -4347,14 +4111,14 @@
       }
     },
     "ReeLib.Efx.Structs.Misc.EFXAttributeRepeatArea": {
-      "Flags": {
+      "Pack": {
         "label_zh": "标志位",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未拆解具体位含义",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "Area": {
+      "Size": {
         "label_zh": "重复区域大小",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -4363,14 +4127,14 @@
       }
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeRibbonParticle": {
-      "color1": {
+      "Color": {
         "label_zh": "颜色1",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + via.Color 类型已足以说明作用，直接翻译。这个结构体绝大多数字段是匿名 ukn*，只有 color1/color2 有真名字，其余留空等后续专门啃",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "color2": {
+      "ColorRange": {
         "label_zh": "颜色2",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 color1",
@@ -4407,14 +4171,14 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "lfoRange": {
+      "LfoRange": {
         "label_zh": "低频振荡范围",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用（LFO=低频振荡），直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "lfoTime": {
+      "LfoTime": {
         "label_zh": "低频振荡周期",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -4563,7 +4327,7 @@
       }
     },
     "ReeLib.Efx.Structs.Pt.EFXAttributePtColliderAction": {
-      "dataFlags": {
+      "Flags": {
         "label_zh": "标志位",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未拆解具体位含义（后面一串 ukn_flag2_* 字段是这个标志位按位门控的附加数据，未解）",
@@ -4770,7 +4534,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "colorRand": {
+      "ColorRange": {
         "label_zh": "颜色随机（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -4784,7 +4548,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "alphaRand": {
+      "AlphaRange": {
         "label_zh": "透明度随机（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -4828,7 +4592,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "Speed": {
+      "CycloneSpread": {
         "label_zh": "风速",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -4865,28 +4629,28 @@
       }
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeMeshExpression": {
-      "color1": {
+      "Color": {
         "label_zh": "颜色1（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用；这是 Expression 子系统的赋值方式开关字段，不是颜色值本身。vendor 源码里 bit 6/7/14-21 还标了 speed/scale/sizeX/sizeY 等猜测名，但那些字段实际仍叫 unkn6~unkn21（vendor 自己也标了 TODO 版本化位表），没有真正改名，不采信",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "color1Rand": {
+      "ColorRange": {
         "label_zh": "颜色1随机（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "alpha": {
+      "Alpha": {
         "label_zh": "透明度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "alphaRand": {
+      "AlphaRange": {
         "label_zh": "透明度随机（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -4895,7 +4659,7 @@
       }
     },
     "ReeLib.Efx.Structs.Pt.EFXAttributePtPathTranslate": {
-      "rotation": {
+      "LocalRotation": {
         "label_zh": "旋转",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译。结构体绝大多数字段是匿名 unkn*，只有这个和 scale 有真名字；字段名与 Transform3D.LocalRotation 同名同构；全语料实测该字段取值恒为 0.0（未见非零样本，无法通过分布反证或强confirm）；按同结构里已用 fieldstats 确认为弧度制角度的兄弟字段 Transform3D.LocalRotation 做命名/结构对称性判断，标 likely，等有非零样本或游戏内实测再升级。",
@@ -4903,7 +4667,7 @@
         "date": "2026-09-13",
         "unit": "angle_radians"
       },
-      "scale": {
+      "LocalScale": {
         "label_zh": "缩放",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 rotation",
@@ -4912,42 +4676,42 @@
       }
     },
     "ReeLib.Efx.Structs.Basic.EFXAttributeLifeExpression": {
-      "appearLife": {
+      "Appear": {
         "label_zh": "渐入帧数（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译；对应 Life.AppearFrame 的表达式版",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "appearLifeRand": {
+      "AppearRange": {
         "label_zh": "渐入帧数随机（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "keepLife": {
+      "Keep": {
         "label_zh": "持续帧数（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译；对应 Life.KeepFrame 的表达式版",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "keepLifeRand": {
+      "KeepRange": {
         "label_zh": "持续帧数随机（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "vanishLife": {
+      "Vanish": {
         "label_zh": "消亡帧数（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译；对应 Life.VanishFrame 的表达式版",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "vanishLifeRand": {
+      "VanishRange": {
         "label_zh": "消亡帧数随机（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -4956,14 +4720,14 @@
       }
     },
     "ReeLib.Efx.Structs.Basic.EFXAttributeUVSequenceExpression": {
-      "speed": {
+      "PlaySpeed": {
         "label_zh": "速度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "speedRand": {
+      "PlaySpeedRange": {
         "label_zh": "速度随机（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -4972,7 +4736,7 @@
       }
     },
     "ReeLib.Efx.Structs.Vortexel.EFXAttributeVortexelCollider": {
-      "Flags": {
+      "Shape": {
         "label_zh": "标志位",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未拆解具体位含义",
@@ -4981,7 +4745,7 @@
       }
     },
     "ReeLib.Efx.Structs.Transforms.EFXAttributeTransform3DModifierDelayFrame": {
-      "frameDelay": {
+      "DelayFrameS": {
         "label_zh": "延迟帧数",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -5036,7 +4800,7 @@
       }
     },
     "ReeLib.Efx.Structs.Misc.EFXAttributeFakeDoF": {
-      "NearDistance": {
+      "Near": {
         "label_zh": "近端距离",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -5117,14 +4881,14 @@
       }
     },
     "ReeLib.Efx.Structs.Transforms.EFXAttributePtTransform3D": {
-      "position": {
+      "LocalPosition": {
         "label_zh": "位置",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rotation": {
+      "LocalRotation": {
         "label_zh": "旋转",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译；字段名与 Transform3D.LocalRotation 同名同构（PtTransform3D 是逐粒子版 Transform3D）；全语料实测该字段取值恒为 0.0（未见非零样本，无法通过分布反证或强confirm）；按同结构里已用 fieldstats 确认为弧度制角度的兄弟字段 Transform3D.LocalRotation 做命名/结构对称性判断，标 likely，等有非零样本或游戏内实测再升级。",
@@ -5132,7 +4896,7 @@
         "date": "2026-09-13",
         "unit": "angle_radians"
       },
-      "scale": {
+      "LocalScale": {
         "label_zh": "缩放",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -5141,56 +4905,56 @@
       }
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeGpuBillboardExpression": {
-      "colorR": {
+      "Color": {
         "label_zh": "红色通道（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用；这是 Expression 子系统的赋值方式开关字段，不是颜色值本身",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "colorG": {
+      "ColorAlpha": {
         "label_zh": "绿色通道（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 colorR",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "colorB": {
+      "ColorRange": {
         "label_zh": "蓝色通道（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 colorR",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "colorA": {
+      "ColorRangeAlpha": {
         "label_zh": "透明度通道（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 colorR",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "colorRate": {
+      "ColorRate": {
         "label_zh": "颜色变化速率（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "alpha2": {
+      "Intensity": {
         "label_zh": "透明度2（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "particleSize": {
+      "SizeScalar": {
         "label_zh": "粒子大小（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "particleSizeRand": {
+      "SizeScalarRange": {
         "label_zh": "粒子大小随机（表达式赋值方式）",
         "confidence": "guess",
         "evidence": "字段名直译；vendor 源码注释提示这个字段的版本门控可能不准确（\"could be RE4+ and not RERT+\"），字段本身含义没有疑问",
@@ -5199,42 +4963,42 @@
       }
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeRibbonLengthMaterial": {
-      "Flags": {
+      "RibbonBlendTypeParamsFlags": {
         "label_zh": "标志位",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未拆解具体位含义。这个结构体绝大多数字段是匿名 unkn*，只有 Flags/color1~5 有真名字，其余留空等后续专门啃",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "color1": {
+      "Color": {
         "label_zh": "颜色1",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + via.Color 类型已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "color2": {
+      "ColorRange": {
         "label_zh": "颜色2",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 color1",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "color3": {
+      "RibbonColorPlaceHead": {
         "label_zh": "颜色3",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 color1",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "color4": {
+      "RibbonColorPlacePlace1": {
         "label_zh": "颜色4",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 color1",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "color5": {
+      "RibbonColorPlacePlace2": {
         "label_zh": "颜色5",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 color1",
@@ -5273,49 +5037,49 @@
       }
     },
     "ReeLib.Efx.Structs.Misc.EFXAttributeAttractorExpression": {
-      "posX": {
+      "AttractPositionX": {
         "label_zh": "吸引点位置X（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "posY": {
+      "AttractPositionY": {
         "label_zh": "吸引点位置Y（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 posX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "posZ": {
+      "AttractPositionZ": {
         "label_zh": "吸引点位置Z（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 posX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "posX_2": {
+      "AttractOffsetX": {
         "label_zh": "吸引点位置2 X（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译；对应 Attractor 的 ReversalDistance 类反向力场第二组坐标",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "posY_2": {
+      "AttractOffsetY": {
         "label_zh": "吸引点位置2 Y（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 posX_2",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "posZ_2": {
+      "AttractOffsetZ": {
         "label_zh": "吸引点位置2 Z（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 posX_2",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "attractionForce": {
+      "ForceScale": {
         "label_zh": "吸引力（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
@@ -5331,7 +5095,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "colorRand": {
+      "ColorRange": {
         "label_zh": "颜色随机（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -5345,21 +5109,21 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "alphaRate": {
+      "AlphaRange": {
         "label_zh": "透明度变化速率（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "size": {
+      "SizeScalar": {
         "label_zh": "大小（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "sizeRand": {
+      "SizeScalarRange": {
         "label_zh": "大小随机（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
@@ -5375,14 +5139,14 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "alpha": {
+      "ColorAlpha": {
         "label_zh": "透明度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "alphaRate": {
+      "ColorRange": {
         "label_zh": "透明度变化速率（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
@@ -5467,49 +5231,49 @@
       }
     },
     "ReeLib.Efx.Structs.Misc.EFXAttributeRgbWaterExpression": {
-      "particleColor": {
+      "SpecularColor": {
         "label_zh": "粒子颜色（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用；这是 Expression 子系统的赋值方式开关字段，不是颜色值本身。与 RgbCommonExpression 结构同源",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "colorIntensityGreen": {
+      "SpecularIntensity": {
         "label_zh": "绿色通道强度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 里 GreenChIntensity 已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "colorSaturate": {
+      "SpecularCurve": {
         "label_zh": "颜色饱和度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 里 GreenChSaturate 已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "particleColor2": {
+      "SheetAlpha": {
         "label_zh": "粒子颜色2（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "colorIntensityRed": {
+      "GtoB": {
         "label_zh": "红色通道强度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 里 RedChIntensity 已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "alpha1": {
+      "Alpha": {
         "label_zh": "透明度1（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 里 Alpha1 已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "alpha2": {
+      "SpecularAppearFrameMin": {
         "label_zh": "透明度2（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 里 Alpha2 已足以说明作用，直接翻译",
@@ -5518,42 +5282,42 @@
       }
     },
     "ReeLib.Efx.Structs.Transforms.EFXAttributeRotateAnimExpression": {
-      "rotateSpeedX": {
+      "RotationAddX": {
         "label_zh": "X轴旋转速度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rotateSpeedXRand": {
+      "RotationAddXRange": {
         "label_zh": "X轴旋转速度随机（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rotateSpeedY": {
+      "RotationAddY": {
         "label_zh": "Y轴旋转速度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rotateSpeedYRand": {
+      "RotationAddYRange": {
         "label_zh": "Y轴旋转速度随机（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rotateSpeedZ": {
+      "RotationAddZ": {
         "label_zh": "Z轴旋转速度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "rotateSpeedZRand": {
+      "RotationAddZRange": {
         "label_zh": "Z轴旋转速度随机（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -5562,7 +5326,7 @@
       }
     },
     "ReeLib.Efx.Structs.Vortexel.EFXAttributeVortexelIndoorMask": {
-      "Flags": {
+      "Shape": {
         "label_zh": "标志位",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未拆解具体位含义",
@@ -5601,21 +5365,21 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "terminalPosX": {
+      "InitialPositionX": {
         "label_zh": "终点位置X（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "terminalPosY": {
+      "InitialPositionY": {
         "label_zh": "终点位置Y（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 terminalPosX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "terminalPosZ": {
+      "InitialPositionZ": {
         "label_zh": "终点位置Z（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 terminalPosX",
@@ -5633,7 +5397,7 @@
       }
     },
     "ReeLib.Efx.Structs.Pt.EFXAttributePtColorMixer": {
-      "colorCount": {
+      "ColorListNum": {
         "label_zh": "颜色数量",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -5674,21 +5438,21 @@
       }
     },
     "ReeLib.Efx.Structs.Misc.EFXAttributeVanishArea3DExpression": {
-      "positionX": {
+      "AreaOffsetX": {
         "label_zh": "位置X（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "positionY": {
+      "AreaOffsetY": {
         "label_zh": "位置Y（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 positionX",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "positionZ": {
+      "AreaOffsetZ": {
         "label_zh": "位置Z（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 positionX",
@@ -5711,7 +5475,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "color": {
+      "Saturate": {
         "label_zh": "颜色",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -5741,42 +5505,42 @@
       }
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypePolygonExpression": {
-      "color": {
+      "Color": {
         "label_zh": "颜色（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用；这是 Expression 子系统的赋值方式开关字段，不是颜色值本身",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "alpha": {
+      "ColorAlpha": {
         "label_zh": "透明度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "emissive": {
+      "ColorRange": {
         "label_zh": "自发光（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "colorStrength": {
+      "ColorRangeAlpha": {
         "label_zh": "颜色强度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "scale": {
+      "RotationZRange": {
         "label_zh": "缩放（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "size": {
+      "SizeScalarRange": {
         "label_zh": "大小（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
@@ -5785,35 +5549,35 @@
       }
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeRibbonParticleMaterial": {
-      "color1": {
+      "Color": {
         "label_zh": "颜色1",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + via.Color 类型已足以说明作用，直接翻译。这个结构体绝大多数字段是匿名 ukn*，只有 color1~5 有真名字，其余留空等后续专门啃（与 TypeRibbonParticle 同源）",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "color2": {
+      "ColorRange": {
         "label_zh": "颜色2",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 color1",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "color3": {
+      "RibbonColorPlaceHead": {
         "label_zh": "颜色3",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 color1",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "color4": {
+      "RibbonColorPlacePlace1": {
         "label_zh": "颜色4",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 color1",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "color5": {
+      "RibbonColorPlacePlace2": {
         "label_zh": "颜色5",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 color1",
@@ -5822,7 +5586,7 @@
       }
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypePolygonTrail": {
-      "Flags": {
+      "BlendTypeParamsFlags": {
         "label_zh": "标志位",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未拆解具体位含义",
@@ -5857,7 +5621,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "EdgeBlendRate": {
+      "EdgeBlendRange": {
         "label_zh": "边缘混合速率",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -5920,7 +5684,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "HeadColor": {
+      "Head": {
         "label_zh": "头部颜色",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -5964,14 +5728,14 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "scale": {
+      "ColorRange": {
         "label_zh": "大小（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "scaleRand": {
+      "ColorRangeAlpha": {
         "label_zh": "大小随机（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
@@ -5980,7 +5744,7 @@
       }
     },
     "ReeLib.Efx.Structs.Transforms.EFXAttributeRotateAnimDelayFrame": {
-      "frameDelay": {
+      "DelayFrameS": {
         "label_zh": "延迟帧数",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -6107,14 +5871,14 @@
       }
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeStrainRibbonExpression": {
-      "posX": {
+      "ColorRange": {
         "label_zh": "位置X（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "posY": {
+      "ColorRangeAlpha": {
         "label_zh": "位置Y（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "同 posX",
@@ -6138,15 +5902,6 @@
         "date": "2026-09-10"
       }
     },
-    "ReeLib.Efx.Structs.Transforms.EFXAttributeEmitterHSVExpression": {
-      "emitRate": {
-        "label_zh": "发射速率（表达式赋值方式）",
-        "confidence": "direct_translation_self_evident",
-        "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用；这是 Expression 子系统的赋值方式开关字段。这个结构体绝大多数字段是匿名 unkn*，只有这个有真名字",
-        "tester": "assistant",
-        "date": "2026-09-10"
-      }
-    },
     "ReeLib.Efx.Structs.Pt.EFXAttributePtCollisionInfluence": {
       "Flags": {
         "label_zh": "标志位",
@@ -6157,7 +5912,7 @@
       }
     },
     "ReeLib.Efx.Structs.Transforms.EFXAttributeAngularVelocity3DDelayFrame": {
-      "frameDelay": {
+      "DelayFrameS": {
         "label_zh": "延迟帧数",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -6248,7 +6003,7 @@
       }
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeRibbonFollowMaterial": {
-      "BlendFlags": {
+      "RibbonBlendTypeParamsFlags": {
         "label_zh": "混合标志位",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未拆解具体位含义；与 TypeRibbonFollow 同源结构",
@@ -6297,7 +6052,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "Flags": {
+      "RibbonFlags": {
         "label_zh": "标志位",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未拆解具体位含义",
@@ -6318,28 +6073,28 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "TextureRepeatNum": {
+      "ShapeDivision": {
         "label_zh": "贴图重复次数",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ShadowMultiplier": {
+      "TexRepeatNum": {
         "label_zh": "阴影倍率",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "FadeSide": {
+      "ShadowMultiplier": {
         "label_zh": "淡出方向",
         "confidence": "guess",
         "evidence": "字段名直译；TypeRibbonFollow 同名字段 vendor 源码标了 \"TODO verify values here\"，作者也不确定具体取值含义",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "FollowFlags": {
+      "FadeSide": {
         "label_zh": "跟随标志位",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未拆解具体位含义",
@@ -6353,7 +6108,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ShapeDivision": {
+      "StretchDistanceR": {
         "label_zh": "形状分段数",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -6367,84 +6122,84 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "HeadColor": {
+      "RibbonColorPlaceHead": {
         "label_zh": "头部颜色",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ColorPlace1": {
+      "RibbonColorPlacePlace1": {
         "label_zh": "颜色渐变点1",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ColorPlace2": {
+      "RibbonColorPlacePlace2": {
         "label_zh": "颜色渐变点2",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ColorPlace1Ratio": {
+      "RibbonColorPlacePlace1Ratio": {
         "label_zh": "颜色渐变点1位置",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ColorPlace2Ratio": {
+      "RibbonColorPlacePlace2Ratio": {
         "label_zh": "颜色渐变点2位置",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "HeadScale": {
+      "RibbonScalePlaceHead": {
         "label_zh": "头部大小",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ScalePlace1": {
+      "RibbonScalePlacePlace1": {
         "label_zh": "大小渐变点1",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ScalePlace2": {
+      "RibbonScalePlacePlace2": {
         "label_zh": "大小渐变点2",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ScalePlace1Ratio": {
+      "RibbonScalePlacePlace1Ratio": {
         "label_zh": "大小渐变点1位置",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "ScalePlace2Ratio": {
+      "RibbonScalePlacePlace2Ratio": {
         "label_zh": "大小渐变点2位置",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "FadeByTwistMin": {
+      "GhostStretchR": {
         "label_zh": "扭转淡出下限",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "FadeByTwistFlags": {
+      "Flags": {
         "label_zh": "扭转淡出标志位",
         "confidence": "guess",
         "evidence": "字段名直译；vendor 源码本身标了 \"TODO recheck\"",
@@ -6487,35 +6242,35 @@
       }
     },
     "ReeLib.Efx.Structs.Main.EFXAttributeTypeGpuRibbonFollowExpression": {
-      "color": {
+      "Color": {
         "label_zh": "颜色（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用；这是 Expression 子系统的赋值方式开关字段，不是颜色值本身",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "alpha": {
+      "ColorAlpha": {
         "label_zh": "透明度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "colorRate": {
+      "ColorRate": {
         "label_zh": "颜色变化速率（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "size": {
+      "SizeScalar": {
         "label_zh": "大小（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "sizeRange": {
+      "SizeScalarRange": {
         "label_zh": "大小随机范围（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNameDict 命名已足以说明作用，直接翻译",
@@ -6848,49 +6603,49 @@
       }
     },
     "ReeLib.Efx.Structs.Basic.EFXAttributeSpawnExpression": {
-      "spawnNum": {
+      "SpawnNum": {
         "label_zh": "生成数量（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名 + vendor BitNames 命名已足以说明作用；这是 Expression 子系统的赋值方式开关字段，不是数值本身。对应 Spawn.SpawnNum 的表达式版",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "spawnNumRange": {
+      "SpawnNumRange": {
         "label_zh": "生成数量范围（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "intervalFrame": {
+      "IntervalFrame": {
         "label_zh": "生成间隔帧数（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "intervalFrameRange": {
+      "IntervalFrameRange": {
         "label_zh": "生成间隔帧数范围（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "emitterDelayFrame": {
+      "EmitterDelayFrame": {
         "label_zh": "发射器延迟帧数（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "emitterDelayFrameRange": {
+      "EmitterDelayFrameRange": {
         "label_zh": "发射器延迟帧数范围（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "speed": {
+      "LoopNumRatio": {
         "label_zh": "速度（表达式赋值方式）",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -6957,7 +6712,7 @@
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "Rotation": {
+      "RotationX": {
         "label_zh": "旋转",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译；用 EfxBridge fieldstats 对全语料实测取值分布复核：X/Y/Z 众数落在 0~2π 区间且大量取值是 π/180 的整数倍，和已确认的 Transform3D.LocalRotation 同一套弧度制角度常数（π/6、π/4、π/2、π 等）高度重合，判定为弧度制角度字段（unit=angle_radians），confidence 标 likely（分布比对不能替代游戏内实测）。",
@@ -6965,7 +6720,15 @@
         "date": "2026-09-10",
         "unit": "angle_radians"
       },
-      "RotationRandom": {
+      "RotationY": {
+        "label_zh": "旋转",
+        "confidence": "direct_translation_self_evident",
+        "evidence": "字段名本身足以说明作用，直接翻译；用 EfxBridge fieldstats 对全语料实测取值分布复核：X/Y/Z 众数落在 0~2π 区间且大量取值是 π/180 的整数倍，和已确认的 Transform3D.LocalRotation 同一套弧度制角度常数（π/6、π/4、π/2、π 等）高度重合，判定为弧度制角度字段（unit=angle_radians），confidence 标 likely（分布比对不能替代游戏内实测）。",
+        "tester": "assistant",
+        "date": "2026-09-10",
+        "unit": "angle_radians"
+      },
+      "RotationZ": {
         "label_zh": "旋转随机幅度",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译；用 EfxBridge fieldstats 对全语料实测取值分布复核：X/Y/Z 众数落在 0~2π 区间且大量取值是 π/180 的整数倍，和已确认的 Transform3D.LocalRotation 同一套弧度制角度常数（π/6、π/4、π/2、π 等）高度重合，判定为弧度制角度字段（unit=angle_radians），confidence 标 likely（分布比对不能替代游戏内实测）。",
@@ -6973,14 +6736,21 @@
         "date": "2026-09-10",
         "unit": "angle_radians"
       },
-      "Size": {
+      "SizeX": {
         "label_zh": "大小",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "SizeRandom": {
+      "SizeY": {
+        "label_zh": "大小",
+        "confidence": "direct_translation_self_evident",
+        "evidence": "字段名本身足以说明作用，直接翻译",
+        "tester": "assistant",
+        "date": "2026-09-10"
+      },
+      "SizeZ": {
         "label_zh": "大小随机幅度",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译",
@@ -6989,14 +6759,14 @@
       }
     },
     "ReeLib.Efx.Structs.Misc.EFXAttributeLayout": {
-      "flags1": {
+      "Flags": {
         "label_zh": "标志位1",
         "confidence": "guess",
         "evidence": "字段名直译；vendor 源码本身标了 \"not 100% on the flag bits but most Wilds files seem to work with this\"，位含义不完全确定",
         "tester": "assistant",
         "date": "2026-09-10"
       },
-      "flags2": {
+      "ParticleLength": {
         "label_zh": "标志位2",
         "confidence": "direct_translation_self_evident",
         "evidence": "字段名本身足以说明作用，直接翻译，未拆解具体位含义",
@@ -7012,7 +6782,7 @@
       }
     },
     "ReeLib.Efx.Structs.Misc.EFXAttributeEmitMask": {
-      "mask": {
+      "MaskBit": {
         "label_zh": "遮罩",
         "confidence": "guess",
         "evidence": "字段名本身几乎只是重复了结构体名 EmitMask，没有更多信息；具体是按位遮罩还是数值阈值未知",
@@ -7038,20 +6808,12 @@
         "evidence": "全语料 9175 个文件 / 11927 个作用域用 EfxBridge bonealign 核对：索引表解析出来的骨骼名与内联字段逐实例比对 95204 次，不一致只有 1 次（`11_em0162_00_063`，Capcom 自己的数据）。写出侧只根据 ParentBone 重建 BoneRelations（EfxFile.cs:1398-1406），内联字段单独原样写回。详见 KNOWN_UPSTREAM_ISSUES.md #9。"
       }
     },
-    "ReeLib.Efx.Structs.Main.EFXAttributeTypeStrainRibbonV3": {
+    "ReeLib.Efx.Structs.Main.EFXAttributeTypeStrainRibbonV4": {
       "ParentBone": {
         "label_zh": "父骨骼",
         "label_en": "Parent Bone",
         "tooltip_zh": "特效挂在哪根骨骼上。名字必须在 Root 面板的骨骼表里，留空则不绑定。",
         "tooltip_en": "Bone this effect is attached to. The name must exist in the Bones list on the Root panel; empty means unbound.",
-        "confidence": "confirmed",
-        "evidence": "全语料 9175 个文件 / 11927 个作用域用 EfxBridge bonealign 核对：索引表解析出来的骨骼名与内联字段逐实例比对 95204 次，不一致只有 1 次（`11_em0162_00_063`，Capcom 自己的数据）。写出侧只根据 ParentBone 重建 BoneRelations（EfxFile.cs:1398-1406），内联字段单独原样写回。详见 KNOWN_UPSTREAM_ISSUES.md #9。"
-      },
-      "boneName": {
-        "label_zh": "父骨骼（内联副本）",
-        "label_en": "Parent Bone (inline copy)",
-        "tooltip_zh": "父骨骼名在文件里的第二处存储，跟随上方的父骨骼自动写入，不单独编辑。",
-        "tooltip_en": "Second copy of the parent bone name stored in this attribute. Follows Parent Bone automatically; not edited directly.",
         "confidence": "confirmed",
         "evidence": "全语料 9175 个文件 / 11927 个作用域用 EfxBridge bonealign 核对：索引表解析出来的骨骼名与内联字段逐实例比对 95204 次，不一致只有 1 次（`11_em0162_00_063`，Capcom 自己的数据）。写出侧只根据 ParentBone 重建 BoneRelations（EfxFile.cs:1398-1406），内联字段单独原样写回。详见 KNOWN_UPSTREAM_ISSUES.md #9。"
       }

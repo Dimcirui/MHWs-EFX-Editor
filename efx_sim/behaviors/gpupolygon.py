@@ -7,23 +7,19 @@ efx_sim/behaviors/gpupolygon.py —— `TypeGpuPolygon`（GPU 批量渲染的固
     没有 `RotationOrder` 字段
         全语料实测确认（`fieldstats` 对 588 个实例，字段压根不存在）。旋转顺序照
         `vecmath.DEFAULT_ROTATION_ORDER`（"ZXY"，语料里非 GPU 类型 98%+ 走这个默认档）。
-    多一个 `ParticleNum`（U32）
-        **不是"这一个粒子画成 N 份"**——语料证据：`TypeGpuPolygon.ParticleNum` 588 个实例里
-        79%（465 个）恒为 **0**，其余多是 1/2/4/5/8/10/24/32/40 这种小数；同一批语料里这个
-        entry 的 `Spawn`/`EmitterShape3D`/`Life`/`Velocity3D` 全部齐全（256/256 file 级
-        共现），说明真正的粒子数量/位置/寿命/运动照旧走 CPU 侧那套管线，`ParticleNum`
-        更像是 GPU 侧一个和渲染量无关的旁路参数（对照 `TypeGpuRibbonLength` 那边同名字段
-        的取值规律，见 `gpuribbonlength.py` 模块说明——两边合起来看更像"GPU 缓冲区容量/
-        批处理提示"而不是逐粒子倍数，但没有实机对拍，P0 不消费、只 note）。
+    多一个 `ParticleNum`（GPU 缓冲区容量）
+        **不是"这一个粒子画成 N 份"**：这个 entry 的 `Spawn`/`EmitterShape3D`/`Life`/
+        `Velocity3D` 全部齐全，真正的粒子数量/位置/寿命/运动照旧走 CPU 侧那套管线。
+        P0 不消费、只 note。（旧版把这个字段读成 `Flags`，把 `BufferType` 读成
+        `ParticleNum`；`BufferType` 对 MHWilds 版本恒不读写。）
 
 朝向模型（法线 = 固定轴 + 欧拉旋转，`OrientDirectionUpVector` 只喂 up 参考）同 `polygon.py`
 ——那边模块说明记着这次纠正的实机依据（`[029] partical_4` 的真机对拍），这里不重复贴一遍，
 只提示：**这条纠正对 `TypeGpuPolygon` 同样适用**，纠正前的假设就是从这个类型的真实样本
 （该实体本身就是 `TypeGpuPolygon`）反推出来的，不是从 `TypePolygon` 类比过来再没验证。
 
-其余字段（`BlendFlags`/`Color`/`ColorRange`/`ColorRate`/`Intensity`/`EdgeBlendRate`/
-`AlphaRate`/`Flags`）的映射和不消费清单同 `polygon.py`（`EdgeBlendRate` 只是改了名，语义
-一致）。`RotateAnim` 叠加的读法也同 `polygon.py`（静态角 + `p.rot` 逐分量相加，只是旋转
+其余字段（`BlendTypeParamsFlags`/`Color`/`ColorRange`/`ColorRate`/`Intensity`/`EdgeBlendRange`/
+`AlphaRate`）的映射和不消费清单同 `polygon.py`。`RotateAnim` 叠加的读法也同 `polygon.py`（静态角 + `p.rot` 逐分量相加，只是旋转
 顺序固定用 `DEFAULT_ROTATION_ORDER`，因为这个类型没有自己的 `RotationOrder` 字段）。
 
 约束：纯 Python，**禁 import bpy**；零第三方依赖。
@@ -88,16 +84,15 @@ class TypeGpuPolygon(Behavior):
         if f is None:
             return
         self._has_rotate = em.f("RotateAnim") is not None
-        if f.i("Flags"):
-            em.note("TypeGpuPolygon.Flags=%d 未参与模拟（疑似混合类型，取值语义未确认）"
-                    % f.i("Flags"))
-        if f.i("BlendFlags"):
-            em.note("TypeGpuPolygon.BlendFlags=%d 未参与模拟（取值语义未确认）"
-                    % f.i("BlendFlags"))
+        if f.i("BlendTypeParamsFlags"):
+            em.note("TypeGpuPolygon.BlendTypeParamsFlags=%d 未参与模拟（取值语义未确认）"
+                    % f.i("BlendTypeParamsFlags"))
         if f.i("ParticleNum"):
-            em.note("TypeGpuPolygon.ParticleNum=%d 未参与模拟（疑似 GPU 侧旁路参数，不是"
-                    "逐粒子实例数，见模块说明）" % f.i("ParticleNum"))
-        for key in ("ColorRate", "Intensity", "AlphaRate", "EdgeBlendRate"):
+            em.note("TypeGpuPolygon.ParticleNum=%d 未参与模拟（GPU 缓冲区容量，预览只画 Spawn "
+                    "生成的粒子）" % f.i("ParticleNum"))
+        if f.i("BufferType"):
+            em.note("TypeGpuPolygon.BufferType=%d 未参与模拟" % f.i("BufferType"))
+        for key in ("ColorRate", "Intensity", "AlphaRate", "EdgeBlendRange"):
             if f.has(key):
                 em.note("TypeGpuPolygon.%s 未参与模拟（P0 只画纯色片）" % key)
 

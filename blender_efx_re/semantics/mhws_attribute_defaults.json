@@ -21,16 +21,16 @@
       "ParticleUseLocal_re7": 0,
       "ParticleUseLocal": 0,
       "ConstInheritRate": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "ConstFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "ConstReleaseFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "ConstInheritReleaseRate": 0.0,
       "PragUkn1": 0,
@@ -39,12 +39,12 @@
     },
     "Life": {
       "AppearFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "max": 0
       },
       "KeepHoldFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "max": 0
       },
       "Flags": 0
     },
@@ -68,26 +68,25 @@
     "Spawn": {
       "ParticleInterval": 1,
       "SpawnNum": {
-        "x": 1,
-        "y": 1
+        "min": 1,
+        "max": 1
       },
       "LoopNumDmc5": {
-        "r": 0,
-        "s": 0
+        "s": 0,
+        "r": 0
       },
-      "UseSpawnFrameInt": 0,
       "UseSpawnFrame": false,
       "SpawnFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "LoopNum": {
-        "r": 1,
-        "s": 0
+        "min": 1,
+        "extra": 0
       },
       "EmitterDelayFrame": {
-        "x": 0,
-        "y": 0
+        "min": 0,
+        "max": 0
       },
       "RingBufferMode": false,
       "UseLoopNumRatio": false,
@@ -95,99 +94,89 @@
       "DistancePerSpawn": 1.0,
       "UseRevival": false,
       "RevivalNum": {
-        "r": 0,
-        "s": 0
+        "s": 0,
+        "min": 0,
+        "extra": 0
       },
       "RevivalInterval": {
         "r": 0,
-        "s": 0
+        "s": 0,
+        "extra": 0
       },
-      "re4_unkn0": 0,
-      "re4_unkn1": 0.0,
-      "re4_unkn2": 0,
-      "re4_unkn3": 0,
-      "re4_unkn4": 0,
       "TrySpawnAllParticles": false,
       "SpawnChanceFrame": 0,
       "InitializeFull": false,
-      "mhws_unkn_toggle": 0
+      "IgnoreParentExternParameters": 0
     },
     "ShaderSettings": {
-      "re8_unkn1": 0.0,
-      "re8_unkn2": 0.0,
+      "DistanceBias": 0.0,
       "LayerPositive": 0,
       "toggle_re7": 0,
-      "color0": {
+      "ShadowColor": {
         "rgba": 4278190080
       },
-      "unkn6": 0.15,
-      "unkn7": 0.15,
-      "unkn8": 1.0,
-      "unkn9": 1.0,
-      "unkn10": 1.0,
-      "unkn11": 100.0,
-      "unkn12": 0.0,
-      "unkn13": 0,
-      "unkn14": 0,
-      "unkn15": 0.0,
-      "unkn16": 0.0398,
-      "unkn17": 0.0,
-      "re4_unkn1": 0.2,
-      "re4_unkn2": 0.0,
-      "re4_unkn3": 0.0,
-      "unkn19": 0,
-      "sb_unkn2": 0.0,
-      "sb_unkn3": 0.0,
-      "sb_unkn4": 0.0,
-      "sb_unkn5": 0.0,
+      "RayleighCoeff": 0.15,
+      "MieCoeff": 0.15,
+      "MieDropoff": 1.0,
+      "AlphaScale": 1.0,
+      "DensityScale": 1.0,
+      "DensityMax": 100.0,
+      "DensityMin": 0.0,
+      "LifeDecayType": 0,
+      "ScatteringMode": 0,
+      "LightShadowRatio": 0.0,
+      "BackfaceLightRatio": 0.0398,
+      "LightingGrayscaleRatio": 0.0,
+      "MieShadowRatio": 0.2,
+      "LightingOffsetX": 0.0,
+      "LightingOffsetY": 0.0,
+      "OutShadowDelay": 0.0,
+      "TimeToNoShadow": 0.0,
       "toggle_re4": 0,
-      "dd2_unkn1": 0.0,
-      "ColorBrightness": 0.0,
       "toggle_dd2": 0,
-      "unkn21": 1.0,
-      "sb_unkn9": 0.0,
-      "sb_unkn10": 0.0,
-      "sb_unkn11": 5.0,
-      "sb_unkn12": 1.0,
-      "dd2_unkn2": 0.0,
-      "unkn22": 7,
+      "VolumeDepth": 0.0,
+      "VolumetricIntensityBlend": 0.0,
+      "DeinterlaceDistance": 5.0,
+      "AlphaCoverage": 1.0,
+      "SSRAlphaThreshold": 0.0,
+      "StencilTarget": 7,
       "re8_unkn3": 0.0,
       "re8_unkn4": 0.0,
       "re8_unkn5": 0.0,
-      "unkn24": 0,
-      "unkn25": 0,
-      "unkn26": 0,
-      "unkn27": 0,
-      "unkn28": 0,
-      "unkn29": 0,
-      "mhws_unkn1": -1.0,
-      "mhws_unkn2": -1.0,
-      "mhws_unkn_short": 32767
+      "NormalFromEmitter": 0,
+      "ParticleShadingRate": 0,
+      "LightingShadingRate": 0,
+      "ShadowShadingRate": 0,
+      "ZPrepassShadingRate": 0,
+      "StochasticShadingRate": 0,
+      "ParticleDirectLightingCoef": -1.0,
+      "ParticleIndirectLightingCoef": -1.0,
+      "ShadingRates": 32767
     },
     "UVSequence": {
       "PatternNo": {
-        "r": 0
+        "min": 0
       }
     },
     "Velocity3D": {
       "Flags": 0,
       "DirectionVectorX": {
-        "r": 0.0
+        "spread": 0.0
       },
       "DirectionVectorY": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "DirectionVectorZ": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "SpeedCoef": {
-        "r": 0.0
+        "spread": 0.0
       },
       "SpeedDelayFrame": {
-        "r": 0,
-        "s": 0
+        "center": 0,
+        "spread": 0
       },
       "Offset": {
         "X": 0.0,
@@ -199,32 +188,32 @@
       },
       "VelocityType": 1,
       "GravityRate": {
-        "r": 0.0
+        "spread": 0.0
       },
       "GravityDelayFrame": {
-        "r": 0,
-        "s": 0
+        "center": 0,
+        "spread": 0
       },
       "InheritRate": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "InheritDistance": {
-        "s": 0.0,
-        "r": 1.0
+        "min": 0.0,
+        "max": 1.0
       },
       "Spread": {
-        "s": 0.0,
-        "r": 0.0
+        "min": 0.0,
+        "extra": 0.0
       }
     },
     "EmitterShape3D": {
       "RangeY": {
-        "s": 0.0
+        "inner": 0.0
       },
       "ShapeType": 2,
       "RangeDivideNum": 0,
-      "RangeDivideAxis": 0,
+      "DivideAxis": 0,
       "RangeDivideHorizontalNum": 0,
       "RangeDivideVerticalNum": 0,
       "LocalRotation": {
@@ -238,81 +227,61 @@
       "DivideEquidistantCalcOuterCurveData": false,
       "DivideEquidistantRecalcEveryFrameData": false,
       "UseExtension": false,
-      "ScaleHorizontal": {
-        "s": 0.0,
-        "r": 6.2831855
+      "BoxScaleX": {
+        "start": 0.0,
+        "span": 6.2831855
       },
-      "ScaleVertical": {
-        "s": 1.0,
-        "r": 0.0
+      "BoxScaleZ": {
+        "start": 1.0,
+        "span": 0.0
       }
     },
     "EffectShader": {
-      "unknShaderCRCHash4": 0,
-      "unknShaderCRCHash5": 0,
-      "unkn3": {
-        "value": 0
-      },
-      "unknShaderCRCHash6": 0,
-      "unknShaderCRCHash7": 0,
-      "unknShaderCRCHash8": 0,
-      "unknShaderCRCHash11": 0,
-      "unkn10": {
-        "value": 0
-      },
-      "unknShaderCRCHash12": 0,
-      "unknShaderCRCHash13": 0,
-      "unknShaderCRCHash14": 0,
-      "unknShaderCRCHash15": 0,
-      "unkn18": {
-        "value": 0
-      },
-      "unknShaderCRCHash18": 0,
-      "unknShaderCRCHash19": 0,
-      "unknShaderCRCHash20": 0,
-      "unknShaderCRCHash21": 0,
-      "unkn20": {
-        "b1": 0,
-        "b2": 0,
-        "b3": 0,
-        "b4": 0
-      },
+      "DefaultHashes": [
+        0
+      ],
+      "StereoHashes": [
+        0
+      ],
+      "StereoFsrHashes": [
+        0
+      ],
       "shaderPath": ""
     },
     "ScaleAnim": {
       "SizeScalarAdd": {
-        "r": 0.0
+        "spread": 0.0
       },
       "SizeScalarCoef": {
-        "r": 0.0
+        "spread": 0.0
       },
       "SizeXAdd": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "SizeXAddCoef": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "SizeYAdd": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "SizeYAddCoef": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "SizeZAdd": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "SizeZAddCoef": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "SizeDelayFrame": {
-        "r": 0,
-        "s": 0
+        "s": 0,
+        "r": 0
       }
     },
     "PtSort": {
@@ -333,29 +302,29 @@
       "RedChAlphaToB": 0.0,
       "UseGreenChLife": false,
       "GreenChAppearFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "GreenChKeepFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "GreenChVanishFrame": {
-        "s": 0
+        "extra": 0
       },
       "GreenChLighting": false,
       "GreenChLifeType": 0,
       "UseRedChLife": 0,
       "RedChAppearFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "RedChKeepFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "RedChVanishFrame": {
-        "s": 0
+        "extra": 0
       },
       "RedChLighting": true,
       "RedChLifeType": 0
@@ -367,22 +336,22 @@
       },
       "ColorRate": 1.0,
       "Intensity": 0.0,
-      "AlphaRate": 0.0,
       "EdgeBlendRange": 0.0,
+      "AlphaRate": 0.0,
       "Rotation": {
-        "s": 0.0,
-        "r": 3.1415927
+        "center": 0.0,
+        "spread": 3.1415927
       },
       "SizeX": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "SizeY": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "ShadowType": 0,
-      "unknDD2": 1.0,
+      "ShadowMultiplier": 1.0,
       "ParticleIgnoreScale": 0,
       "EnableGroupColor": false,
       "OcclusionByParticleShadow": false,
@@ -411,7 +380,7 @@
       "TransitionRate": {
         "r": 0.0
       },
-      "unkn7": {
+      "InitialTransitionRate": {
         "s": 0.0,
         "r": 0.0
       },
@@ -423,28 +392,28 @@
     "RotateAnim": {
       "Flags": 1,
       "RotationAddY": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "RotationAddZ": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "RotationCoefX": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "RotationCoefY": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "RotationCoefZ": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "RotationDelayFrame": {
-        "r": 0,
-        "s": 0
+        "s": 0,
+        "r": 0
       }
     },
     "TypeNoDraw": {
@@ -456,28 +425,34 @@
         "rgba": 4294967295
       },
       "RotationOrder": 2,
-      "Rotation": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
+      "RotationX": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "RotationRandom": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
+      "RotationY": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "Size": {
-        "X": 1.0,
-        "Y": 0.0,
-        "Z": 1.0
+      "RotationZ": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "SizeRandom": {
-        "X": 0.0,
-        "Y": 1.0,
-        "Z": 0.0
+      "SizeX": {
+        "center": 1.0,
+        "spread": 0.0
       },
-      "unkn14": 1.0,
-      "unkn15": 0.0
+      "SizeY": {
+        "center": 1.0,
+        "spread": 0.0
+      },
+      "SizeZ": {
+        "center": 1.0,
+        "spread": 0.0
+      },
+      "SizeScalar": {
+        "s": 1.0,
+        "r": 0.0
+      }
     },
     "UVSequenceModifier": {
       "Flags": 1
@@ -487,60 +462,60 @@
       "CurveConst": 0.0
     },
     "PtBehavior": {
-      "unkn1": 2,
-      "varCount": 0
+      "Flags": 2,
+      "PropertyNum": 0
     },
     "RgbWater": {
       "SpecularColor": {
         "rgba": 4294967295
       },
-      "mhws_unkn": 1.0,
       "SpecularIntensity": 1.0,
+      "SpecularCurve": 1.0,
       "SheetIntensity": 1.0,
       "UseSpecularLife": false,
       "SpecularAppearFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "SpecularKeepFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "SpecularVanishFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "SpecularLifeType": 0,
       "UseSheetLife": 0,
       "SheetAppearFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "SheetKeepFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "SheetVanishFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "SheetLifeType": 0,
       "UseGtoBLife": 0,
       "GtoBAppearFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "GtoBKeepFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "GtoBVanishFrame": {
-        "s": 0
+        "extra": 0
       },
       "GtoBLifeType": 0
     },
     "TypeRibbonLength": {
-      "BlendFlags": 0,
+      "BlendTypeParamsFlags": 0,
       "Color": {
         "rgba": 4294967295
       },
@@ -555,11 +530,13 @@
       "Width": {
         "r": 0.0
       },
-      "TextureRepeatNum": 3e-45,
+      "ShapeDivision": 2,
+      "TexRepeatNum": 1.0,
       "ShadowMultiplier": 1.0,
-      "FadeSide": 1.0,
-      "LengthFlags": 3212836864,
-      "ShapeDivision": 0,
+      "FadeSide": -1.0,
+      "Length": {
+        "r": 0.0
+      },
       "BasingPoint": {
         "s": 0.5
       },
@@ -579,22 +556,22 @@
         "s": 0.0,
         "r": 0.0
       },
-      "HeadColor": {
+      "ColorPlaceHead": {
         "rgba": 4294967295
       },
-      "ColorPlace1": {
+      "ColorPlacePlace1": {
         "rgba": 4294967295
       },
-      "ColorPlace2": {
+      "ColorPlacePlace2": {
         "rgba": 4294967295
       },
-      "ColorPlace1Ratio": 0.5,
-      "ColorPlace2Ratio": 1.0,
-      "HeadScale": 1.0,
-      "ScalePlace1": 1.0,
-      "ScalePlace2": 1.0,
-      "ScalePlace1Ratio": 0.5,
-      "ScalePlace2Ratio": 1.0,
+      "ColorPlacePlace1Ratio": 0.5,
+      "ColorPlacePlace2Ratio": 1.0,
+      "ScalePlaceHead": 1.0,
+      "ScalePlacePlace1": 1.0,
+      "ScalePlacePlace2": 1.0,
+      "ScalePlacePlace1Ratio": 0.5,
+      "ScalePlacePlace2Ratio": 1.0,
       "GhostStretch": {
         "s": 1.0,
         "r": 0.0
@@ -602,7 +579,7 @@
     },
     "TypeMesh": {
       "Flags2": 8,
-      "WildsUknFloat": 1.0,
+      "ShadowMultiplier": 1.0,
       "Color": {
         "rgba": 4294967295
       },
@@ -615,129 +592,107 @@
       },
       "EmissiveRate": 1.0,
       "PartsStartNo": {
-        "r": 0,
-        "s": 1
+        "min": 0,
+        "maxExclusive": 1
       },
       "PlaySpeed": {
-        "s": 1.0,
-        "r": 1.0
+        "min": 1.0,
+        "max": 1.0
       },
       "PlaySpeedCoef": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "PlayType": 0,
       "PlayOrder": 0,
       "RotationOrder": 2,
       "RotationX": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "RotationY": {
-        "s": 0.0
+        "center": 0.0
       },
       "RotationZ": {
-        "s": 0.0
+        "center": 0.0
       },
-      "ScaleX": {
-        "s": 1.0,
-        "r": 0.0
+      "SizeX": {
+        "center": 1.0,
+        "spread": 0.0
       },
-      "ScaleY": {
-        "s": 1.0,
-        "r": 0.0
+      "SizeY": {
+        "center": 1.0,
+        "spread": 0.0
       },
-      "ScaleZ": {
-        "s": 1.0,
-        "r": 0.0
+      "SizeZ": {
+        "center": 1.0,
+        "spread": 0.0
       },
       "FrontAxis": 2,
-      "re4_unkn1": 1,
-      "dd2_unkn1": 1.0,
-      "texCount": 0,
-      "dd2_unkn2": 0,
+      "OrientDirectionUpVector": 1,
+      "DirectionSmoothness": 1.0,
+      "TextureNum": 0,
+      "BufferNum": 0,
       "MirrorMeshPath": "",
-      "texPathBlockLength": 0,
-      "texPaths[]": {
-        "length": 0
-      }
+      "texPathBlockLength": 0
     },
     "Transform3DModifier": {
-      "unkn1": 0.0,
-      "unkn2": 0.0,
-      "unkn3": 0.0,
-      "unkn4": 0.0,
-      "unkn5": 0.0,
-      "unkn6": 0.0,
-      "unkn7": 0.0,
-      "unkn8": 0.0,
-      "unkn9": 0.0,
-      "unkn10": 0.0,
-      "unkn11": 0.0,
-      "unkn12": 0.0,
-      "unkn13": 0.0,
-      "unkn14": 0.0,
-      "unkn15": 0.0,
-      "unkn16": 0.0,
-      "unkn17": 0.0,
-      "unkn18": 0.0,
-      "unkn19": 0.0,
-      "unkn20": 0.0,
-      "unkn21": 0.0,
-      "unkn22": {
-        "value": 0
+      "TranslateX": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "unkn23": 0.0,
-      "unkn24": 0.0,
-      "unkn25": 0.0,
-      "unkn26": {
-        "value": 0
+      "TranslateY": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "unkn27": 0.0,
-      "unkn28": 0.0,
-      "unkn29": 0.0,
-      "unkn30": 0.0,
-      "unkn31": 0.0,
-      "unkn32": 0.0,
-      "unkn33": 0.0,
-      "unkn34": {
-        "value": 0
+      "TranslateZ": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "unkn35": 0.0,
-      "unkn36": 0.0,
-      "unkn37": 0.0,
-      "unkn38": 0.0,
-      "unkn39": 0.0,
-      "unkn40": 0.0,
-      "unkn41": 0.0,
-      "unkn42": 0.0,
-      "unkn43": 0.0,
-      "unkn44": 0.0,
-      "unkn45": 0.0,
-      "unkn46": {
-        "value": 0
+      "RotateX": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "unkn47": 0.0,
-      "unkn48": {
-        "value": 0
+      "RotateY": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "unkn49": 0.0,
-      "unkn50": {
-        "value": 0
+      "RotateZ": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "unkn51": 0.0,
-      "unkn52": 0.0,
-      "unkn53": 0.0,
-      "unkn54": {
-        "value": 0
+      "ScaleX": {
+        "center": 0.0,
+        "spread": 0.0
+      },
+      "ScaleY": {
+        "center": 0.0,
+        "spread": 0.0
+      },
+      "ScaleZ": {
+        "center": 0.0,
+        "spread": 0.0
+      },
+      "TranslateXAdd": {
+        "center": 0.0,
+        "spread": 0.0
+      },
+      "TranslateXAddCoef": {
+        "center": 0.0
+      },
+      "RotateXAddCoef": {
+        "spread": 0.0
+      },
+      "ScaleZAddCoef": {
+        "spread": 0.0
       }
     },
     "Layout": {
-      "Unkn3": 0
+      "RibbonControlPointMaxNum": 0
     },
     "TypeGpuBillboard": {
       "instanceCount": 0,
-      "BlendFlags": 0,
+      "BlendTypeParameterFlags": 0,
       "unkn3": 0,
       "ColorRange": {
         "rgba": 4294967295
@@ -747,7 +702,7 @@
       "EdgeBlendRange": 0.0,
       "AlphaRate": 0.0,
       "Flags": 0,
-      "re4Ukn": 0,
+      "BufferType": 0,
       "Rotation": {
         "s": 0.0
       },
@@ -776,7 +731,7 @@
       "FadeBlend": 0
     },
     "UnitCulling": {
-      "Flags": 37,
+      "Attribute": 37,
       "Center": {
         "X": 0.0,
         "Y": 0.0,
@@ -787,64 +742,63 @@
         "Y": 0.0,
         "Z": 0.0
       },
-      "DrawDistance": -1.0
+      "Distance": -1.0
     },
     "Blink": {
       "Flags": 0,
       "MaxRate": 1.0,
       "LowFrequencyWidth": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "HighFrequencyWidth": {
-        "s": 0.5,
-        "r": 0.0
+        "center": 0.5,
+        "spread": 0.0
       }
     },
     "SpawnExpression": {
       "Expression": {
         "version": 5571972,
         "parsedExpressions": null,
-        "expressions[]": {
+        "expressions": {
           "length": 1
         }
       },
       "ExpressionBits": {
         "bitCount": 7,
-        "bitNames[]": {
+        "bitNames": {
           "length": 7
         },
-        "bits[]": {
+        "bits": {
           "length": 1
         }
       },
       "expressionBits": {
         "bitCount": 7,
-        "bitNames[]": {
+        "bitNames": {
           "length": 7
         },
-        "bits[]": {
+        "bits": {
           "length": 1
         }
       },
-      "spawnNum": 2,
-      "spawnNumRange": 2,
-      "intervalFrame": 2,
-      "intervalFrameRange": 2,
-      "emitterDelayFrameRange": 2,
-      "speed": 4,
+      "SpawnNum": 2,
+      "SpawnNumRange": 2,
+      "IntervalFrame": 2,
+      "IntervalFrameRange": 2,
+      "EmitterDelayFrameRange": 2,
+      "LoopNumRatio": 4,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
-        "expressions[]": {
+        "expressions": {
           "length": 1
         }
       }
     },
     "TypeGpuMesh": {
-      "ParticleNum": 0,
-      "uknWilds0": 1.0,
-      "unkn3": 0,
+      "MeshAttribute": 0,
+      "ShadowMultiplier": 1.0,
       "Color": {
         "rgba": 4294967295
       },
@@ -854,7 +808,7 @@
       "ColorRate": 1.0,
       "MaxPartsNum": 4,
       "PartsStartNo": {
-        "r": 0
+        "s": 0
       },
       "PlaySpeed": {
         "s": 1.0,
@@ -879,27 +833,24 @@
         "s": 0.0,
         "r": 0.0
       },
-      "ScaleX": {
+      "SizeX": {
         "s": 1.0,
         "r": 0.0
       },
-      "ScaleY": {
+      "SizeY": {
         "s": 1.0,
         "r": 0.0
       },
-      "ScaleZ": {
+      "SizeZ": {
         "s": 1.0,
         "r": 0.0
       },
       "OrientDirectionUpVector": 1,
       "DirectionSmoothness": 1.0,
-      "texCount": 0,
+      "TextureNum": 0,
       "BufferNum": 0,
       "MirrorMeshPath": "",
-      "texBlockLength": 0,
-      "texturePaths[]": {
-        "length": 0
-      }
+      "texBlockLength": 0
     },
     "Distortion": {
       "DistortionType": 1,
@@ -911,7 +862,7 @@
       "FadeScreenEdge": true
     },
     "EmitMask": {
-      "mask": 1024
+      "MaskBit": 1024
     },
     "ScaleByDepth": {
       "Flags": 0,
@@ -925,8 +876,7 @@
       "Width": {
         "r": 0.0
       },
-      "TextureRepeatNum": 1.0,
-      "unkn_Re4": 0.0,
+      "TexRepeatNum": 1.0,
       "ShapeDivision": 1,
       "BasingPoint": {
         "s": 0.5
@@ -946,7 +896,7 @@
     },
     "FadeByAngle": {
       "AlphaRate": 0.0,
-      "ConeDirection": {
+      "ConeDir": {
         "X": 0.0,
         "Z": 0.0
       }

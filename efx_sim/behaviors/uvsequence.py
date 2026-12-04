@@ -4,9 +4,9 @@ efx_sim/behaviors/uvsequence.py —— `UVSequence`（序列帧）
 
 字段（[ATTRIBUTE_TYPES.md](../../ATTRIBUTE_TYPES.md) `UVSequence`，TypeID 89）：
 
-    SequenceNo   RangeI   用 `.uvs` 里的第几条序列
-    PatternNo    RangeI   **起始帧号的范围**（不是播放区间！见下）
-    PlaySpeed    Range    **(min, max)**：播放速度，逐粒子在区间里抽一次
+    SequenceNo   {min, maxExclusive}   用 `.uvs` 里的第几条序列
+    PatternNo    {min, maxExclusive}   **起始帧号的范围**（不是播放区间！见下）
+    PlaySpeed    {s, r}                **(min, max)**：播放速度，逐粒子在区间里抽一次
     Flags        U32      位域：播放模式 / 翻转 / 方向 / 朝向
     UVSPath      String   `.uvs` 的**游戏内部路径**，帧表由胶水层解析好经 `SimResources` 注入
 
@@ -17,8 +17,9 @@ efx_sim/behaviors/uvsequence.py —— `UVSequence`（序列帧）
 的播放模式 0 管的事）。按播放区间读的话，全语料 21435 个 `Max=1` 的实例会整片卡在
 开头一两格不动，这正是"UVS 不播动画"的成因。
 
-区间是**左闭右开 `[r, s)`**（RangeI 的实测结论，PLAN.md:323）：全语料 `s` 最小取 1、
-从不取 0，`s == r + 1` 即"固定起手"。
+区间是**左闭右开 `[min, maxExclusive)`**，新版的键名就这么叫，和本仓当年的实测结论
+（PLAN.md:323）一致：全语料 maxExclusive 最小取 1、从不取 0，`maxExclusive == min + 1`
+即"固定起手"。
 
 `Flags` 位域（`semantics/mhws_field_labels.json` 的 `UVSequence.Flags`，与 MHWI 的
 `loopingMode` 同构）

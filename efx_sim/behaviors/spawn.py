@@ -8,12 +8,10 @@ efx_sim/behaviors/spawn.py —— `Spawn`（发射节奏）
     SpawnNum           Int2    **min/max**：每批生成几个
     IntervalFrame      Int2    **min/max**：两批之间隔几帧
     EmitterDelayFrame  Int2    **min/max**：开始发射前等几帧
-    LoopNum            RangeI  (静态值, 随机量)：发几批；**0 = 无限**
+    LoopNum            {min, extra}：发 min + [0, extra] 批；**0 = 无限**
 
-`Int2{x,y}` 的 min/max 语义来自 `model._MIN_MAX_FIELD_NAMES`（本仓全语料定过的，
-`shapes.MIN_MAX_INT2_FIELDS` 是它的镜像）。`LoopNum` 走默认的 (静态值, 随机量)——它是
-`RangeI`，**主值在 `r`**（全语料 `(r=1,s=0)` 占 55%、`s != 0` 只占 1.4%），见
-docs/SIM_PORT_PLAN.md §8.6。
+三个 `{min, max}` 和 `LoopNum` 的 `{min, extra}` 都是新结构里的语义化类型，和本仓当年
+靠语料判出来的结论一致（`LoopNum` 旧版主值在 `r`，全语料 `(r=1,s=0)` 占 55%）。
 
 模型（P0 的假设，写在这里是为了能被推翻）
 ------------------------------------------
@@ -29,7 +27,7 @@ docs/SIM_PORT_PLAN.md §8.6。
 `ParticleInterval`（语义未知）、`UseSpawnFrame`/`SpawnFrame`、`RingBufferMode`、
 `UseLoopNumRatio`、`Interpolate`、`DistancePerSpawn`、`UseRevival`/`RevivalNum`/
 `RevivalInterval`、`TrySpawnAllParticles`、`SpawnChanceFrame`、`InitializeFull`、
-`OriginalMaxParticles`、`mhws_unkn_toggle`。
+`OriginalMaxParticles`、`IgnoreParentExternParameters`。
 
 发射器级的随机（每批重抽的数量 / 间隔）走 `em` 自己的随机流，不占用逐粒子的流——改粒子数
 不会扰动发射节奏，改节奏也不会扰动粒子形态，调参时观感稳定。见 `rng.emitter_stream_rng`。
@@ -70,7 +68,7 @@ class Spawn(Behavior):
         if f is None:
             return
         srng = emitter_stream_rng(em.seed)
-        loops_static, loops_random = f.sr("LoopNum")
+        loops_static, loops_random = f.pair("LoopNum")
         loops = int(round(loops_static + srng.uniform(0.0, loops_random)))
 
         em.user[Spawn] = {
@@ -115,7 +113,7 @@ class Spawn(Behavior):
         f = em.f(TYPE_NAME)
         if f is None:
             return 0
-        static, random_amount = f.sr("LoopNum")
+        static, random_amount = f.pair("LoopNum")
         loops = int(static + random_amount)
         if loops <= 0:
             return DURATION_INFINITE      # 无限循环：没有自然终点
@@ -135,5 +133,5 @@ class Spawn(Behavior):
         if f.f("DistancePerSpawn", 1.0) not in (0.0, 1.0):
             em.note("Spawn.DistancePerSpawn=%g 未参与模拟" % f.f("DistancePerSpawn"))
         for key in ("SpawnFrame", "RevivalNum", "RevivalInterval"):
-            if f.has(key) and f.sr(key) != (0.0, 0.0):
+            if f.has(key) and f.pair(key) != (0.0, 0.0):
                 em.note("Spawn.%s 非 0，未参与模拟" % key)

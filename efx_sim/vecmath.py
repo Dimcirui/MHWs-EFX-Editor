@@ -114,7 +114,7 @@ def quantize_angle(t, divisions):
 def sweep_fraction(rng, start_angle, span_angle, divisions=0):
     """在 `[start_angle, start_angle + span_angle]`（**弧度**）里取一个角度。
 
-    对应 `EmitterShape3D.ScaleHorizontal` / `ScaleVertical` 的 `(s, r) = (起始角, 跨度)`
+    对应 `EmitterShape3D.BoxScaleX` / `BoxScaleZ` 的 `(s, r) = (起始角, 跨度)`
     读法（依据见 docs/SIM_PORT_PLAN.md §8.4：`(0, 2π)` = 水平全向、`(-π/2, π)` = 垂直全扫）。
     `span_angle` 为 0 时退化成恒定 `start_angle`。
     """

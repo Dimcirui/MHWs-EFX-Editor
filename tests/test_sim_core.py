@@ -150,83 +150,80 @@ class TestRotationOrderMirror(unittest.TestCase):
 
 class TestFieldViewShapes(unittest.TestCase):
 
-    def test_primary_is_binary_first_field_per_struct(self):
-        """主值是**二进制首字段**：`Range`(float) 是 `s`，`RangeI`(int) 是 `r`。
-
-        故障模式：写死"`s` 是静态值"。那样 `Spawn.LoopNum = {"r":1,"s":0}`（全语料 55%）
-        会被读成"循环 0 次"，而真实语义是"循环 1 次"——98.6% 的发射器直接不发射。
-        """
-        # RangeI（两个分量都是 int）→ 主值在 r
-        v = FieldView({"LoopNum": {"r": 1, "s": 0}}, "Spawn")
-        self.assertEqual(v.sr("LoopNum"), (1.0, 0.0))       # (static, random)
-
-        # Range（浮点）→ 主值在 s
-        v2 = FieldView({"SpeedCoef": {"s": 0.98, "r": 0.0}}, "Velocity3D")
-        self.assertEqual(v2.sr("SpeedCoef"), (0.98, 0.0))
+    def test_primary_is_first_key_of_each_pair_type(self):
+        """主值恒为文件里的第一个数：语义化键按 `PAIR_SHAPES` 的顺序，`{s, r}` 是 `s`
+        （新版 `RangeI` 也是 `s` 在前）。"""
+        v = FieldView({"LoopNum": {"min": 1, "extra": 0},
+                       "SpeedCoef": {"center": 0.98, "spread": 0.0},
+                       "RotationDelayFrame": {"s": 3, "r": 0}}, "X")
+        self.assertEqual(v.pair("LoopNum"), (1.0, 0.0))
+        self.assertEqual(v.sr("SpeedCoef"), (0.98, 0.0))
+        self.assertEqual(v.sr("RotationDelayFrame"), (3.0, 0.0))
 
     def test_not_positional(self):
-        """必须按 key 取，不能按 `values()` 顺序——两个结构体的键序本来就相反。"""
-        a = FieldView({"SpeedDelayFrame": {"r": 5, "s": 0}}, "Velocity3D")
-        b = FieldView({"SpeedDelayFrame": {"s": 0, "r": 5}}, "Velocity3D")
+        """必须按 key 取，不能按 `values()` 顺序。"""
+        a = FieldView({"SpeedDelayFrame": {"spread": 0, "center": 5}}, "Velocity3D")
+        b = FieldView({"SpeedDelayFrame": {"center": 5, "spread": 0}}, "Velocity3D")
         self.assertEqual(a.sr("SpeedDelayFrame"), b.sr("SpeedDelayFrame"))
         self.assertEqual(a.sr("SpeedDelayFrame"), (5.0, 0.0))
 
-    def test_life_fields_are_min_max(self):
-        """`Life` 的四个 `RangeI` 是 (min, max)，不是 (静态值, 随机量)。
-
-        判据：全语料 91178 个实例里 `r > s` 出现 **0 次**（同为 RangeI 的
-        `Spawn.LoopNum` 有 74.7%）。`min` 即主值 `r`。
-        """
-        v = FieldView({"AppearFrame": {"r": 20, "s": 20},
-                       "KeepFrame": {"r": 0, "s": 15},
-                       "VanishFrame": {"r": 30, "s": 40}}, "Life")
+    def test_min_max_pair_rolls_inside_range(self):
+        v = FieldView({"AppearFrame": {"min": 20, "max": 20},
+                       "KeepFrame": {"min": 0, "max": 15},
+                       "VanishFrame": {"min": 30, "max": 40}}, "Life")
         self.assertEqual(v.min_max_pair("AppearFrame"), (20.0, 20.0))
         self.assertEqual(v.min_max_pair("KeepFrame"), (0.0, 15.0))
-        self.assertEqual(v.min_max_pair("VanishFrame"), (30.0, 40.0))
-        # 抽出来必须落在区间内，且 min==max 时恒定
-        rng = particle_rng(1, 0)
-        self.assertEqual(v.roll_min_max_pair_int("AppearFrame", rng), 20)
+        self.assertEqual(v.roll_min_max_pair_int("AppearFrame", particle_rng(1, 0)), 20)
         for i in range(50):
             got = v.roll_min_max_pair_int("VanishFrame", particle_rng(2, i))
             self.assertTrue(30 <= got <= 40, got)
 
-    def test_sr_rejects_index_and_minmax_fields(self):
-        """例外名单里的字段按 static/random 读会抛，不静默返回错误语义。"""
-        v = FieldView({"SequenceNo": {"s": 5, "r": 4},
-                       "PatternNo": {"s": 63, "r": 0},
-                       "PlaySpeed": {"s": 1.0, "r": 2.0}}, "UVSequence")
-        for key in ("SequenceNo", "PatternNo", "PlaySpeed"):
+    def test_min_extra_is_one_sided(self):
+        """`{min, extra}` 落在 [min, min + extra]，不是 min ± extra。"""
+        v = FieldView({"LoopNum": {"min": 2, "extra": 3}}, "Spawn")
+        self.assertEqual(v.min_max_pair("LoopNum"), (2.0, 5.0))
+        got = {v.roll_int("LoopNum", particle_rng(3, i)) for i in range(200)}
+        self.assertTrue(got <= {2, 3, 4, 5}, got)
+
+    def test_max_exclusive_never_reaches_upper_bound(self):
+        v = FieldView({"PatternNo": {"min": 8, "maxExclusive": 10}}, "UVSequence")
+        got = {v.roll_sr_min_max_int("PatternNo", particle_rng(4, i)) for i in range(200)}
+        self.assertEqual(got, {8, 9})
+
+    def test_center_spread_ignores_one_sided_mode(self):
+        """语义化的 `{center, spread}` 恒按对称取值，`SimConfig.random_dist` 只管未定型的 `{s, r}`。"""
+        v = FieldView({"Speed": {"center": 10.0, "spread": 2.0}}, "Velocity3D")
+        vals = [v.roll("Speed", particle_rng(5, i), DIST_ONESIDED) for i in range(200)]
+        self.assertTrue(min(vals) < 10.0)
+
+    def test_sr_rejects_non_static_random_pairs(self):
+        """区间语义的字段按 static/random 读会抛，不静默返回错误语义。"""
+        v = FieldView({"SequenceNo": {"min": 4, "maxExclusive": 5},
+                       "PlaySpeed": {"min": 1.0, "max": 2.0},
+                       "AppearFrame": {"min": 20, "max": 20},
+                       "RangeY": {"inner": -0.5, "outer": 0.5}}, "X")
+        for key in ("SequenceNo", "PlaySpeed", "AppearFrame", "RangeY"):
             with self.assertRaises(FieldShapeError):
                 v.sr(key)
 
-    def test_sr_rejects_life_min_max_fields(self):
-        v = FieldView({"AppearFrame": {"r": 20, "s": 20}}, "Life")
+    def test_untyped_min_max_list_is_keyed_by_type(self):
+        """仍是 `{s,r}` 的 min/max 名单按 `(类型, 字段)` 键，同名字段在别的属性上照常按
+        static/random 读。"""
+        self.assertIn(("PlaneCollider", "BounceRate"), PAIR_MIN_MAX_FIELDS)
+        listed = FieldView({"BounceRate": {"s": 0.4, "r": 0.5}}, "PlaneCollider")
+        self.assertEqual(listed.min_max_pair("BounceRate"), (0.4, 0.5))
         with self.assertRaises(FieldShapeError):
-            v.sr("AppearFrame")
-
-    def test_min_max_pair_is_keyed_by_type_not_bare_name(self):
-        """名单按 `(类型, 字段)` 键：`VanishFrame` 在 `Life` 上是 `RangeI`、在
-        `VanishArea3D` 上是 `Range`，裸字段名会误伤后者。"""
-        self.assertIn(("Life", "VanishFrame"), PAIR_MIN_MAX_FIELDS)
-        other = FieldView({"VanishFrame": {"s": 1.0, "r": 0.0}}, "VanishArea3D")
-        self.assertEqual(other.sr("VanishFrame"), (1.0, 0.0))   # 走默认 static/random
+            listed.sr("BounceRate")
+        other = FieldView({"BounceRate": {"s": 1.0, "r": 0.0}}, "PtVortexelPhysics")
+        self.assertEqual(other.sr("BounceRate"), (1.0, 0.0))
         with self.assertRaises(FieldShapeError):
-            other.min_max_pair("VanishFrame")
-
-    def test_sr_min_max_needs_no_per_field_flip(self):
-        """`PatternNo`(RangeI, 主值 r) 和 `PlaySpeed`(Range, 主值 s) 都是"主值即 min"。
-
-        model.py 记的"两个字段 s/r 顺序相反"其实就是两个结构体声明顺序相反的表现，
-        不是两套独立规则——所以这里不需要按字段名翻转。
-        """
-        v = FieldView({"PatternNo": {"s": 63, "r": 8},
-                       "PlaySpeed": {"s": 1.0, "r": 2.0}}, "UVSequence")
-        self.assertEqual(v.sr_min_max("PatternNo"), (8.0, 63.0))
-        self.assertEqual(v.sr_min_max("PlaySpeed"), (1.0, 2.0))
+            other.min_max_pair("BounceRate")
 
     def test_min_max_only_for_listed_fields(self):
-        v = FieldView({"SpawnNum": {"x": 1, "y": 4}, "SomeOther": {"x": 1, "y": 4}}, "Spawn")
-        self.assertEqual(v.min_max("SpawnNum"), (1, 4))
+        v = FieldView({"SpawnNum": {"x": 1, "y": 4}, "SomeOther": {"x": 1, "y": 4},
+                       "IntervalFrame": {"min": 2, "max": 6}}, "Spawn")
+        self.assertEqual(v.min_max("SpawnNum"), (1, 4))         # 旧数据的 {x,y}
+        self.assertEqual(v.min_max("IntervalFrame"), (2, 6))    # 新版 {min,max}
         with self.assertRaises(FieldShapeError):
             v.min_max("SomeOther")          # 不在名单里的 {x,y} 不保证是 min/max
         self.assertEqual(v.xy("SomeOther"), (1, 4))
@@ -257,18 +254,12 @@ class TestFieldViewShapes(unittest.TestCase):
         self.assertEqual(v.s("UVSPath"), "Art/VFX/UVS/a.uvs")
         self.assertEqual(v.f("NotThere", 7.0), 7.0)
 
-    def test_emitter_shape_range_is_min_max_not_static_random(self):
-        """`EmitterShape3D.RangeX/Y/Z` 是 `(min, max)`，**按 static/random 读会直接抛**。
-
-        "`r` 可以为负"早先被当成"这不是 static/random"的旁证，现在全语料把它定死了
-        （`max < min` 0/62492，而主值非零的有 3.6 万例）——所以 `sr()` 必须拒绝，
-        不能让哪个 behavior 又按 `[s, s+r]` 读回去。
-        """
-        v = FieldView({"RangeY": {"s": -0.5, "r": 0.5}}, "EmitterShape3D")
+    def test_emitter_shape_range_is_inner_outer(self):
+        """`EmitterShape3D.RangeX/Y/Z` 是 `{inner, outer}`，按 static/random 读会直接抛。"""
+        v = FieldView({"RangeY": {"inner": -0.5, "outer": 0.5}}, "EmitterShape3D")
         with self.assertRaises(FieldShapeError):
             v.sr("RangeY")
-        # 对称负数对读作"以原点为中心"，不是 `[-0.5, 0]`
-        self.assertEqual(v.min_max_pair("RangeY"), (-0.5, 0.5))
+        self.assertEqual(v.pair("RangeY"), (-0.5, 0.5))
 
 
 # ---------------------------------------------------------------------------
