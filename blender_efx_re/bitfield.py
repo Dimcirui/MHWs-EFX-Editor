@@ -96,6 +96,12 @@ def encode(sub_values: list[int], residual_bits: int, segs: list[dict]) -> int:
     return packed
 
 
+def _is_switch(seg: dict) -> bool:
+    """1 位、选项只有 0/1 两项的段（开关位）。"""
+    items = seg.get("items", [])
+    return seg["mask"] & (seg["mask"] - 1) == 0 and [it[0] for it in items] == [0, 1]
+
+
 def summary(packed: int, segs: list[dict]) -> str:
     """面板按钮上显示的一行摘要：`循环 · 随机翻转 · 随机翻转 · 正向`。
 
@@ -104,6 +110,13 @@ def summary(packed: int, segs: list[dict]) -> str:
     """
     parts = []
     for value, seg in zip(decode(packed, segs), segs):
+        if _is_switch(seg):
+            # 开关位只列打开的，用段名；十几个"关闭"排成一行没法读
+            if value == 1:
+                parts.append(_seg_label(seg))
+            elif value != 0:
+                parts.append(f"{_seg_label(seg)}={value}")
+            continue
         match = next((it for it in seg.get("items", []) if it[0] == value), None)
         parts.append(_item_label(match) if match else f"{_seg_label(seg)}={value}")
     left = residual(packed, segs)
@@ -160,6 +173,12 @@ def write_packed(node, value: int) -> None:
     model._write_packed_int(node, value)
 
 
+def _unsigned(value: int) -> int:
+    """算子的 IntProperty 是有符号 int32，最高位置位的字段（`TypeMeshV2.Flags` 位 31）只能
+    按 `model.as_int32()` 折成负数存进去；用之前折回 32 位无符号。"""
+    return value & 0xFFFFFFFF
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # 弹窗算子
 # ─────────────────────────────────────────────────────────────────────────────
@@ -180,12 +199,31 @@ def _make_items_getter(index: int):
             seg = segs[index]
             built = [(str(it[0]), _item_label(it), "") for it in seg.get("items", [])]
             # 当前值不在列举范围内时临时插一条，避免弹窗一开就把它改成第一项
-            here = (self.current_value & seg["mask"]) >> shift_of(seg["mask"])
+            here = (_unsigned(self.current_value) & seg["mask"]) >> shift_of(seg["mask"])
             if not any(int(v) == here for v, _, _ in built):
                 built.append((str(here), f"{here}（原值）", "语料里没见过这个取值，原样保留"))
         _ITEMS_CACHE[key] = built
         return built
     return items
+
+
+# 弹窗宽度：下拉段左边是标签列、右边是控件列。Blender 的弹窗不能拖宽，所以按最长的标签
+# 估算列宽（中文按 2 个字宽计），保证标签不被截断。
+_CONTROL_WIDTH = 200
+_CHAR_WIDTH = 7
+
+
+def _label_width(segs: list[dict]) -> int:
+    longest = max((sum(2 if ord(ch) > 0x2E80 else 1 for ch in _seg_label(seg)) for seg in segs), default=0)
+    return longest * _CHAR_WIDTH + 30
+
+
+def _dialog_width(segs: list[dict]) -> int:
+    return max(360, min(760, _label_width(segs) + _CONTROL_WIDTH))
+
+
+def _label_factor(segs: list[dict]) -> float:
+    return min(0.7, _label_width(segs) / _dialog_width(segs))
 
 
 class EFX_RE_OT_edit_bitfield(Operator):
@@ -208,10 +246,13 @@ class EFX_RE_OT_edit_bitfield(Operator):
     # （`name: Property(...)` 那套语法本质就是往 __annotations__ 里写），普通类属性赋值它压根
     # 不看，表现出来就是调用算子时报 `keyword "seg0" unrecognized`。上面那几个属性用了注解
     # 语法，所以这里 __annotations__ 一定已经存在。
+    #
+    # 开关位（`_is_switch()`）画成勾选框，用 `flag{i}`；其余段画成下拉，用 `seg{i}`。
     for _i in range(_MAX_SEGMENTS):
         __annotations__[f"seg{_i}"] = bpy.props.EnumProperty(
             name=f"Segment {_i}", items=_make_items_getter(_i),
         )
+        __annotations__[f"flag{_i}"] = bpy.props.BoolProperty(name=f"Flag {_i}")
     del _i
 
     def _segments(self) -> list[dict]:
@@ -225,19 +266,29 @@ class EFX_RE_OT_edit_bitfield(Operator):
         if not segs:
             self.report({"ERROR"}, "这个字段没有位段定义")
             return {"CANCELLED"}
-        for i, value in enumerate(decode(self.current_value, segs)):
+        packed = _unsigned(self.current_value)
+        for i, (value, seg) in enumerate(zip(decode(packed, segs), segs)):
             if i < _MAX_SEGMENTS:
-                setattr(self, f"seg{i}", str(value))
-        self.residual_bits = residual(self.current_value, segs)
-        return context.window_manager.invoke_props_dialog(self, width=320)
+                if _is_switch(seg):
+                    setattr(self, f"flag{i}", bool(value))
+                else:
+                    setattr(self, f"seg{i}", str(value))
+        self.residual_bits = model.as_int32(residual(packed, segs))
+        return context.window_manager.invoke_props_dialog(self, width=_dialog_width(segs))
 
     def draw(self, context):
         layout = self.layout
         segs = self._segments()
         if self.field_label:
             layout.label(text=self.field_label, translate=False)
+        factor = _label_factor(segs)
         for i, seg in enumerate(segs[:_MAX_SEGMENTS]):
-            layout.prop(self, f"seg{i}", text=_seg_label(seg))
+            if _is_switch(seg):
+                layout.prop(self, f"flag{i}", text=_seg_label(seg), translate=False)
+                continue
+            split = layout.split(factor=factor, align=True)
+            split.label(text=_seg_label(seg), translate=False)
+            split.prop(self, f"seg{i}", text="")
         # 残留位只在真的有的时候才画——正常文件里恒 0，平时露出来只会让人以为哪儿出问题了
         if self.residual_bits:
             layout.separator()
@@ -255,10 +306,15 @@ class EFX_RE_OT_edit_bitfield(Operator):
 
         segs = self._segments()
         values = []
-        for i in range(len(segs)):
-            raw = getattr(self, f"seg{i}", "0") if i < _MAX_SEGMENTS else "0"
-            values.append(int(raw) if str(raw).lstrip("-").isdigit() else 0)
-        write_packed(node, encode(values, self.residual_bits, segs))
+        for i, seg in enumerate(segs):
+            if i >= _MAX_SEGMENTS:
+                values.append(0)
+            elif _is_switch(seg):
+                values.append(1 if getattr(self, f"flag{i}") else 0)
+            else:
+                raw = getattr(self, f"seg{i}", "0")
+                values.append(int(raw) if str(raw).lstrip("-").isdigit() else 0)
+        write_packed(node, encode(values, _unsigned(self.residual_bits), segs))
         return {"FINISHED"}
 
 

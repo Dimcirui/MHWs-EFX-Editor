@@ -1116,7 +1116,7 @@ def _draw_bitfield_row(layout, node, label_text, entry, segs, attr_owner) -> Non
                       text=bitfield.summary(packed, segs), icon="OPTIONS", translate=False)
     op.node_path = bitfield.node_path(attr_owner.efx_fields, node)
     op.spec_json = json.dumps(segs, ensure_ascii=False)
-    op.current_value = packed
+    op.current_value = model.as_int32(packed)
     op.field_label = label_text
     _draw_field_help_icon(row, entry)
 
