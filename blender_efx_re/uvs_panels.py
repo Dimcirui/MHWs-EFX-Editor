@@ -1,7 +1,7 @@
 """
 blender_efx_re/uvs_panels.py —— MHWilds UVS 侧栏
 
-独立的 N 面板标签页 `MHWilds UVS`，和 EFX 那套 `Wilds EFX` 标签页并存但分开——两者是完全
+独立的 N 面板标签页 `MHWilds UVS`，和 EFX 那套 `MHWilds EFX` 标签页并存但分开——两者是完全
 不同的文件格式/数据模型（EFX 是 ~150 种 attribute 的树，UVS 是固定形状的三级数据表），揉进
 同一个标签页只会增加认知负担。UI 结构对齐 panels.py 的既有约定（UIList + 增删按钮 +
 `bl_order` 用负数），但不复用它的私有辅助函数——两个标签页刻意保持互相独立，不产生跨模块

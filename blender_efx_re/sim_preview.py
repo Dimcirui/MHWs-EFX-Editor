@@ -42,7 +42,7 @@ from mathutils import Matrix, Vector
 
 from . import asset_paths, bridge, coords, i18n, io_tree, model, semantics, tex_image
 
-_CATEGORY = "Wilds EFX"
+_CATEGORY = "MHWilds EFX"
 
 
 def _sim():

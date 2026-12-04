@@ -9,7 +9,7 @@ blender_efx_re/asset_browser.py —— Attribute 反查资产库
 交互照抄 `panels.py` 的 `_draw_add_attribute_tab`/`EFX_RE_MT_attribute_type_picker`
 （分类下拉 + 点选即生效的菜单 + 模糊搜索弹窗），但这里点选/搜索只是"定位"，不新增任何东西。
 
-面板是独立工具面板（跟 `EFX_RE_PT_add` 同类，不挂在某个 `~TYPE` 对象上），排在 "Wilds EFX"
+面板是独立工具面板（跟 `EFX_RE_PT_add` 同类，不挂在某个 `~TYPE` 对象上），排在 "MHWilds EFX"
 分组最下面——找参考文件是相对少用的辅助功能，不需要占据显眼位置。
 
 **PtBehavior 分支**：单按 attribute 类型反查太粗——"PtBehavior"这一个类型下挂着语料里成百
@@ -257,7 +257,7 @@ class EFX_RE_PT_asset_browser(Panel):
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = _CATEGORY
-    # 显式设成比现有面板最大值（Attribute 面板的 2）更大，保证排到 "Wilds EFX" 分组最下面——
+    # 显式设成比现有面板最大值（Attribute 面板的 2）更大，保证排到 "MHWilds EFX" 分组最下面——
     # Clip/Expression/Fields 已经占了默认值 0，留空/用 0 排不到最后（见 panels.py:13 的说明）。
     bl_order = 5
     bl_options = {"DEFAULT_CLOSED"}

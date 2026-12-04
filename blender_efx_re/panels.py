@@ -15,7 +15,7 @@ blender_efx_re/panels.py —— 面板层
 
 与姊妹项目刻意不同的两点：
 
-- **N 面板标签页叫 `Wilds EFX`，不跟它统一成 `EFX`**：两个插件可能装在同一个 Blender 里，
+- **N 面板标签页叫 `MHWilds EFX`，不跟它统一成 `EFX`**：两个插件可能装在同一个 Blender 里，
   `bl_category` 撞名会把两套面板混进同一个标签页。
 - **属性编辑器只镜像 `bl_context="data"`，不做 `"object"` 保底**：姊妹项目两个都注册，是因为
   当时不确定 Empty 的 Data 标签在各版本上渲不渲染。本项目的 `~TYPE` 对象全部由
@@ -2558,7 +2558,7 @@ def _draw_fields_content(layout, context, obj) -> None:
 # 面板
 # ─────────────────────────────────────────────────────────────────────────────
 
-_CATEGORY = "Wilds EFX"
+_CATEGORY = "MHWilds EFX"
 # 能被 Edit 面板操作的对象类型。**不含 EFX_ROOT**——它是集合不是对象（见 io_tree 头部说明），
 # 整个文件的删除走 Outliner 的 Delete Hierarchy。
 _EFX_TYPES = (model.TYPE_ENTRY, model.TYPE_ACTION, model.TYPE_ATTRIBUTE)
