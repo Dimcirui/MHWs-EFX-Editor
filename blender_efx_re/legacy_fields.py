@@ -20,8 +20,9 @@ from pathlib import Path
 _MAP_PATH = Path(__file__).parent / "semantics" / "mhws_field_renames.json"
 _classes: dict | None = None
 _INDEX = re.compile(r"\[(\d+)\]")
-# 旧版里本来就不进二进制的派生字段，丢了也没关系，不提示。
-_QUIET_DROPS = ("bitNames",)
+# 丢了也没关系、不提示的旧字段：bitNames 是不进二进制的派生字段；re4_unkn* 和 UseSpawnFrameInt
+# 只在 RE4 / DD2 之前的文件里有，荒野的旧 JSON 里只是默认值。
+_QUIET_DROPS = ("bitNames", "re4_unkn", "UseSpawnFrameInt")
 
 
 def _load() -> dict:
@@ -125,6 +126,7 @@ def _migrate_attribute(attr: dict, entry: dict, dropped: list[str]) -> None:
     unsigned = set(entry.get("toUnsigned", ()))
     drop = set(entry.get("dropped", ()))
     moves = []
+    gone = []
     for path, value in list(_leaves(attr)):
         gen = _INDEX.sub("[*]", path)
         if gen in fields:
@@ -135,14 +137,17 @@ def _migrate_attribute(attr: dict, entry: dict, dropped: list[str]) -> None:
             elif gen in unsigned and isinstance(value, int) and value < 0:
                 value += 1 << 32
             moves.append((path, _substitute(fields[gen], _INDEX.findall(path)), value))
-        elif gen in drop and not any(q in gen for q in _QUIET_DROPS):
-            dropped.append(gen)
+        elif gen in drop:
+            gone.append(path)
+            if not any(q in gen for q in _QUIET_DROPS):
+                dropped.append(gen)
     # 先全部删掉再写，旧名和新名互换（比如 RangeI 的 r/s 对调）时才不会互相覆盖。
-    for old, _new, _v in moves:
+    # 新结构里没有的旧字段也删掉，免得留在面板里、被当成新字段显示。
+    for old in [m[0] for m in moves] + gone:
         _delete(attr, _tokens(old))
     for _old, new, v in moves:
         _set(attr, _tokens(new), v)
-    if moves:
+    if moves or gone:
         _prune_empty(attr)
     if entry.get("newType"):
         attr["$type"] = entry["newType"]

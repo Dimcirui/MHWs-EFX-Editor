@@ -138,23 +138,23 @@
     "LoopNum.s": "LoopNum.extra",
     "LoopNumDmc5.r": "LoopNumDmc5.s",
     "LoopNumDmc5.s": "LoopNumDmc5.r",
+    "RevivalInterval.r": "RevivalInterval.min",
+    "RevivalInterval.s": "RevivalInterval.extra",
     "RevivalNum.r": "RevivalNum.min",
+    "RevivalNum.s": "RevivalNum.extra",
     "SpawnFrame.r": "SpawnFrame.min",
     "SpawnFrame.s": "SpawnFrame.extra",
     "SpawnNum.x": "SpawnNum.min",
     "SpawnNum.y": "SpawnNum.max",
-    "mhws_unkn_toggle": "IgnoreParentExternParameters",
-    "re4_unkn2": "RevivalNum.extra",
-    "re4_unkn4": "RevivalInterval.extra"
+    "mhws_unkn_toggle": "IgnoreParentExternParameters"
    },
    "dropped": [
-    "RevivalInterval.r",
-    "RevivalInterval.s",
-    "RevivalNum.s",
     "UseSpawnFrameInt",
     "re4_unkn0",
     "re4_unkn1",
-    "re4_unkn3"
+    "re4_unkn2",
+    "re4_unkn3",
+    "re4_unkn4"
    ]
   },
   "ReeLib.Efx.Structs.Basic.EFXAttributeSpawnExpression": {
@@ -361,10 +361,10 @@
    }
   },
   "ReeLib.Efx.Structs.Main.EFXAttributeTypeBillboard3DMaterialClip": {
-   "dropped": [
-    "MaterialClip.mdfProperties[*].unkn1",
-    "clipData.mdfProperties[*].unkn1"
-   ]
+   "fields": {
+    "MaterialClip.mdfProperties[*].unkn1": "MaterialClip.mdfProperties[*].valueComponent",
+    "clipData.mdfProperties[*].unkn1": "clipData.mdfProperties[*].valueComponent"
+   }
   },
   "ReeLib.Efx.Structs.Main.EFXAttributeTypeBillboard3DMaterialExpression": {
    "fields": {
@@ -429,12 +429,10 @@
   },
   "ReeLib.Efx.Structs.Main.EFXAttributeTypeGpuMeshClip": {
    "fields": {
+    "MaterialClip.mdfProperties[*].unkn1": "MaterialClip.mdfProperties[*].valueComponent",
+    "clipData.mdfProperties[*].unkn1": "clipData.mdfProperties[*].valueComponent",
     "unkn1": "UserData"
-   },
-   "dropped": [
-    "MaterialClip.mdfProperties[*].unkn1",
-    "clipData.mdfProperties[*].unkn1"
-   ]
+   }
   },
   "ReeLib.Efx.Structs.Main.EFXAttributeTypeGpuMeshExpression": {
    "fields": {
@@ -781,12 +779,10 @@
   },
   "ReeLib.Efx.Structs.Main.EFXAttributeTypeMeshClip": {
    "fields": {
+    "MaterialClip.mdfProperties[*].unkn1": "MaterialClip.mdfProperties[*].valueComponent",
+    "clipData.mdfProperties[*].unkn1": "clipData.mdfProperties[*].valueComponent",
     "unkn1": "UserData"
-   },
-   "dropped": [
-    "MaterialClip.mdfProperties[*].unkn1",
-    "clipData.mdfProperties[*].unkn1"
-   ]
+   }
   },
   "ReeLib.Efx.Structs.Main.EFXAttributeTypeMeshExpression": {
    "fields": {
@@ -1308,12 +1304,10 @@
   },
   "ReeLib.Efx.Structs.Main.EFXAttributeTypeRibbonLengthMaterialClip": {
    "fields": {
+    "MaterialClip.mdfProperties[*].unkn1": "MaterialClip.mdfProperties[*].valueComponent",
+    "clipData.mdfProperties[*].unkn1": "clipData.mdfProperties[*].valueComponent",
     "unkn1": "MaterialFlags"
-   },
-   "dropped": [
-    "MaterialClip.mdfProperties[*].unkn1",
-    "clipData.mdfProperties[*].unkn1"
-   ]
+   }
   },
   "ReeLib.Efx.Structs.Main.EFXAttributeTypeRibbonLengthMaterialExpression": {
    "fields": {
@@ -2080,6 +2074,12 @@
     "scale.X": "LocalScale.X",
     "scale.Y": "LocalScale.Y",
     "scale.Z": "LocalScale.Z",
+    "substruct2[*].unkn1": "substruct2[*].Flags",
+    "substruct2[*].unkn2": "substruct2[*].PathTranslateType",
+    "substruct2[*].unkn3": "substruct2[*].PathLength",
+    "substruct2[*].unkn4": "substruct2[*].SpeedX",
+    "substruct2[*].unkn5": "substruct2[*].SpeedY",
+    "substruct2[*].unkn6": "substruct2[*].CoefX",
     "unkn1": "Flags",
     "unkn10": "LocalPositionX",
     "unkn11": "LocalPositionY",
@@ -2093,13 +2093,8 @@
     "unkn8": "StartPointS",
     "unkn9": "StartPointR"
    },
-   "dropped": [
-    "substruct2[*].unkn1",
-    "substruct2[*].unkn2",
-    "substruct2[*].unkn3",
-    "substruct2[*].unkn4",
-    "substruct2[*].unkn5",
-    "substruct2[*].unkn6"
+   "floatToBits": [
+    "substruct2[*].unkn2"
    ]
   },
   "ReeLib.Efx.Structs.Pt.EFXAttributePtPathTranslateExpression": {
