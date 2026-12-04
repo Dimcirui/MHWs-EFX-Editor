@@ -167,8 +167,8 @@ def iter_uvs_refs(root_col):
 def _sequence_no(attr_obj) -> int:
     """`UVSequence.SequenceNo` 的主值（用 `.uvs` 里的第几条序列）。读不到按 0。
 
-    `SequenceNo` 是 `via.RangeI`，**主值是二进制首字段 `r` 不是 `s`**——一律走
-    `model.sr_children_ordered()`，别自己挑 key（见 CLAUDE.md "`{s,r}` 字段的主值"）。
+    `SequenceNo` 是 `{min, maxExclusive}`（旧数据迁移后同形），主值是 `min`。一律走
+    `model.sr_children_ordered()`，别自己挑 key。
     """
     node = model.find_field(attr_obj.efx_fields, "SequenceNo")
     if node is None:

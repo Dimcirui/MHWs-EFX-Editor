@@ -42,7 +42,7 @@ from mathutils import Matrix, Vector
 
 from . import asset_paths, bridge, coords, i18n, io_tree, model, semantics, tex_image
 
-_CATEGORY = "Wilds EFX"
+_CATEGORY = "MHWilds EFX"
 
 
 def _sim():
@@ -221,7 +221,7 @@ def collect_expressions(entry_obj):
     还原出它驱动哪个 sibling attribute，这条命名规则在全部 `IExpressionAttribute` 类型上
     检查过、没有反例（`ATTRIBUTE_TYPES.md`）。`bit_name` 对应的字段是一个
     `ExpressionAssignType` 枚举值（同一个 "...Expression" 对象自己的 `efx_fields` 里，
-    键名就是 `bit_name` 本身，如 `"spawnNum"`），决定公式结果和 sibling 字段的现有值怎么
+    键名就是 `bit_name` 本身，如 `"SpawnNum"`），决定公式结果和 sibling 字段的现有值怎么
     合成（Add/Subtract/Multiply/Divide/Assign）——不是公式结果本身。
     """
     attrs = [o for o in entry_obj.children if o.get("~TYPE") == model.TYPE_ATTRIBUTE]

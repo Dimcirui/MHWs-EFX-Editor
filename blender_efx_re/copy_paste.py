@@ -99,9 +99,12 @@ def _copy_refusal(obj, data) -> str | None:
     return io_tree.EXPR_NOTATION_STALE_MESSAGE if io_tree.dict_has_expressions(data) else None
 
 
-def _paste_refusal(payload: dict) -> str | None:
+def _paste_refusal(payload: dict, target_root) -> str | None:
     """剪贴板是系统剪贴板，会跨 Blender 会话、跨插件版本留着。没有记法版本号的旧内容
-    带公式就不贴。"""
+    带公式就不贴。旧名内容在这里升级成新名；目标是旧版插件建的树时不贴。"""
+    if not io_tree.has_current_field_schema(target_root):
+        return io_tree.FIELD_SCHEMA_STALE_MESSAGE
+    io_tree.upgrade_payload_data(payload)
     if payload.get("expr_notation") == io_tree.EXPR_NOTATION_VERSION:
         return None
     return (io_tree.EXPR_NOTATION_STALE_MESSAGE
@@ -169,7 +172,9 @@ class EFX_RE_OT_object_copy(Operator):
             self.report({"ERROR"}, refusal)
             return {"CANCELLED"}
         label = _object_label(obj, tag)
+        io_tree.upgrade_exported_data(io_tree.find_root(obj), data)
         _write_clipboard(_CLIP_MARKER_OBJECT, {"kind": tag, "label": label, "data": data,
+                                    "field_schema": io_tree.FIELD_SCHEMA_VERSION,
                                                "expr_notation": io_tree.EXPR_NOTATION_VERSION})
         self.report({"INFO"}, f"已复制 {label} '{obj.name}'")
         return {"FINISHED"}
@@ -203,7 +208,11 @@ class EFX_RE_OT_object_paste(Operator):
         if payload is None:
             self.report({"ERROR"}, "剪贴板里没有可粘贴的对象（先在某个 Entry/Attribute 上用 Copy Object）")
             return {"CANCELLED"}
-        refusal = _paste_refusal(payload)
+        if payload.get("kind") == model.TYPE_ENTRY:
+            target_root = io_tree.resolve_root(context)
+        else:
+            target_root = io_tree.find_root(_attribute_paste_target(context.object))
+        refusal = _paste_refusal(payload, target_root)
         if refusal:
             self.report({"ERROR"}, refusal)
             return {"CANCELLED"}
@@ -262,7 +271,9 @@ class EFX_RE_OT_properties_copy(Operator):
             self.report({"ERROR"}, refusal)
             return {"CANCELLED"}
         label = _object_label(obj, tag)
+        io_tree.upgrade_exported_data(io_tree.find_root(obj), data)
         _write_clipboard(_CLIP_MARKER_PROPERTIES, {"kind": tag, "label": label, "data": data,
+                                    "field_schema": io_tree.FIELD_SCHEMA_VERSION,
                                                    "expr_notation": io_tree.EXPR_NOTATION_VERSION})
         self.report({"INFO"}, f"已复制 {label} 的属性")
         return {"FINISHED"}
@@ -305,7 +316,7 @@ class EFX_RE_OT_properties_paste(Operator):
         if payload is None:
             self.report({"ERROR"}, "剪贴板里没有可粘贴的属性（先在某个 Entry/Attribute 上用 Copy Properties）")
             return {"CANCELLED"}
-        refusal = _paste_refusal(payload)
+        refusal = _paste_refusal(payload, io_tree.find_root(obj))
         if refusal:
             self.report({"ERROR"}, refusal)
             return {"CANCELLED"}

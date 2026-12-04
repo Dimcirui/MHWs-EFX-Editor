@@ -3091,7 +3091,7 @@ _Source: `vendor/RE-Engine-Lib/REE-Lib/OtherFiles/EFX/EfxEmitter.cs`_
 | `RangeZ` | Range |  |
 | `ShapeType` | S32 (enum [`Shape3DType`](#enum-shape3dtype)) |  |
 | `RangeDivideNum` | U32 |  |
-| `RangeDivideAxis` | S32 (enum [`AxisXYZ`](#enum-axisxyz)) |  |
+| `DivideAxis` | S32 (enum [`AxisXYZ`](#enum-axisxyz)) |  |
 | `RangeDivideHorizontalNum` | U32 |  |
 | `RangeDivideVerticalNum` | U32 |  |
 | `LocalRotation` | Vec3 |  |
@@ -3101,8 +3101,8 @@ _Source: `vendor/RE-Engine-Lib/REE-Lib/OtherFiles/EFX/EfxEmitter.cs`_
 | `DivideEquidistantCalcOuterCurveData` | Bool |  |
 | `DivideEquidistantRecalcEveryFrameData` | Bool |  |
 | `UseExtension` | Bool |  |
-| `ScaleHorizontal` | Range |  |
-| `ScaleVertical` | Range |  |
+| `BoxScaleX` | Range |  |
+| `BoxScaleZ` | Range |  |
 
 <a id="attr-emittershape3dexpression"></a>
 ### `EmitterShape3DExpression` — TypeID 106

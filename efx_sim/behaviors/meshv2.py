@@ -31,7 +31,7 @@ P0 只做刚体变换 + 单层染色
 对象"这层映射，P0 不猜，画整份网格、记 note。`FrontAxis`（AxisXYZ）疑似决定
 RotationX/Y/Z 作用前的基准朝向，但网格本身就有完整三轴旋转（不像 `TypePolygon` 那种只有
 一个法线要摆），直接对局部坐标系整体做欧拉旋转已经是完整的三自由度，`FrontAxis` 的角色
-不确定，不消费、记 note。`Flags`/`Flags2`（疑似混合/渲染模式位）、`WildsUknFloat` 同样
+不确定，不消费、记 note。`Flags`/`Flags2`（疑似混合/渲染模式位）、`ShadowMultiplier` 同样
 不消费。
 
 `RotateAnim` 叠加
@@ -105,10 +105,10 @@ class TypeMeshV2(Behavior):
                               f.roll("RotationZ", rng, mode))
         p.rolled["mv_rot_order"] = f.i("RotationOrder")
 
-        scalar = f.roll("ScaleMultiplier", rng, mode, default=(1.0, 0.0))
-        p.rolled["mv_scale"] = Vec3(f.roll("ScaleX", rng, mode, default=(1.0, 0.0)) * scalar,
-                                    f.roll("ScaleY", rng, mode, default=(1.0, 0.0)) * scalar,
-                                    f.roll("ScaleZ", rng, mode, default=(1.0, 0.0)) * scalar)
+        scalar = f.roll("SizeScalar", rng, mode, default=(1.0, 0.0))
+        p.rolled["mv_scale"] = Vec3(f.roll("SizeX", rng, mode, default=(1.0, 0.0)) * scalar,
+                                    f.roll("SizeY", rng, mode, default=(1.0, 0.0)) * scalar,
+                                    f.roll("SizeZ", rng, mode, default=(1.0, 0.0)) * scalar)
 
         rate = f.f("ColorRate", 1.0)
         r0, g0, b0, a0 = _color_of(f, "Color")

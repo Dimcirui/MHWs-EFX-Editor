@@ -30,7 +30,7 @@ MHWI 结论（"在 static 基础上**追加** [0, amount]"）——但那是 MHW
 **2026-09-17 实机确认为对称双向，默认已翻转。** `EFXAttributeVelocity3D.Speed`
 （`vendor/.../EfxVelocity.cs` 里字节结构完全正常的 `via.Range`，没有解析问题）实机测过
 `static=1, random=1`：按旧的单边默认应该是 `[1,2]`，实际观测到速度覆盖 `[0,2]`——即
-`static ± random`。这和 `EFXAttributeAttractor.Force`（`ForceStatic`/`ForceBiRand`，见
+`static ± random`。这和 `EFXAttributeAttractor.ForceScale`/`ForceScaleRandom`（见
 docs/PITFALLS.md #29）已经确认的 `[Static-x, Static+x]` 是同一个公式。**两次独立实机结果
 都指向对称双向，零次支持单边**，所以 `DIST_SYMMETRIC` 换成了默认值。`SimConfig.random_dist`
 这个开关本身保留——它同时覆盖 `SizeScalar`/`Rotation`/`ScaleX/Y/Z`/`Length`/`Width` 等二十余个

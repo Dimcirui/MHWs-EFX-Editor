@@ -2,7 +2,7 @@
 
 MHWs（Monster Hunter Wilds，RE Engine）的 `.efx` / `.uvs` 文件 Blender 编辑插件。三层结构：
 Python 胶水层（`blender_efx_re/`）↔ C# 桥接 CLI（`tools/EfxBridge`）↔ vendor RE-Engine-Lib
-（submodule，默认只读，什么情况下可以改见铁律 #2）。
+（仓内副本，不再是 submodule，改它的规矩见铁律 #2）。
 
 这份文件放的是需要长期常驻上下文的东西：会损坏文件或者误导用户的硬约束、改完代码该跑哪些
 验证、任务什么时候才算做完、已经拍板过不该自行改动的项目边界，以及少量高频命令。
@@ -22,7 +22,7 @@ Python 胶水层（`blender_efx_re/`）↔ C# 桥接 CLI（`tools/EfxBridge`）�
 | 门禁具体怎么跑、写新门禁要注意什么 | [docs/VALIDATION.md](docs/VALIDATION.md) |
 | 语料在哪、有多少、怎么从 pak 里捞参考文件 | [docs/CORPUS.md](docs/CORPUS.md) |
 | Blender 装在哪、本机各种绝对路径 | [docs/LOCAL_ENV.md](docs/LOCAL_ENV.md) |
-| vendor 的解析缺口 / 我们打的补丁 | [KNOWN_UPSTREAM_ISSUES.md](KNOWN_UPSTREAM_ISSUES.md)、[tools/vendor-patches/README.md](tools/vendor-patches/README.md) |
+| vendor 的解析缺口、改过 vendor 的地方 | [KNOWN_UPSTREAM_ISSUES.md](KNOWN_UPSTREAM_ISSUES.md)、[tools/vendor-patches/README.md](tools/vendor-patches/README.md)（已退役的补丁） |
 | 为什么当初这么设计 | [PLAN.md](PLAN.md) |
 
 **只读跟当前任务相关的那几篇。** 不要为了"先了解一下项目"把 `docs/` 整个加载进上下文——这些
@@ -44,24 +44,25 @@ Python 胶水层（`blender_efx_re/`）↔ C# 桥接 CLI（`tools/EfxBridge`）�
 
 语义没证实**不是**丢数据的理由。不确定该怎么处理的时候如实报出来，不要默默跳过。
 
-**2. 尽可能不改 `vendor/RE-Engine-Lib` 源码**，绕过去的代码写在桥接层
-（`tools/EfxBridge/Program.cs`）。
+**2. 改 `vendor/RE-Engine-Lib` 之前先证明是它的错，改完记下来**
 
-解析层依赖一个仍在活跃更新的外部库，动它的源码等于给每次升级埋一次冲突。怀疑 vendor 有
-bug 的时候，**默认先假设是我们理解错了**——绝大多数"往返对不上"的根因都在我们这一层。
+0.4 起 vendor 是仓内副本（`git rm` 了 submodule），EFX 结构（`REE-Lib/OtherFiles/EFX/`）
+跟 RE-MotionVfxStudio 的 `VfxStudio.Core/Formats/EFX/` 同步，字段名是 REasy / re4.exe 的
+引擎名。上游 ree-lib 的 EFX 数据已经落后，不再给它打补丁，需要改就直接改仓内副本。
+
+怀疑 vendor 有 bug 的时候，**默认先假设是我们理解错了**——绝大多数"往返对不上"的根因都在
+我们这一层。
 
 a. **先排除误诊**：拿一条完全不经过我们代码的路径复现。`roundtrip` 走二进制 → 对象图 →
    二进制，不过 JSON；如果只有过 JSON 的 `dump`/`load` 能复现，问题就在我们这层。
-b. 无论复现成功与否都记进 `KNOWN_UPSTREAM_ISSUES.md`。**复现不出来的只能记成 upstream
-   suspicion，不能写成"已确认的 vendor 缺陷"**，也不打补丁。
-c. 复现出来了先评估代价，能用桥接层绕开就用桥接层。
-d. 判断绕开的代价大于直接改 vendor 时，**提出来，得到同意之后再改**，改动要小到能一眼
-   看出对错。
-e. 最终改动必须落成 `tools/vendor-patches/NNNN-*.patch`。调试时临时改 vendor working
-   tree 没问题，确认后要还原——**working tree 里的直接修改不算数**，submodule 一更新就没了。
-
-**vendor 升级后补丁不会自动保留，要重新 `git apply`**，命令见
-[tools/vendor-patches/README.md](tools/vendor-patches/README.md)。
+b. 无论复现成功与否都记进 `KNOWN_UPSTREAM_ISSUES.md`。**复现不出来的只能记成 suspicion，
+   不能写成"已确认的 vendor 缺陷"**，也不改 vendor。
+c. 复现出来了就在 vendor 里改，改动小到能一眼看出对错，在 `KNOWN_UPSTREAM_ISSUES.md`
+   写清改了哪个文件、为什么。EFX 结构的改动同时要回馈到 RE-MotionVfxStudio，两边分叉
+   之后再同步会很痛。
+d. 改了字段名或字段形状，要同步 `semantics/mhws_field_renames.json`（旧 → 新映射，
+   `legacy_fields.migrate()` 靠它读旧 .blend / 预设 / 剪贴板），并重新生成 `semantics/`
+   下的表。
 
 ### 以前还有五条，现在由代码看着
 
@@ -168,9 +169,7 @@ vendor 用了 C# 13 的 `field` 关键字，必须 `LangVersion=preview`：
 dotnet build tools/EfxBridge -p:LangVersion=preview
 ```
 
-⚠ 刚 `git submodule update` 过 vendor 的话，要先重新打一遍 `tools/vendor-patches/` 下的补丁
-再构建，否则编译出来的是没修过 Func18/19/20、`Layout`、`PtColorMixerClip` 等类型的旧行为。
-补丁清单和 apply 命令见 [tools/vendor-patches/README.md](tools/vendor-patches/README.md)。
+vendor 是仓内副本，原来 `tools/vendor-patches/` 里的补丁都已经在里面，不用再 apply。
 
 ### Blender 门禁
 

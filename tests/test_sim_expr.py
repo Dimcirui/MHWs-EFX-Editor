@@ -672,7 +672,7 @@ class TestExprEvaluate(unittest.TestCase):
         self.assertEqual(notes, [])
 
     def test_transform3d_rotation_example(self):
-        """用户报告的那条：`Transform3DExpression` 的 rotationX（assign 方式 = Assign）。
+        """用户报告的那条：`Transform3DExpression` 的 LocalRotationX（assign 方式 = Assign）。
         12 帧内从 -30 线性扫到 190，超过 12 帧后饱和在 190 不再变化（方向已按 2026-09-16
         实机确认的 `Lerp` 读法更正，见 `test_real_corpus_example` 的说明）。"""
         f = "Lerp(-30, 190, SmoothStep(0, 12, TIMER))"
@@ -739,8 +739,8 @@ class TestExprEvaluate(unittest.TestCase):
 
 def _life_block(flags=0):
     return ("Life", {
-        "AppearFrame": {"r": 0, "s": 0}, "KeepFrame": {"r": 10, "s": 10},
-        "VanishFrame": {"r": 0, "s": 0}, "KeepHoldFrame": {"r": 0, "s": 0},
+        "AppearFrame": {"min": 0, "max": 0}, "KeepFrame": {"min": 10, "max": 10},
+        "VanishFrame": {"min": 0, "max": 0}, "KeepHoldFrame": {"min": 0, "max": 0},
         "Flags": flags,
     })
 
@@ -792,13 +792,13 @@ class TestSimulatorExpressionIntegration(unittest.TestCase):
         self.assertTrue(any("expr:" in n for n in sim.em.notes))
 
     def test_non_scalar_target_field_is_skipped(self):
-        """`{s,r}`/`{x,y}` 形状的字段（如 `KeepFrame`）不是标量，patch_field 不知道该改
+        """覆盖表里没有的成对数值字段（如 `KeepHoldFrame`）不是标量，patch_field 不知道该改
         哪个子键——必须跳过 + note，不能瞎猜。"""
         blocks = [_life_block()]
-        expressions = [("Life", "KeepFrame", "1", 4)]
+        expressions = [("Life", "KeepHoldFrame", "1", 4)]
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         sim.step()
-        self.assertEqual(sim.em.f("Life").raw["KeepFrame"], {"r": 10, "s": 10})
+        self.assertEqual(sim.em.f("Life").raw["KeepHoldFrame"], {"min": 0, "max": 0})
         self.assertTrue(any("标量" in n for n in sim.em.notes))
 
     def test_timer_advances_with_frame(self):
@@ -814,10 +814,10 @@ class TestSimulatorExpressionIntegration(unittest.TestCase):
     def test_cross_attribute_variable_lookup(self):
         """公式引用**另一个属性**的字段名（vendor `KnownExternalHashes` 里 `SpawnNum`/`Wide`
         这类名字本身就是别的 attribute 的字段名，见 efx_sim/simulator.py 的说明）。"""
-        blocks = [_life_block(flags=0), ("Spawn", {"MaxParticles": 99, "SpawnNum": {"x": 1, "y": 1},
-                                                    "IntervalFrame": {"x": 0, "y": 0},
-                                                    "EmitterDelayFrame": {"x": 0, "y": 0},
-                                                    "LoopNum": {"r": 1, "s": 0},
+        blocks = [_life_block(flags=0), ("Spawn", {"MaxParticles": 99, "SpawnNum": {"min": 1, "max": 1},
+                                                    "IntervalFrame": {"min": 0, "max": 0},
+                                                    "EmitterDelayFrame": {"min": 0, "max": 0},
+                                                    "LoopNum": {"min": 1, "extra": 0},
                                                     "ExtraScalar": 7.0})]
         expressions = [("Life", "flags", "(ExtraScalar + 1)", 4)]   # `/` 是加法
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
@@ -830,19 +830,19 @@ def _velocity3d_raw(speed=(0.5, 0.2), direction=(0.0, 1.0, 0.0)):
     的 dict 里真找得到字段时才定位成功，缺字段的假 raw 会让断言"因为错的理由"通过。"""
     return {
         "VelocityType": 0,
-        "DirectionVectorX": {"s": direction[0], "r": 0.0},
-        "DirectionVectorY": {"s": direction[1], "r": 0.0},
-        "DirectionVectorZ": {"s": direction[2], "r": 0.25},
+        "DirectionVectorX": {"center": direction[0], "spread": 0.0},
+        "DirectionVectorY": {"center": direction[1], "spread": 0.0},
+        "DirectionVectorZ": {"center": direction[2], "spread": 0.25},
         "Size": {"X": 1.0, "Y": 1.0, "Z": 1.0},
         "Offset": {"X": 0.0, "Y": 0.0, "Z": 0.0},
-        "Speed": {"s": speed[0], "r": speed[1]},
-        "SpeedCoef": {"s": 1.0, "r": 0.0},
-        "GravityRate": {"s": 0.0, "r": 0.0},
-        "SpeedDelayFrame": {"r": 0, "s": 0},
-        "GravityDelayFrame": {"r": 0, "s": 0},
-        "InheritRate": {"s": 0.0, "r": 0.0},
-        "InheritDistance": {"s": 0.0, "r": 0.0},
-        "Spread": {"s": 0.0, "r": 0.0},
+        "Speed": {"center": speed[0], "spread": speed[1]},
+        "SpeedCoef": {"center": 1.0, "spread": 0.0},
+        "GravityRate": {"center": 0.0, "spread": 0.0},
+        "SpeedDelayFrame": {"center": 0, "spread": 0},
+        "GravityDelayFrame": {"center": 0, "spread": 0},
+        "InheritRate": {"center": 0.0, "spread": 0.0},
+        "InheritDistance": {"min": 0.0, "max": 0.0},
+        "Spread": {"min": 0.0, "extra": 0.0},
     }
 
 
@@ -855,11 +855,20 @@ class TestExprFieldOverrides(unittest.TestCase):
     不是"去 Expression 后缀 + 首字母大写"这个只对少数类型碰巧成立的启发式。这批断言对应的
     真实故障模式：真机冒烟测试里 `11_pl_slinger_037.efx.5571972` 的 5 条 Expression 曲线
     在改用这张表之前**一条都没能定位到目标字段**（`appearLife` 找不到 `AppearLife`，实际
-    字段叫 `AppearFrame`）。"""
+    字段叫 `AppearFrame`）。0.4 起 vendor 的位名就是引擎名（`Appear` /
+    `AppearRange`），这张表把它们落到字段和主/副值上。"""
 
-    def test_pick_primary_secondary_key_rangei_prefers_r(self):
-        self.assertEqual(_pick_primary_secondary_key({"s": 10, "r": 10}, "primary"), "r")
-        self.assertEqual(_pick_primary_secondary_key({"s": 10, "r": 10}, "secondary"), "s")
+    def test_pick_primary_secondary_key_typed_pairs_take_first_key(self):
+        """主值恒为文件里的第一个数（`shapes.PAIR_SHAPES` 的键序）。"""
+        self.assertEqual(_pick_primary_secondary_key({"min": 1, "max": 2}, "primary"), "min")
+        self.assertEqual(_pick_primary_secondary_key({"min": 1, "extra": 2}, "secondary"), "extra")
+        self.assertEqual(_pick_primary_secondary_key({"spread": 0.1, "center": 1.0}, "primary"),
+                         "center")
+
+    def test_pick_primary_secondary_key_rangei_prefers_s(self):
+        """新版 `RangeI` 也是 `s` 在前（旧版 vendor 把 `r` 声明在前）。"""
+        self.assertEqual(_pick_primary_secondary_key({"s": 10, "r": 10}, "primary"), "s")
+        self.assertEqual(_pick_primary_secondary_key({"s": 10, "r": 10}, "secondary"), "r")
 
     def test_pick_primary_secondary_key_range_prefers_s(self):
         self.assertEqual(_pick_primary_secondary_key({"s": 1.0, "r": 0.0}, "primary"), "s")
@@ -869,63 +878,63 @@ class TestExprFieldOverrides(unittest.TestCase):
         self.assertEqual(_pick_primary_secondary_key({"x": 1, "y": 2}, "primary"), "x")
         self.assertEqual(_pick_primary_secondary_key({"x": 1, "y": 2}, "secondary"), "y")
 
-    def test_life_appear_life_maps_to_appear_frame_primary(self):
-        raw = {"AppearFrame": {"r": 5, "s": 5}, "KeepFrame": {"r": 10, "s": 10}}
-        target = _resolve_expr_target("Life", "appearLife", raw)
-        self.assertEqual(target, ("AppearFrame", "r", 5))
+    def test_life_appear_frame_maps_to_min(self):
+        raw = {"AppearFrame": {"min": 5, "max": 7}, "KeepFrame": {"min": 10, "max": 10}}
+        self.assertEqual(_resolve_expr_target("Life", "Appear", raw), ("AppearFrame", "min", 5))
+        self.assertEqual(_resolve_expr_target("Life", "AppearRange", raw),
+                         ("AppearFrame", "max", 7))
 
     def test_spawn_spawn_num_range_maps_to_secondary(self):
-        raw = {"SpawnNum": {"x": 1, "y": 3}}
-        target = _resolve_expr_target("Spawn", "spawnNumRange", raw)
-        self.assertEqual(target, ("SpawnNum", "y", 3))
+        raw = {"SpawnNum": {"min": 1, "max": 3}}
+        target = _resolve_expr_target("Spawn", "SpawnNumRange", raw)
+        self.assertEqual(target, ("SpawnNum", "max", 3))
 
     def test_transform3d_rotation_y_maps_to_vector_component(self):
         raw = {"LocalRotation": {"X": 0.0, "Y": 1.5, "Z": 0.0}}
-        target = _resolve_expr_target("Transform3D", "rotationY", raw)
+        target = _resolve_expr_target("Transform3D", "LocalRotationY", raw)
         self.assertEqual(target, ("LocalRotation", "Y", 1.5))
 
-    def test_velocity3d_speed_maps_to_speed_primary(self):
-        target = _resolve_expr_target("Velocity3D", "speed", _velocity3d_raw())
-        self.assertEqual(target, ("Speed", "s", 0.5))
+    def test_velocity3d_speed_maps_to_speed_center(self):
+        target = _resolve_expr_target("Velocity3D", "Speed", _velocity3d_raw())
+        self.assertEqual(target, ("Speed", "center", 0.5))
 
-    def test_velocity3d_speed_rand_maps_to_speed_secondary(self):
-        target = _resolve_expr_target("Velocity3D", "speedRand", _velocity3d_raw())
-        self.assertEqual(target, ("Speed", "r", 0.2))
+    def test_velocity3d_speed_range_maps_to_speed_spread(self):
+        target = _resolve_expr_target("Velocity3D", "SpeedRange", _velocity3d_raw())
+        self.assertEqual(target, ("Speed", "spread", 0.2))
 
-    def test_velocity3d_velocity_axis_maps_to_direction_vector(self):
-        """`velocityY` -> `DirectionVectorY` 的主值。落点靠字段形状定（带 `…Random` 变体的
-        bit 必须落在有主/副值的 `via.Range` 上，`Velocity3D` 上只有 `DirectionVector*`
-        是逐轴 Range），依据和反证都记在 `_EXPR_FIELD_OVERRIDES` 的注释里。"""
+    def test_velocity3d_dir_axis_maps_to_direction_vector(self):
+        """`DirectionY` -> `DirectionVectorY` 的主值，`DirectionZRange` -> `DirectionVectorZ` 的副值。"""
         raw = _velocity3d_raw()
-        self.assertEqual(_resolve_expr_target("Velocity3D", "velocityY", raw),
-                         ("DirectionVectorY", "s", 1.0))
-        self.assertEqual(_resolve_expr_target("Velocity3D", "velocityZRandom", raw),
-                         ("DirectionVectorZ", "r", 0.25))
+        self.assertEqual(_resolve_expr_target("Velocity3D", "DirectionY", raw),
+                         ("DirectionVectorY", "center", 1.0))
+        self.assertEqual(_resolve_expr_target("Velocity3D", "DirectionZRange", raw),
+                         ("DirectionVectorZ", "spread", 0.25))
 
-    def test_noise_placeholder_bits_map_to_the_four_range_fields(self):
-        """`NoiseExpression` 的 8 位全是占位名，但本体恰好只有 4 个 `via.Range`，
-        8 = 4 × 主/副值、没有多余候选（判据见 `_EXPR_FIELD_OVERRIDES` 里那段注释）。
-        `11_guide_006.efx` 实际置位的 bit2/bit6 落在两个 Width 上——噪声**振幅**淡出，
-        不是频率淡出。"""
-        raw = {"LowFrequency": {"s": 1.0, "r": 0.3},
-               "LowFrequencyWidth": {"s": 0.05, "r": 0.0},
-               "HighFrequency": {"s": 0.5, "r": 0.2},
-               "HighFrequencyWidth": {"s": 0.1, "r": 0.0}}
-        self.assertEqual(_resolve_expr_target("Noise", "unkn3", raw),
-                         ("LowFrequencyWidth", "s", 0.05))
-        self.assertEqual(_resolve_expr_target("Noise", "unkn7", raw),
-                         ("HighFrequencyWidth", "s", 0.1))
-        self.assertEqual(_resolve_expr_target("Noise", "unkn2", raw),
-                         ("LowFrequency", "r", 0.3))
-        self.assertEqual(_resolve_expr_target("Noise", "unkn5", raw),
-                         ("HighFrequency", "s", 0.5))
-
-    def test_velocity3d_placeholder_bit_names_stay_unresolved(self):
-        """`unkn3`/`unkn5`/`unkn6` 是反射表按声明顺序补的**占位名**，vendor 自己没认出它们
-        指哪个字段——全语料分别用过 34/198/75 次，但**不许猜**（不把猜测当事实）。定位不到就该返回
-        None 让调用方 note 出来，不能退回启发式凑一个 `Unkn5` 上去。"""
+    def test_velocity3d_offset_and_size_map_to_vector_components(self):
         raw = _velocity3d_raw()
-        for bit_name in ("unkn3", "unkn5", "unkn6", "unkn19"):
+        self.assertEqual(_resolve_expr_target("Velocity3D", "OffsetX", raw), ("Offset", "X", 0.0))
+        self.assertEqual(_resolve_expr_target("Velocity3D", "SizeZ", raw), ("Size", "Z", 1.0))
+
+    def test_noise_bits_map_to_the_four_range_fields(self):
+        """`11_guide_006.efx` 实际置位的 bit2/bit6（`LowFrequencyWidth` / `HighFrequencyWidth`）
+        落在两个 Width 上：噪声**振幅**淡出，不是频率淡出。"""
+        raw = {"LowFrequency": {"center": 1.0, "spread": 0.3},
+               "LowFrequencyWidth": {"center": 0.05, "spread": 0.0},
+               "HighFrequency": {"center": 0.5, "spread": 0.2},
+               "HighFrequencyWidth": {"center": 0.1, "spread": 0.0}}
+        self.assertEqual(_resolve_expr_target("Noise", "LowFrequencyWidth", raw),
+                         ("LowFrequencyWidth", "center", 0.05))
+        self.assertEqual(_resolve_expr_target("Noise", "HighFrequencyWidth", raw),
+                         ("HighFrequencyWidth", "center", 0.1))
+        self.assertEqual(_resolve_expr_target("Noise", "LowFrequencyRange", raw),
+                         ("LowFrequency", "spread", 0.3))
+        self.assertEqual(_resolve_expr_target("Noise", "HighFrequency", raw),
+                         ("HighFrequency", "center", 0.5))
+
+    def test_unknown_bit_names_stay_unresolved(self):
+        """表里没有、字段里也找不到的位名返回 None，让调用方 note 出来，不凑一个字段上去。"""
+        raw = _velocity3d_raw()
+        for bit_name in ("unkn3", "unkn19", "speedRand"):
             self.assertIsNone(_resolve_expr_target("Velocity3D", bit_name, raw), bit_name)
 
     def test_unmapped_type_falls_back_to_capitalized_heuristic(self):
@@ -934,49 +943,48 @@ class TestExprFieldOverrides(unittest.TestCase):
         self.assertEqual(target, ("Wide", None, 2.0))
 
     def test_empty_bit_name_never_resolves(self):
-        self.assertIsNone(_resolve_expr_target("Life", "", {"AppearFrame": {"r": 1, "s": 1}}))
+        self.assertIsNone(_resolve_expr_target("Life", "", {"AppearFrame": {"min": 1, "max": 1}}))
 
 
 class TestSimulatorExpressionFieldOverrideIntegration(unittest.TestCase):
-    def test_life_appear_life_curve_patches_appear_frame_primary_in_place(self):
-        """回归防护：这条断言在改用 `_EXPR_FIELD_OVERRIDES` 之前会 FAIL——旧的启发式会去找
-        不存在的 `AppearLife` 字段，曲线整条不生效。"""
+    def test_life_appear_frame_curve_patches_min_in_place(self):
         blocks = [_life_block(flags=0)]
-        expressions = [("Life", "appearLife", "9", 4)]
+        expressions = [("Life", "Appear", "9", 4)]
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         sim.step()
-        self.assertEqual(sim.em.f("Life").raw["AppearFrame"], {"r": 9.0, "s": 0})
+        self.assertEqual(sim.em.f("Life").raw["AppearFrame"], {"min": 9.0, "max": 0})
 
     def test_spawn_spawn_num_curve_patches_primary_leaves_secondary(self):
-        blocks = [("Spawn", {"MaxParticles": 99, "SpawnNum": {"x": 1, "y": 5},
-                              "IntervalFrame": {"x": 0, "y": 0},
-                              "EmitterDelayFrame": {"x": 0, "y": 0},
-                              "LoopNum": {"r": 1, "s": 0}})]
-        expressions = [("Spawn", "spawnNum", "3", 4)]
+        blocks = [("Spawn", {"MaxParticles": 99, "SpawnNum": {"min": 1, "max": 5},
+                              "IntervalFrame": {"min": 0, "max": 0},
+                              "EmitterDelayFrame": {"min": 0, "max": 0},
+                              "LoopNum": {"min": 1, "extra": 0}})]
+        expressions = [("Spawn", "SpawnNum", "3", 4)]
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         sim.step()
-        self.assertEqual(sim.em.f("Spawn").raw["SpawnNum"], {"x": 3.0, "y": 5})
+        self.assertEqual(sim.em.f("Spawn").raw["SpawnNum"], {"min": 3.0, "max": 5})
 
     def test_velocity3d_speed_curve_patches_speed_primary_in_place(self):
-        """回归防护：加这张表之前 `speed` 走启发式找 `Speed`，字段确实存在但是个 `{s,r}`
-        dict、拿不到 sub_key，`_resolve_expr_target()` 直接返回 None，整条曲线静默失效。"""
+        """回归防护：不走这张表时 `Speed` 字段是个成对数值 dict、拿不到 sub_key，
+        `_resolve_expr_target()` 直接返回 None，整条曲线静默失效。"""
         blocks = [_velocity3d_block()]
-        expressions = [("Velocity3D", "speed", "7", 4)]
+        expressions = [("Velocity3D", "Speed", "7", 4)]
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         sim.step()
-        self.assertEqual(sim.em.f("Velocity3D").raw["Speed"], {"s": 7.0, "r": 0.2})
+        self.assertEqual(sim.em.f("Velocity3D").raw["Speed"], {"center": 7.0, "spread": 0.2})
 
-    def test_velocity3d_velocity_y_curve_patches_direction_vector_primary(self):
+    def test_velocity3d_dir_y_curve_patches_direction_vector_primary(self):
         blocks = [_velocity3d_block()]
-        expressions = [("Velocity3D", "velocityY", "0.25", 4)]
+        expressions = [("Velocity3D", "DirectionY", "0.25", 4)]
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         sim.step()
-        self.assertEqual(sim.em.f("Velocity3D").raw["DirectionVectorY"], {"s": 0.25, "r": 0.0})
+        self.assertEqual(sim.em.f("Velocity3D").raw["DirectionVectorY"],
+                         {"center": 0.25, "spread": 0.0})
 
 
 class TestVelocity3DExpressionIsPerSpawnNotGlobal(unittest.TestCase):
     """`Velocity3DExpression` 的公式每帧改的是**字段**，而 `velocity3d.py` 只在
-    `on_particle_spawn` 读这个字段（`f.roll("Speed", ...)`）——所以一条 `speed` 曲线的含义是
+    `on_particle_spawn` 读这个字段（`f.roll("Speed", ...)`）——所以一条 `Speed` 曲线的含义是
     "**按出生帧**给速度"，不是"实时调所有粒子的速度"。已经出生的粒子拿到的是它出生那一刻
     的值，之后只有 `SpeedCoef`/`GravityRate` 还能改它。
 
@@ -986,18 +994,18 @@ class TestVelocity3DExpressionIsPerSpawnNotGlobal(unittest.TestCase):
     @staticmethod
     def _sim():
         blocks = [
-            ("Spawn", {"MaxParticles": 99, "SpawnNum": {"x": 1, "y": 1},
-                       "IntervalFrame": {"x": 1, "y": 1},
-                       "EmitterDelayFrame": {"x": 0, "y": 0},
-                       "LoopNum": {"r": 8, "s": 0}}),
-            ("Life", {"AppearFrame": {"r": 0, "s": 0}, "KeepFrame": {"r": 999, "s": 999},
-                      "VanishFrame": {"r": 0, "s": 0}, "KeepHoldFrame": {"r": 0, "s": 0},
+            ("Spawn", {"MaxParticles": 99, "SpawnNum": {"min": 1, "max": 1},
+                       "IntervalFrame": {"min": 1, "max": 1},
+                       "EmitterDelayFrame": {"min": 0, "max": 0},
+                       "LoopNum": {"min": 8, "extra": 0}}),
+            ("Life", {"AppearFrame": {"min": 0, "max": 0}, "KeepFrame": {"min": 999, "max": 999},
+                      "VanishFrame": {"min": 0, "max": 0}, "KeepHoldFrame": {"min": 0, "max": 0},
                       "Flags": 0}),
             _velocity3d_block(speed=(0.0, 0.0), direction=(0.0, 1.0, 0.0)),
         ]
-        # `speed = TIMER`：出生帧号直接当速度，于是"每个粒子的速度"可以逐个读出来
+        # `Speed = TIMER`：出生帧号直接当速度，于是"每个粒子的速度"可以逐个读出来
         return Simulator(blocks, SimConfig(seed=1),
-                         expressions=[("Velocity3D", "speed", "TIMER", 4)])
+                         expressions=[("Velocity3D", "Speed", "TIMER", 4)])
 
     def test_later_born_particles_get_the_later_curve_value(self):
         sim = self._sim()
@@ -1005,13 +1013,13 @@ class TestVelocity3DExpressionIsPerSpawnNotGlobal(unittest.TestCase):
         speeds = [p.vel.y for p in sim.em.particles]
         self.assertGreater(len(speeds), 2, "样本里一个粒子都没生出来，这条断言什么都没测到")
         self.assertEqual(speeds, sorted(speeds),
-                         "出生越晚速度应该越大（speed=TIMER），实际 %r" % (speeds,))
+                         "出生越晚速度应该越大（Speed=TIMER），实际 %r" % (speeds,))
         self.assertGreater(speeds[-1], speeds[0], "所有粒子速度相同 = 曲线没按出生帧生效")
 
     def test_already_born_particle_keeps_its_spawn_time_speed(self):
         sim = self._sim()
         sim.run(3)   # `IntervalFrame=1` 是隔一帧发一个，跑 3 帧才有 2 个粒子
-        # 取第 2 个粒子：第 1 个出生在 `TIMER == 0` 那一帧，`speed = TIMER` 正好是 0，
+        # 取第 2 个粒子：第 1 个出生在 `TIMER == 0` 那一帧，`Speed = TIMER` 正好是 0，
         # 拿它当被观察对象会让下面的正对照失去意义
         first = sim.em.particles[1]
         at_spawn = first.vel.y
@@ -1057,7 +1065,7 @@ class TestTransform3DBehavior(unittest.TestCase):
         """Expression 把 `LocalPosition.X` 从基准 5.0 改写成 8.0 时，drift 应该是增量 3.0，
         不是绝对值 8.0（矩阵里已经烘了 5.0）。"""
         blocks = [_transform3d_block(pos=(5.0, 0.0, 0.0))]
-        expressions = [("Transform3D", "translationX", "8", 4)]
+        expressions = [("Transform3D", "LocalPositionX", "8", 4)]
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         sim.step()
         self.assertAlmostEqual(sim.em.drift.x, 3.0)
@@ -1078,7 +1086,7 @@ class TestTransform3DBehavior(unittest.TestCase):
         """`LocalRotation.X` 从基准 0.3 改写成 0.5，`rotation_drift.x` 应该是增量 0.2，
         不是绝对值 0.5。"""
         blocks = [_transform3d_block(rot=(0.3, 0.0, 0.0))]
-        expressions = [("Transform3D", "rotationX", "0.5", 4)]
+        expressions = [("Transform3D", "LocalRotationX", "0.5", 4)]
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         sim.step()
         self.assertAlmostEqual(sim.em.rotation_drift.x, 0.2)
@@ -1088,7 +1096,7 @@ class TestTransform3DBehavior(unittest.TestCase):
         """`LocalScale.Y` 从基准 2.0 改写成 3.0，`scale_drift.y` 应该是比值 1.5
         （3.0/2.0），不是绝对值 3.0——矩阵里已经烘了 2.0 那份。"""
         blocks = [_transform3d_block(scale=(1.0, 2.0, 1.0))]
-        expressions = [("Transform3D", "scaleY", "3.0", 4)]
+        expressions = [("Transform3D", "LocalScaleY", "3.0", 4)]
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         sim.step()
         self.assertAlmostEqual(sim.em.scale_drift.y, 1.5)
@@ -1105,7 +1113,7 @@ class TestTransform3DBehavior(unittest.TestCase):
         blocks = [_transform3d_block(rot=(0.0, 0.0, 0.0))]
         # 每帧 +0.1 的等速斜坡，真实语义是 `0.1 * TIMER`——而乘法的文本符号是 `+`
         # （`TestBinaryOperatorsAreAllMislabeled`），所以这里写 `0.1 + TIMER`。
-        expressions = [("Transform3D", "rotationX", "(0.1 * TIMER)", 4)]
+        expressions = [("Transform3D", "LocalRotationX", "(0.1 * TIMER)", 4)]
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         vels = []
         for _ in range(4):
@@ -1140,7 +1148,7 @@ class TestTransform3DBehavior(unittest.TestCase):
         """基准 `LocalScale` 有分量为 0 时，比例算不出来（除零），退回 1.0 并 note，
         不能抛异常或算出 inf/nan。"""
         blocks = [_transform3d_block(scale=(0.0, 1.0, 1.0))]
-        expressions = [("Transform3D", "scaleX", "5.0", 4)]
+        expressions = [("Transform3D", "LocalScaleX", "5.0", 4)]
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         sim.step()
         self.assertEqual(sim.em.scale_drift.x, 1.0)
@@ -1162,33 +1170,42 @@ class TestTransform3DBehavior(unittest.TestCase):
         self.assertNotIn("Transform3D", sim.em.unsupported)
 
 
+_T3DM_PAIR_FIELDS = tuple(
+    prefix + axis + suffix
+    for prefix, suffix in (("Translate", ""), ("Rotate", ""), ("Scale", ""),
+                           ("Translate", "Add"), ("Translate", "AddCoef"),
+                           ("Rotate", "Add"), ("Rotate", "AddCoef"),
+                           ("Scale", "Add"), ("Scale", "AddCoef"))
+    for axis in "XYZ")
+
+
 def _t3dm_block(**fields):
-    """`Transform3DModifier` 的 55 个字段全是顶层标量（不是 `{s,r}` 复合类型），
-    默认全 0——语料众数就是 0，也是"这组子功能没人用"的中性值（见
-    semantics/mhws_field_labels.json 对应 evidence）。传关键字覆盖要测的那几个。"""
-    raw = {"unkn%d" % i: 0.0 for i in range(55)}
-    raw["unkn0"] = 0
-    raw.update(fields)
+    """`Transform3DModifier`：`Flags` + 27 个 `{center, spread}`，默认全 0（语料众数，也是
+    "这组子功能没人用"的中性值）。关键字传 center 值覆盖要测的那几个。"""
+    raw = {"Flags": 0}
+    for name in _T3DM_PAIR_FIELDS:
+        raw[name] = {"center": float(fields.pop(name, 0.0)), "spread": 0.0}
+    assert not fields, fields
     return ("Transform3DModifier", raw)
 
 
 class TestTransform3DModifierBehavior(unittest.TestCase):
-    """`efx_sim/behaviors/transform3dmodifier.py`——全部字段 confidence 只有 guess，
-    这里不测语义对不对（测不了，没有游戏内数据），只测"运算规则本身自洽"：静态量不随时间
+    """`efx_sim/behaviors/transform3dmodifier.py`——字段名来自 REasy，但没有游戏内实测，
+    这里不测语义对不对，只测"运算规则本身自洽"：静态量不随时间
     重复叠加、速度按 Velocity3D.SpeedCoef 同款逐帧乘法模型累积、和 Transform3D 共存时的
     合成顺序不出错。"""
 
     def test_note_always_fires(self):
-        """每次只要挂了这个属性就要提醒"未经验证"，不能让用户误以为这是确认过的效果。"""
+        """每次只要挂了这个属性就要提醒"没有实测"，不能让用户误以为这是确认过的效果。"""
         sim = Simulator([_t3dm_block()], SimConfig(seed=1))
         sim.step()
-        self.assertTrue(any("Transform3DModifier" in n and "验证" in n for n in sim.em.notes))
+        self.assertTrue(any("Transform3DModifier" in n and "实测" in n for n in sim.em.notes))
 
     def test_static_position_delta_does_not_compound_without_transform3d(self):
         """真实故障：早期实现里 `on_emitter_step` 无条件 `em.drift += pos_delta`，
         entry 没有 `Transform3D`（没人重置 em.drift）时静态位移会逐帧重复叠加、线性发散。
         这条断言注回那版实现会 FAIL：3 帧后 drift 应该还是同一个静态值，不是它的 3 倍。"""
-        blocks = [_t3dm_block(unkn1=5.0)]
+        blocks = [_t3dm_block(TranslateX=5.0)]
         sim = Simulator(blocks, SimConfig(seed=1))
         sim.step()
         self.assertAlmostEqual(sim.em.drift.x, 5.0)
@@ -1200,7 +1217,7 @@ class TestTransform3DModifierBehavior(unittest.TestCase):
         """和 `Transform3D` 共存时：`Transform3D` 每帧整体重算 `rotation_drift`
         （非曲线驱动时恒为 0），这个 Modifier 的静态旋转增量应该在它之上叠加一次，
         不重复也不丢失。"""
-        blocks = [_transform3d_block(rot=(0.3, 0.0, 0.0)), _t3dm_block(unkn7=0.2)]
+        blocks = [_transform3d_block(rot=(0.3, 0.0, 0.0)), _t3dm_block(RotateX=0.2)]
         sim = Simulator(blocks, SimConfig(seed=1))
         sim.step()
         self.assertAlmostEqual(sim.em.rotation_drift.x, 0.2)
@@ -1209,9 +1226,9 @@ class TestTransform3DModifierBehavior(unittest.TestCase):
 
     def test_velocity_accumulates_with_default_neutral_coefficient(self):
         """变动系数字段语料默认恒为 0，不是 1——按字面读会让第一帧就把速度乘成 0。
-        这里钉住"0 按 1（不变）处理"：`unkn21`（X 位移速度变动系数）留默认 0，
-        速度应该保持 `unkn19` 原值逐帧累加，不是从第一帧起就归零。"""
-        blocks = [_t3dm_block(unkn19=2.0)]
+        这里钉住"0 按 1（不变）处理"：`TranslateXAddCoef` 留默认 0，
+        速度应该保持 `TranslateXAdd` 原值逐帧累加，不是从第一帧起就归零。"""
+        blocks = [_t3dm_block(TranslateXAdd=2.0)]
         sim = Simulator(blocks, SimConfig(seed=1))
         sim.step()
         self.assertAlmostEqual(sim.em.drift.x, 2.0)
@@ -1224,7 +1241,7 @@ class TestTransform3DModifierBehavior(unittest.TestCase):
         """显式设了变动系数（非 0）时按 `Velocity3D.SpeedCoef` 同款模型：系数每帧对速度
         自乘一次，再累加位移——系数 2.0、初速 1.0，三帧后速度序列是 2/4/8，
         累计位移是 2/6/14，不是等差的 2/4/6。"""
-        blocks = [_t3dm_block(unkn19=1.0, unkn21=2.0)]
+        blocks = [_t3dm_block(TranslateXAdd=1.0, TranslateXAddCoef=2.0)]
         sim = Simulator(blocks, SimConfig(seed=1))
         sim.step()
         self.assertAlmostEqual(sim.em.drift.x, 2.0)
@@ -1234,9 +1251,9 @@ class TestTransform3DModifierBehavior(unittest.TestCase):
         self.assertAlmostEqual(sim.em.drift.x, 14.0)
 
     def test_scale_delta_is_additive_to_one_not_multiplicative(self):
-        """`unkn13` 这组语料众数是 0（不是 1）——改判为"叠加在 1.0 基准上的增量"，
+        """`Scale{X,Y,Z}` 这组语料众数是 0（不是 1）——改判为"叠加在 1.0 基准上的增量"，
         0.5 应该产生 1.5 倍缩放，不是 0.5 倍（那会让粒子缩小一半，和"0=默认"的直觉相反）。"""
-        blocks = [_t3dm_block(unkn13=0.5)]
+        blocks = [_t3dm_block(ScaleX=0.5)]
         sim = Simulator(blocks, SimConfig(seed=1))
         sim.step()
         self.assertAlmostEqual(sim.em.scale_drift.x, 1.5)
@@ -1247,28 +1264,28 @@ class TestTransform3DModifierBehavior(unittest.TestCase):
         """`Transform3D.LocalScale` 已经把静态缩放（比如 2.0）烘进矩阵、`scale_drift`
         恒为 1.0；这个 Modifier 的缩放增量应该在这个比例基础上再乘一次，不是相加、
         也不该覆盖掉 Transform3D 的比例。"""
-        blocks = [_transform3d_block(scale=(2.0, 1.0, 1.0)), _t3dm_block(unkn13=1.0)]
-        expressions = [("Transform3D", "scaleX", "3.0", 4)]  # 2.0 -> 3.0，ratio=1.5
+        blocks = [_transform3d_block(scale=(2.0, 1.0, 1.0)), _t3dm_block(ScaleX=1.0)]
+        expressions = [("Transform3D", "LocalScaleX", "3.0", 4)]  # 2.0 -> 3.0，ratio=1.5
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         sim.step()
         self.assertAlmostEqual(sim.em.scale_drift.x, 1.5 * 2.0)
 
 
 class TestExpressionAngleDegreesConversion(unittest.TestCase):
-    """用户报告的真实故障：`Transform3DExpression.rotationX` 的公式
+    """用户报告的真实故障：`Transform3DExpression.LocalRotationX` 的公式
     `Lerp(Clamp(TIMER, 120, 0), 190, -30)`（实际方向是"0~120 帧从 -30° 到 190°"——
     2026-09-16 实机确认 `Lerp` 的方向，见 `test_real_corpus_example` 的说明；这条故障的
     重点是单位换算，方向对不对不影响这条结论），但
     `LocalRotation` 的**静态存储**已经字节级确认是弧度——不转换的话 190 被直接当成
     190 弧度（≈30 圈），转出每帧 105° 的"疯狂旋转"。全语料实测（`EfxBridge
-    exprrotationstats`）：560 条真实绑定的 `rotationX/Y/Z` 公式，227 个"和公式根节点
+    exprrotationstats`）：560 条真实绑定的 `LocalRotationX/Y/Z` 公式，227 个"和公式根节点
     同单位"的字面量常量 0 个落在弧度制常见值附近，众数是 360/10/5/30——公式字面量按度写
     是文件格式层面的事实，见 `efx_sim/simulator.py::_ExprCurve.is_angle_degrees`。
     这条不是 UI 展示问题，是 `Simulator` 求值本身要转换。"""
 
     def test_assign_type_degrees_converted_to_radians(self):
         blocks = [_transform3d_block(rot=(0.0, 0.0, 0.0))]
-        expressions = [("Transform3D", "rotationX", "190", 4, True)]
+        expressions = [("Transform3D", "LocalRotationX", "190", 4, True)]
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         sim.step()
         self.assertAlmostEqual(sim.em.f("Transform3D").raw["LocalRotation"]["X"],
@@ -1276,7 +1293,7 @@ class TestExpressionAngleDegreesConversion(unittest.TestCase):
 
     def test_add_type_degrees_also_converted(self):
         blocks = [_transform3d_block(rot=(math.radians(10), 0.0, 0.0))]
-        expressions = [("Transform3D", "rotationX", "20", 0, True)]  # Add
+        expressions = [("Transform3D", "LocalRotationX", "20", 0, True)]  # Add
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         sim.step()
         self.assertAlmostEqual(sim.em.f("Transform3D").raw["LocalRotation"]["X"],
@@ -1287,7 +1304,7 @@ class TestExpressionAngleDegreesConversion(unittest.TestCase):
         被当角度换算——全语料 560 条真实绑定的公式里这两档一次都没出现，但核心层的判据
         不能只靠"语料里没见过"就假设它不会发生。"""
         blocks = [_transform3d_block(rot=(math.radians(10), 0.0, 0.0))]
-        expressions = [("Transform3D", "rotationX", "2", 2, True)]  # Multiply
+        expressions = [("Transform3D", "LocalRotationX", "2", 2, True)]  # Multiply
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         sim.step()
         self.assertAlmostEqual(sim.em.f("Transform3D").raw["LocalRotation"]["X"],
@@ -1296,7 +1313,7 @@ class TestExpressionAngleDegreesConversion(unittest.TestCase):
     def test_missing_flag_defaults_to_not_angle_for_backward_compatible_4_tuples(self):
         """旧的 4 元组调用点（没有第 5 个元素）必须继续按"不是角度"处理，不强制迁移。"""
         blocks = [_transform3d_block(rot=(0.0, 0.0, 0.0))]
-        expressions = [("Transform3D", "rotationX", "190", 4)]
+        expressions = [("Transform3D", "LocalRotationX", "190", 4)]
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         sim.step()
         self.assertAlmostEqual(sim.em.f("Transform3D").raw["LocalRotation"]["X"], 190.0)
@@ -1310,7 +1327,7 @@ class TestExpressionAngleDegreesConversion(unittest.TestCase):
         逐帧增量在两端接近 0、中点最大（约线性速率的 1.5 倍）。这条测试原来就是按
         "每帧恒定"写的，缓动确认之后改成断言端点总量 + 单调性。"""
         blocks = [_transform3d_block(rot=(0.0, 0.0, 0.0))]
-        expressions = [("Transform3D", "rotationX",
+        expressions = [("Transform3D", "LocalRotationX",
                         "Lerp(-30, 190, SmoothStep(0, 120, TIMER))", 4, True)]
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         drifts = []
@@ -1333,24 +1350,24 @@ def _parentoptions_block(use_local=1, rate=1.0):
         "RelationScl": {"x": 0, "y": 0, "z": 0},
         "ParticleUseLocal_re7": 0,
         "ParticleUseLocal": use_local,
-        "ConstInheritRate": {"s": rate, "r": 0.0},
-        "ConstFrame": {"r": 0, "s": 0},
-        "ConstReleaseFrame": {"r": 0, "s": 0},
+        "ConstInheritRate": {"center": rate, "spread": 0.0},
+        "ConstFrame": {"min": 0, "extra": 0},
+        "ConstReleaseFrame": {"min": 0, "extra": 0},
         "ConstInheritReleaseRate": 0.0,
         "PragUkn1": 0, "PragUkn2": 0, "BoneName": "",
     })
 
 
 def _spawn_one_block():
-    return ("Spawn", {"MaxParticles": 10, "SpawnNum": {"x": 1, "y": 1},
-                      "IntervalFrame": {"x": 0, "y": 0},
-                      "EmitterDelayFrame": {"x": 0, "y": 0},
-                      "LoopNum": {"r": 1, "s": 0}})
+    return ("Spawn", {"MaxParticles": 10, "SpawnNum": {"min": 1, "max": 1},
+                      "IntervalFrame": {"min": 0, "max": 0},
+                      "EmitterDelayFrame": {"min": 0, "max": 0},
+                      "LoopNum": {"min": 1, "extra": 0}})
 
 
 def _life_forever_block():
-    return ("Life", {"AppearFrame": {"r": 0, "s": 0}, "KeepFrame": {"r": 200, "s": 200},
-                     "VanishFrame": {"r": 0, "s": 0}, "KeepHoldFrame": {"r": 0, "s": 0},
+    return ("Life", {"AppearFrame": {"min": 0, "max": 0}, "KeepFrame": {"min": 200, "max": 200},
+                     "VanishFrame": {"min": 0, "max": 0}, "KeepHoldFrame": {"min": 0, "max": 0},
                      "Flags": 0})
 
 
@@ -1380,7 +1397,7 @@ class TestReplayIsIdempotent(unittest.TestCase):
 
     def test_second_reset_on_the_same_simulator_matches_the_first(self):
         blocks = [_transform3d_block(pos=(0.0, 0.0, 0.0))]
-        expressions = [("Transform3D", "translationY", "Lerp(0, -1, SmoothStep(0, 12, TIMER))", 4)]
+        expressions = [("Transform3D", "LocalPositionY", "Lerp(0, -1, SmoothStep(0, 12, TIMER))", 4)]
         sim = Simulator(list(blocks), SimConfig(seed=1), expressions=list(expressions))
 
         def play():
@@ -1398,7 +1415,7 @@ class TestReplayIsIdempotent(unittest.TestCase):
         """不只是"重播稳定"，第一次播放的结果必须和**另起一个全新 Simulator**（模拟重新
         导入文件）完全一致——排除"其实是第二次才对、第一次才是异常"这种可能性。"""
         blocks = [_transform3d_block(pos=(0.0, 0.0, 0.0))]
-        expressions = [("Transform3D", "translationY", "Lerp(0, -1, SmoothStep(0, 12, TIMER))", 4)]
+        expressions = [("Transform3D", "LocalPositionY", "Lerp(0, -1, SmoothStep(0, 12, TIMER))", 4)]
 
         first = self._run_once(blocks, expressions)
         fresh = self._run_once(blocks, expressions)
@@ -1423,7 +1440,7 @@ class TestTransform3DExpressionDrivesTrackedParticles(unittest.TestCase):
                  _life_forever_block()]
         if with_parentoptions:
             blocks.append(_parentoptions_block(use_local=1))
-        expressions = [("Transform3D", "translationY", "Lerp(0, -1, SmoothStep(0, 12, TIMER))", 4)]
+        expressions = [("Transform3D", "LocalPositionY", "Lerp(0, -1, SmoothStep(0, 12, TIMER))", 4)]
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         sim.reset()
         origin_at_spawn = None
@@ -1467,7 +1484,7 @@ class TestParentOptionsTracksRotationAsAnArc(unittest.TestCase):
                  _life_forever_block(), _parentoptions_block(use_local=1)]
         # `step_angle * TIMER` 的文本写法是 `step_angle + TIMER`（`+` 是乘法，
         # 见 `TestBinaryOperatorsAreAllMislabeled`）。
-        expressions = [("Transform3D", "rotationZ", "(%r * TIMER)" % step_angle, 4)]
+        expressions = [("Transform3D", "LocalRotationZ", "(%r * TIMER)" % step_angle, 4)]
         sim = Simulator(blocks, SimConfig(seed=1), expressions=expressions)
         sim.reset()
         sim.step()   # frame 0：粒子在原点出生（LocalPosition 恒为 0，没有平移驱动）

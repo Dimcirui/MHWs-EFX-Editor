@@ -4,13 +4,13 @@ efx_sim/behaviors/emittershape3d.py —— `EmitterShape3D`（生成位置）
 
 字段（[ATTRIBUTE_TYPES.md](../../ATTRIBUTE_TYPES.md) `EmitterShape3D`，TypeID 97）：
 
-    RangeX / RangeY / RangeZ    Range    逐轴的生成幅度（**以 0 为界的绝对值区间**，见下）
+    RangeX / RangeY / RangeZ    {inner, outer}  逐轴的生成幅度（**以 0 为界的绝对值区间**，见下）
     ShapeType                   enum     0=Box 1=Sphere 2=Cylinder（`Shape3DType`，只有三个）
-    ScaleHorizontal             Range    球/圆柱：(起始角,跨度) 弧度；Box：X 轴锥度
-    ScaleVertical               Range    球：(起始角,跨度) 弧度；圆柱/Box：径向/Z 轴锥度
+    BoxScaleX             {start, span}   球/圆柱：(起始角,跨度) 弧度；Box：X 轴锥度
+    BoxScaleZ               {start, span}   球：(起始角,跨度) 弧度；圆柱/Box：径向/Z 轴锥度
     UseExtension                bool     是否启用上面两个字段（见下）
     LocalRotation + RotationOrder        生成形状自身的整体旋转（**弧度**）
-    RangeDivideAxis/Num         enum/int  Box：选中的轴均分成 n 个垂直平面（见下）
+    DivideAxis/Num         enum/int  Box：选中的轴均分成 n 个垂直平面（见下）
     RangeDivideHorizontal/VerticalNum  int  Sphere/Cylinder：方位角/张角或高度均分成 n 个点
     RotationCorrect / DivideEquidistant*   P0 不消费
 
@@ -35,7 +35,7 @@ Box 专项；与 `UseExtension` 无关，任何状态下都成立）
 `|value|>=lo`，会切出 8 个不连通的角落小盒子）和"联合挖空"（现在这条，1 个连通空腔）：
 两条假设在旧样本上都吻合，直到测出以 `lo` 为界的完整立方体空腔才排除了独立钳位。
 
-`ScaleHorizontal`/`ScaleVertical`：只在 `UseExtension` 打开时生效，且**按形状复用成完全
+`BoxScaleX`/`BoxScaleZ`：只在 `UseExtension` 打开时生效，且**按形状复用成完全
 不同的量**（2026-09-17 实机 + 全语料 `condstats ShapeType,UseExtension` 联合分桶交叉确认）
 ------------------------------------------------------------------------------------------
 `UseExtension` 关闭时两个字段**恒为中性默认值，形状不变**——`EfxBridge condstats` 按
@@ -49,12 +49,12 @@ false` 时全部三种形状锁死在各自唯一的默认值上，无一例外�
   `polar=sin/cos` 公式完全吻合，代码不用改**——实机确认水平角 `[0,360]` 表现为圆锥面、
   垂直角 static 是"立体角补角"（90°=竖线、0°=整圆面、±60/±120 张角相等、负值反向），
   代入现有的 `cy=sin(polar), cr=cos(polar)` 直接就是这个结果。
-- **Cylinder**：水平角仍是方位角扫描（不变）；`ScaleVertical` 变成**沿高度线性插值的
+- **Cylinder**：水平角仍是方位角扫描（不变）；`BoxScaleZ` 变成**沿高度线性插值的
   径向锥度**：`(s, r)` 在 `RangeY` 的 `[ry[0], ry[1]]` 上线性给出缩放系数，
   `t=0`（`ry[0]` 端）缩放 `s`，`t=1`（`ry[1]` 端，即 `+Y`/"底"）缩放 `s+r`，实机枚举过
   `(1,0)`→不变、`(1,1)`→圆台（底比顶粗 1 倍半径）、`(1,2)`→粗 2 倍、`(0,0)`→退化成一条
   直线、`(0,1)`→变成底半径 1 的圆锥。
-- **Box**：`ScaleHorizontal`→X 轴锥度，`ScaleVertical`→Z 轴锥度（实机双向换算确认，两次
+- **Box**：`BoxScaleX`→X 轴锥度，`BoxScaleZ`→Z 轴锥度（实机双向换算确认，两次
   互换测试各自只影响对应那根轴），公式同上（沿 `RangeY` 的对称幅度区间线性插值，
   `t=0` 在 `-hi_y` 端、`t=1` 在 `+hi_y` 端）。`[1,0][1,0]` 两轴都不变→普通长方体。
 
@@ -65,7 +65,7 @@ false` 时全部三种形状锁死在各自唯一的默认值上，无一例外�
 `RangeDivide*`：把连续采样离散成 n 个位置（用户描述，2026-09-17，尚未逐条语料/实机交叉
 验证，按描述直接实现）
 ------------------------------------------------------------------------------------
-- **Box**（`RangeDivideAxis`=0/1/2 选 X/Y/Z，`RangeDivideNum`=n）：选中的那根轴不再连续
+- **Box**（`DivideAxis`=0/1/2 选 X/Y/Z，`RangeDivideNum`=n）：选中的那根轴不再连续
   取值，改成把该轴的对称幅度区间 `[-hi,hi]` 均分成 n 个点（含两端）——"以这根轴为垂线，
   均分成 n 个面"，整个盒子变成 n 片垂直于该轴的平面。另外两根轴不受影响，继续按原来的
   幅度 + 联合空腔逻辑采样（该轴被强制到某个离散值后仍然要参与联合空腔判断，只是不再重投）。
@@ -101,7 +101,7 @@ SHAPE_CYLINDER = 2
 
 SHAPE_NAMES = {SHAPE_BOX: "Box", SHAPE_SPHERE: "Sphere", SHAPE_CYLINDER: "Cylinder"}
 
-#: 哪些形状真的用 `ScaleHorizontal` / `ScaleVertical`（见模块说明的分桶数据）
+#: 哪些形状真的用 `BoxScaleX` / `BoxScaleZ`（见模块说明的分桶数据）
 _USES_SCALE_H = frozenset({SHAPE_SPHERE, SHAPE_CYLINDER})
 _USES_SCALE_V = frozenset({SHAPE_SPHERE})
 
@@ -161,11 +161,11 @@ class EmitterShape3D(Behavior):
     # -- 逐形状采样 ----------------------------------------------------------
     @staticmethod
     def _sample_sphere(f, rng, rx, ry, rz, use_ext):
-        h_start, h_span = _sweep(f, "ScaleHorizontal", SHAPE_SPHERE, use_ext)
+        h_start, h_span = _sweep(f, "BoxScaleX", SHAPE_SPHERE, use_ext)
         az = _divided_value(rng, f, "RangeDivideHorizontalNum", h_start, h_span, periodic=True)
         if az is None:
             az = sweep_fraction(rng, h_start, h_span)
-        v_start, v_span = _sweep(f, "ScaleVertical", SHAPE_SPHERE, use_ext)
+        v_start, v_span = _sweep(f, "BoxScaleZ", SHAPE_SPHERE, use_ext)
         polar = _divided_value(rng, f, "RangeDivideVerticalNum", v_start, v_span, periodic=False)
         if polar is None:
             polar = sweep_fraction(rng, v_start, v_span)
@@ -178,7 +178,7 @@ class EmitterShape3D(Behavior):
 
     @staticmethod
     def _sample_cylinder(f, rng, rx, ry, rz, use_ext):
-        h_start, h_span = _sweep(f, "ScaleHorizontal", SHAPE_CYLINDER, use_ext)
+        h_start, h_span = _sweep(f, "BoxScaleX", SHAPE_CYLINDER, use_ext)
         az = _divided_value(rng, f, "RangeDivideHorizontalNum", h_start, h_span, periodic=True)
         if az is None:
             az = sweep_fraction(rng, h_start, h_span)
@@ -187,16 +187,16 @@ class EmitterShape3D(Behavior):
         y = _divided_value(rng, f, "RangeDivideVerticalNum", ry[0], ry[1] - ry[0], periodic=False)
         if y is None:
             y = _pick(rng, ry)
-        scale = _height_taper(f, "ScaleVertical", use_ext, _height_fraction(y, ry))
+        scale = _height_taper(f, "BoxScaleZ", use_ext, _height_fraction(y, ry))
         return Vec3(math.cos(az) * _pick(rng, rx) * scale,
                     y,
                     math.sin(az) * _pick(rng, rz) * scale)
 
     @staticmethod
     def _sample_box(f, rng, rx, ry, rz, use_ext):
-        # `RangeDivideAxis` 选中的那根轴强制到 n 个离散位置之一（其余两轴照旧），见模块说明
+        # `DivideAxis` 选中的那根轴强制到 n 个离散位置之一（其余两轴照旧），见模块说明
         forced = {}
-        axis = f.i("RangeDivideAxis") if f.has("RangeDivideAxis") else -1
+        axis = f.i("DivideAxis") if f.has("DivideAxis") else -1
         if axis in (0, 1, 2):
             _, hi = _clamped_span((rx, ry, rz)[axis])
             value = _divided_value(rng, f, "RangeDivideNum", -hi, 2.0 * hi, periodic=False)
@@ -206,8 +206,8 @@ class EmitterShape3D(Behavior):
         x, y, z = _pick_hollow_box(rng, rx, ry, rz, forced)
         _, hi_y = _clamped_span(ry)
         t = 0.5 if hi_y <= 0.0 else (y + hi_y) / (2.0 * hi_y)
-        scale_x = _height_taper(f, "ScaleHorizontal", use_ext, t)
-        scale_z = _height_taper(f, "ScaleVertical", use_ext, t)
+        scale_x = _height_taper(f, "BoxScaleX", use_ext, t)
+        scale_z = _height_taper(f, "BoxScaleZ", use_ext, t)
         return Vec3(x * scale_x, y, z * scale_z)
 
     # -- 线框（给预览画生成区域）--------------------------------------------
@@ -259,13 +259,13 @@ class EmitterShape3D(Behavior):
 # ---------------------------------------------------------------------------
 
 def _axis_range(f, key, config):
-    """逐轴区间 -> `(lo, hi)`，就是文件里的 `(min, max)`（见模块说明）。
+    """逐轴区间 -> `(lo, hi)`，就是文件里的 `{inner, outer}`（见模块说明）。
 
     **仍然不保证 lo <= hi**：真实语料里恒成立（62492/62492），但用户可以在面板上手填出
     `max < min`，那时照 `_pick` 的 `rng.uniform` 行为处理，不静默交换也不抛。
     `config` 留着是因为调用点都传它，且以后可能还有别的标定项挂上来。
     """
-    return f.min_max_pair(key)
+    return f.pair(key)
 
 
 def _pick(rng, span):
@@ -303,7 +303,7 @@ def _pick_hollow_box(rng, rx, ry, rz, forced=None, max_tries=64):
     挖空）时那个轴的判据恒真，等于不参与"是否在洞里"的判断——和已有语义自然衔接。
 
     `forced`（`{0: x值}`/`{1: y值}`/`{2: z值}`）给了某根轴的值就把那根轴钉死在这个值上、
-    重抽时也不动它——`RangeDivideAxis`/`RangeDivideNum` 把某根轴离散成 n 个位置时用这个，
+    重抽时也不动它——`DivideAxis`/`RangeDivideNum` 把某根轴离散成 n 个位置时用这个，
     离散值本身仍然要参与联合空腔判断（forced 恰好落进洞里、且另外两轴凑巧也没跳出来，一样
     会重抽另外两轴，直到满足或到 `max_tries`）。
 
@@ -364,13 +364,13 @@ def _height_fraction(y, ry):
 
 def _height_taper(f, key, use_ext, t):
     """`UseExtension` 打开时的线性锥度：`t=0` 端缩放 `s`，`t=1` 端缩放 `s+r`
-    （`(s,r) = f.sr(key)`），关闭时恒为 1（形状不变）。实机确认见模块说明（圆柱
-    `ScaleVertical` 的圆台/圆锥枚举、Box 双轴换算测试）。**不钳到非负**——早先猜负缩放是
+    （`(start, span) = f.pair(key)`），关闭时恒为 1（形状不变）。实机确认见模块说明（圆柱
+    `BoxScaleZ` 的圆台/圆锥枚举、Box 双轴换算测试）。**不钳到非负**——早先猜负缩放是
     "没见过的用法"才钳掉，2026-09-17 实机推翻：Box 的负缩放是真实存在、有对应视觉效果的
     取值，钳成 0 反而是拿没验证过的假设覆盖掉实测数据。"""
     if not use_ext:
         return 1.0
-    s, r = f.sr(key)
+    s, r = f.pair(key)
     return s + r * t
 
 
@@ -379,10 +379,10 @@ def _sweep(f, key, shape, use_ext):
     `UseExtension` 关闭时都返回整圈/全扫的等价值**，绝不去读那个 `(1.0, 0.0)` 的中性默认值
     （见模块说明）。`UseExtension` 关闭时字段本身也不生效，这条和 `ShapeType` 门控是
     两层独立的闸门，任一层没打开都要走兜底。"""
-    uses = _USES_SCALE_H if key == "ScaleHorizontal" else _USES_SCALE_V
+    uses = _USES_SCALE_H if key == "BoxScaleX" else _USES_SCALE_V
     if not use_ext or shape not in uses:
-        return (0.0, 2.0 * math.pi) if key == "ScaleHorizontal" else (-math.pi / 2, math.pi)
-    return f.sr(key)
+        return (0.0, 2.0 * math.pi) if key == "BoxScaleX" else (-math.pi / 2, math.pi)
+    return f.pair(key)
 
 
 #: 判"整圈"和"零跨度"的容差（弧度）
@@ -445,8 +445,8 @@ def _sphere_outline(f, rx, ry, rz, n, use_ext):
     实际会采到的那 n 个方位角/纬度（不再是 3~4 条参考线）——纬度环变成 n 个定纬度圆锥面的
     边界圆，经线变成 n 片"叶片"的轮廓，画法和不分组时完全共用同一段代码，只是喂进去的
     列表不一样。见模块说明。"""
-    h_start, h_span = _sweep(f, "ScaleHorizontal", SHAPE_SPHERE, use_ext)
-    v_start, v_span = _sweep(f, "ScaleVertical", SHAPE_SPHERE, use_ext)
+    h_start, h_span = _sweep(f, "BoxScaleX", SHAPE_SPHERE, use_ext)
+    v_start, v_span = _sweep(f, "BoxScaleZ", SHAPE_SPHERE, use_ext)
     full_h = abs(abs(h_span) - 2.0 * math.pi) <= _ANGLE_EPS
     outer = (rx[1], ry[1], rz[1])
     inner = (rx[0], ry[0], rz[0])
@@ -506,7 +506,7 @@ def _cylinder_outline(f, rx, ry, rz, n, use_ext):
     水平方向一旦离散化，某个高度上就只有 n 个叶片点、没有连续的一整圈，这时不画那圈弧
     （画了等于骗人说整圈都有粒子），只画"叶片脊线"（每个方位角贯穿所有采到的高度）。
     """
-    h_start, h_span = _sweep(f, "ScaleHorizontal", SHAPE_CYLINDER, use_ext)
+    h_start, h_span = _sweep(f, "BoxScaleX", SHAPE_CYLINDER, use_ext)
     full_h = abs(abs(h_span) - 2.0 * math.pi) <= _ANGLE_EPS
     v_points = _division_points(f, "RangeDivideVerticalNum", ry[0], ry[1] - ry[0], periodic=False)
     v_divided = v_points is not None
@@ -518,7 +518,7 @@ def _cylinder_outline(f, rx, ry, rz, n, use_ext):
     azs = h_points if h_divided else _azimuths(h_start, h_span, full_h)
 
     def taper_at(y):
-        return _height_taper(f, "ScaleVertical", use_ext, _height_fraction(y, ry))
+        return _height_taper(f, "BoxScaleZ", use_ext, _height_fraction(y, ry))
 
     segs = []
     if not h_divided:
@@ -567,7 +567,7 @@ def _box_outline(f, rx, ry, rz, use_ext):
     `UseExtension` 打开时 X/Z 的半宽随高度线性变化（锥度），画法对应两端不同宽度的棱柱/台，
     和 `_cylinder_outline()` 共用同一条 `_height_taper()`。
 
-    `RangeDivideAxis`/`RangeDivideNum` 生效时切到 `_box_outline_divided()`：Y 轴被选中时
+    `DivideAxis`/`RangeDivideNum` 生效时切到 `_box_outline_divided()`：Y 轴被选中时
     还是这同一套"沿 Y 堆叠切面"逻辑，只是切面数从 2 变成 n，精确到每片切面各自的锥度；
     X/Z 轴被选中时切面本身会因为锥度变成梯形，这里不追求逐片精确复刻梯形——保守用锥度全程
     绝对值最大的一档画等宽矩形，只保证粒子不会跑出线框，见 `_box_outline_divided()`。
@@ -578,8 +578,8 @@ def _box_outline(f, rx, ry, rz, use_ext):
 
     def taper_at(y):
         t = 0.5 if hi_y <= 0.0 else (y + hi_y) / (2.0 * hi_y)
-        return (_height_taper(f, "ScaleHorizontal", use_ext, t),
-                _height_taper(f, "ScaleVertical", use_ext, t))
+        return (_height_taper(f, "BoxScaleX", use_ext, t),
+                _height_taper(f, "BoxScaleZ", use_ext, t))
 
     def ring(half_x, half_z, y):
         return [Vec3(sx * half_x, y, sz * half_z) for sx, sz in ((-1, -1), (-1, 1), (1, 1), (1, -1))]
@@ -595,7 +595,7 @@ def _box_outline(f, rx, ry, rz, use_ext):
                 segs.append((a, b))
         return segs
 
-    axis = f.i("RangeDivideAxis") if f.has("RangeDivideAxis") else -1
+    axis = f.i("DivideAxis") if f.has("DivideAxis") else -1
     if axis == 1:
         y_points = _division_points(f, "RangeDivideNum", -hi_y, 2.0 * hi_y, periodic=False)
         if y_points is not None:
@@ -612,8 +612,8 @@ def _box_outline(f, rx, ry, rz, use_ext):
 
 
 def _box_outline_divided(f, axis, hi_x, hi_y, hi_z, use_ext):
-    """`RangeDivideAxis`=X(0) 或 Z(2) 时的切面堆叠：切面另一个方向的半宽由锥度驱动
-    （`ScaleHorizontal`→X、`ScaleVertical`→Z，见模块说明），而锥度是 Y 的函数——但 Y 在这两
+    """`DivideAxis`=X(0) 或 Z(2) 时的切面堆叠：切面另一个方向的半宽由锥度驱动
+    （`BoxScaleX`→X、`BoxScaleZ`→Z，见模块说明），而锥度是 Y 的函数——但 Y 在这两
     种切法下正好是切面**自身**的一根轴，不是一个能提前定下来的固定值，切面因此本该是梯形。
     这里不逐片还原梯形，直接用锥度全程（`t∈[0,1]`）绝对值最大的一档，画等宽矩形——只保证
     "粒子不会跑出线框"这条硬要求，不是像素级还原形状。返回 `None` 表示这根轴没启用切分，
@@ -624,8 +624,8 @@ def _box_outline_divided(f, axis, hi_x, hi_y, hi_z, use_ext):
     if positions is None:
         return None
     if use_ext:
-        sx, rx_ = f.sr("ScaleHorizontal")
-        sz, rz_ = f.sr("ScaleVertical")
+        sx, rx_ = f.pair("BoxScaleX")
+        sz, rz_ = f.pair("BoxScaleZ")
         scale_x = max(abs(sx), abs(sx + rx_))
         scale_z = max(abs(sz), abs(sz + rz_))
     else:

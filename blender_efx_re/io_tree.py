@@ -335,7 +335,7 @@ def build_attribute_object(attr_dict: dict, index: int, parent_obj: Object, coll
 
     apply_attribute_content(obj, attr_dict)
 
-    leftover = {key: attr_dict[key] for key in ("efxrSize",) if key in attr_dict}
+    leftover = {key: attr_dict[key] for key in ("StreamSize",) if key in attr_dict}
     if leftover:
         model.save_opaque(obj, leftover)
 
@@ -442,6 +442,7 @@ def build_root_from_efxfile(
 
     own_collection["~TYPE"] = model.TYPE_ROOT
     stamp_expression_notation(own_collection)
+    stamp_field_schema(own_collection)
     root_obj = own_collection  # 下面这一大段原样沿用，只是承载体从 Empty 换成了集合
     if parent_obj is not None:
         parent_obj.efx_nested_root = own_collection
@@ -828,7 +829,7 @@ def export_attribute_object(obj: Object) -> dict:
     attr_dict = {"$type": obj.efx_attr_type}
     attr_dict.update(model.children_to_dict(obj.efx_fields))
     _refresh_derived_sizes(attr_dict, obj.efx_version)
-    attr_dict.update(model.load_opaque(obj))  # 目前只可能有 efxrSize
+    attr_dict.update(model.load_opaque(obj))  # 目前只可能有 StreamSize
     attr_dict["UniqueID"] = obj.efx_unique_id
     attr_dict["Version"] = obj.efx_version
     attr_dict["type"] = obj.efx_type_id
@@ -1308,6 +1309,51 @@ def check_expression_notation(root_col: Collection, data: dict) -> None:
     stale = [r.name for r in _roots_in_tree(root_col) if not has_current_expression_notation(r)]
     if stale and dict_has_expressions(data):
         raise ExpressionNotationError(f"'{root_col.name}'：{EXPR_NOTATION_STALE_MESSAGE}")
+
+
+# ---------------------------------------------------------------------------
+# 字段名版本
+# ---------------------------------------------------------------------------
+# 0.4 起字段名换成 REasy 的引擎名（见 legacy_fields.py）。旧版插件建的树没有这个版本号，
+# 树里的字段节点还是旧名：导出时整棵树按映射表改名再交给 EfxBridge；面板上显示的仍是旧名，
+# 重新导入原始 .efx 才会换成新名。往旧树里粘贴新名内容会混出两套名字，直接拒绝。
+FIELD_SCHEMA_KEY = "efx_re_field_schema"
+FIELD_SCHEMA_VERSION = 2
+
+FIELD_SCHEMA_STALE_MESSAGE = (
+    "这棵树是旧版插件导入的，字段还是旧名，不能往里粘贴新版内容。"
+    "请重新导入原始 .efx（或先导出一次再导入）后再操作。"
+)
+
+
+def stamp_field_schema(root_col: Collection) -> None:
+    root_col[FIELD_SCHEMA_KEY] = FIELD_SCHEMA_VERSION
+
+
+def has_current_field_schema(root_col: Collection | None) -> bool:
+    return root_col is not None and root_col.get(FIELD_SCHEMA_KEY) == FIELD_SCHEMA_VERSION
+
+
+def upgrade_exported_data(root_col: Collection | None, data) -> list[str]:
+    """`data` 是从 `root_col` 这棵树导出的 dict。旧树就原地改成新名，返回丢弃的旧路径；
+    新树只做 `legacy_fields.repair()`。"""
+    from . import legacy_fields
+    if has_current_field_schema(root_col):
+        legacy_fields.repair(data)
+        return []
+    return legacy_fields.migrate(data)
+
+
+def upgrade_payload_data(payload: dict) -> list[str]:
+    """剪贴板 / 预设里存的 `{"data": ..., "field_schema": ...}`：没有版本号的是旧名，原地升级；
+    已是新版本号的只做 `legacy_fields.repair()`。"""
+    from . import legacy_fields
+    if payload.get("field_schema") == FIELD_SCHEMA_VERSION:
+        legacy_fields.repair(payload.get("data"))
+        return []
+    dropped = legacy_fields.migrate(payload.get("data"))
+    payload["field_schema"] = FIELD_SCHEMA_VERSION
+    return dropped
 
 
 # 已知"能读进来、改得动、但 vendor 写不回去"的构造，登记在 KNOWN_UPSTREAM_ISSUES.md。

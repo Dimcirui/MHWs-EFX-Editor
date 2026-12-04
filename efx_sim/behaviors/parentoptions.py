@@ -7,7 +7,7 @@ efx_sim/behaviors/parentoptions.py —— `ParentOptions`，只做"粒子跟不�
 
     RelationPos/RelationRot/RelationScl   Int3   发射器本身怎么跟随它绑定的父级（物体/骨骼）
     ParticleUseLocal                       bool   已经出生的粒子还要不要继续跟着发射器走
-    ConstInheritRate                       Range  跟踪比例（1=完全跟随，0=不跟）
+    ConstInheritRate          {center, spread}  跟踪比例（1=完全跟随，0=不跟）
     ConstFrame/ConstReleaseFrame/
     ConstInheritReleaseRate                       跟踪多少帧后开始释放 + 释放曲线的形状
 
@@ -90,8 +90,8 @@ class ParentOptions(Behavior):
         rate = f.sr("ConstInheritRate", default=(1.0, 0.0))[0] if f.has("ConstInheritRate") else 1.0
         em.user["_parentoptions_use_local"] = use_local
         em.user["_parentoptions_rate"] = rate
-        if use_local and (f.sr("ConstFrame") != (0.0, 0.0)
-                          or f.sr("ConstReleaseFrame") != (0.0, 0.0)
+        if use_local and (f.pair("ConstFrame") != (0.0, 0.0)
+                          or f.pair("ConstReleaseFrame") != (0.0, 0.0)
                           or f.f("ConstInheritReleaseRate") != 0.0):
             em.note("ParentOptions.ConstFrame/ConstReleaseFrame/ConstInheritReleaseRate"
                     "（跟踪多少帧后开始释放）未模拟，粒子会一直按 ConstInheritRate 跟踪到死亡")

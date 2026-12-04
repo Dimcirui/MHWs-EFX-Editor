@@ -21,7 +21,7 @@ blender_efx_re/es3d_overlay.py —— `EmitterShape3D` 生成区域的独立线�
 1. **签名比对**（选中了谁 + 各自的 `matrix_world`）在 `_draw()` 里做，所以拖动 Entry、改
    Transform3D 导致的位移都会自动跟上。
 2. **字段编辑标脏**：`model.py` 的字段 update 回调里，只要被改的 attribute 是 `EmitterShape3D`
-   就 `invalidate()`。⚠ **别在那儿列字段白名单**——`RangeX/Y/Z`、`ScaleHorizontal/Vertical`、
+   就 `invalidate()`。⚠ **别在那儿列字段白名单**——`RangeX/Y/Z`、`BoxScaleX/Vertical`、
    `LocalRotation*`、`RotationOrder` 全都进线框，漏一个就是"改了参数框不动"。
 
 开关状态存模块级 dict、不存 .blend：真相源就是 draw handler 在不在，和 `sim_preview.py` 同一个

@@ -10,36 +10,28 @@ efx_sim/shapes.py —— 字段值的读取层（`Range` / `RangeI` / `Int2` / `
 `值 + 抖动` 是两个独立字段；MHWs 的字段是 C# 类字段的直译，`(静态值, 随机量)` 打包在一个
 `via.Range` 里，形状不一样，读法也不一样。
 
-打包形状与语义（依据见 `blender_efx_re/model.py` 的同名谓词，那是全语料定下来的）
--------------------------------------------------------------------------------
-⚠ **主值是哪个键，取决于结构体类型，不是固定的 `s`。** `Range`(float) 的 C# 声明顺序是
-`{s, r}`，`RangeI`(int) 是 `{r, s}` —— 两者二进制布局真的相反（vendor
-`RszValueType.cs:226` / `:264`，实测 dump 出来的 JSON 键序也确实相反）。全语料证据表明
-**二进制首字段恒为"主值"**（静态值 / min），第二个是"副值"（随机量 / max）：
+成对数值的形状与语义
+--------------------
+0.4 起 EFX 结构按 REasy / re4.exe 读码给成对数值起了语义化的键名，形状本身就说明怎么取值
+（`PAIR_SHAPES`）。**第一个键恒为文件里的第一个数，也是主值。**
 
-- `Spawn.LoopNum`（RangeI）：`s != 0` 只占 1.4%，高频对是 `(r=1,s=0)` 55%、`(r=2,s=0)`、
-  `(r=3,s=0)`……主值显然在 `r` 上。若按 `s` 当主值，98.6% 的发射器都是"循环 0 次"。
-- `Velocity3D.SpeedCoef`（Range）：高频对是 `(s=1,r=0)`、`(s=0.99,r=0)`、`(s=0.98,r=0)`……
-  主值显然在 `s` 上。
+| JSON 形状                   | 语义                                   |
+|-----------------------------|----------------------------------------|
+| `{center, spread}`          | center ± spread（对称随机）            |
+| `{min, max}`                | [min, max] 均匀（两端都含）            |
+| `{min, maxExclusive}`       | [min, maxExclusive) 取整数             |
+| `{min, extra}`              | min + [0, extra]（单侧随机）           |
+| `{inner, outer}`            | 发射形状的内 / 外边界                  |
+| `{start, span}`             | start + t·span                         |
+| `{width, length}`           | 条带锚点                               |
+| `{s, r}`                    | 语义还没核对的 via.Range / RangeI      |
+| `{X,Y,Z}` 或小写            | 三维向量，`vec3()`                     |
 
-所以 `_primary_secondary()` 按值类型（int=RangeI / float=Range）选主键。**禁止按下标 /
-`values()` 顺序取，也不要写死 `s` 是主值。**
+还是 `{s, r}` 的字段默认按 (静态值, 随机量) 读；下面几张名单只覆盖这些未定型字段里本仓靠
+语料判出 min/max 的那几个。已经有类型的字段不再进名单。
 
-副值是"随机量"还是"max"是**逐字段**的（不是逐类型）：
-
-| JSON 形状        | 语义                              | 判定                              |
-|------------------|-----------------------------------|-----------------------------------|
-| `{"s":…,"r":…}`  | **(静态值, 随机量)**              | 默认                              |
-| `{"s":…,"r":…}`  | (min, max)                        | `PAIR_MIN_MAX_FIELDS`             |
-| `{"s":…,"r":…}`  | s=配套计数, r=实际随机上限索引     | `SR_INDEX_FIELDS`（SequenceNo）   |
-| `{"s":…,"r":…}`  | min/max，**且 s/r 顺序逐字段不同** | `SR_MIN_MAX_FIELDS`               |
-| `{"x":…,"y":…}`  | **min/max**                       | `MIN_MAX_INT2_FIELDS`             |
-| `{"x":…,"y":…}`  | 普通二元组                        | 其余                              |
-| `{"X":…,"Y":…,"Z":…}` 或小写 | 三维向量               | `vec3()`                          |
-
-⚠ 下面三张名单是 `blender_efx_re/model.py` 里同名常量的**镜像**——核心层不能 import 那个
-文件（它要 import bpy）。`tests/test_sim_core.py` 有一条测试解析 `model.py` 断言两边一致；
-将来往 `model.py` 的例外表里加字段而这边没跟上，那条测试会红。
+⚠ 名单是 `blender_efx_re/model.py` 里同名常量的**镜像**——核心层不能 import 那个文件（它要
+import bpy）。`tests/test_sim_core.py` 有一条测试解析 `model.py` 断言两边一致。
 
 约束：纯 Python，**禁 import bpy**；零第三方依赖。
 """
@@ -49,97 +41,71 @@ from .state import Vec3
 
 # -- 名单镜像（源头：blender_efx_re/model.py，由单测钉住一致性）--------------
 
-#: `{s,r}` 但 s/r 不是静态/随机，是"配套计数(s) / 实际生效的随机上限索引(r)"。
-SR_INDEX_FIELDS = frozenset({"SequenceNo"})
+#: 成对数值的键 -> 语义，按顺序匹配（键集合两两不同）。
+PAIR_SHAPES = (
+    (("center", "spread"), "center_spread"),
+    (("min", "max"), "min_max"),
+    (("min", "maxExclusive"), "min_max_exclusive"),
+    (("min", "extra"), "min_extra"),
+    (("inner", "outer"), "inner_outer"),
+    (("start", "span"), "start_span"),
+    (("width", "length"), "anchor"),
+    (("s", "r"), "range"),
+)
 
-#: `{s,r}` 但实测是 min/max 范围。⚠ 两个字段的 s/r 顺序**相反**：
-#: `PatternNo` / `PartsStartNo` 是 s=Max / r=Min，`PlaySpeed` 是 s=Min / r=Max。
-#: （名单按字段名，不按类型——`PartsStartNo` 在 TypeMesh 和 TypeGpuMesh 里语义相同。）
-SR_MIN_MAX_FIELDS = frozenset({"PatternNo", "PlaySpeed", "PartsStartNo"})
+#: 仍是 `{s,r}` 的字段里 s/r 是"索引 / 计数"的那些。`SequenceNo` 已定型为
+#: `{min, maxExclusive}`，名单为空，保留接口。
+SR_INDEX_FIELDS = frozenset()
 
-#: `SR_MIN_MAX_FIELDS` 里**上界取不到**（`[Min, Max)`）的那些，判据见 model.py 同名常量。
-#: 只对整数字段有意义（浮点区间的开闭是零测度）。
-HALF_OPEN_MAX_FIELDS = frozenset({"PatternNo", "PartsStartNo"})
+#: 仍是 `{s,r}`、实测是 min/max 的字段（按字段名；`TypeGpuMesh` 上这两个还没定型）。
+SR_MIN_MAX_FIELDS = frozenset({"PlaySpeed", "PartsStartNo"})
 
-#: `Int2{x,y}` 是 min/max 的那几个字段（其余 `{x,y}` 是普通二元组）。
+#: `SR_MIN_MAX_FIELDS` 里上界取不到（`[min, max)`）的那些。
+HALF_OPEN_MAX_FIELDS = frozenset({"PartsStartNo"})
+
+#: `Int2{x,y}` 是 min/max 的字段。新版这三个已是 `{min,max}`，名单只给旧数据兜底。
 MIN_MAX_INT2_FIELDS = frozenset({"SpawnNum", "IntervalFrame", "EmitterDelayFrame"})
 
-#: `{s,r}` 但语义是 **(min, max)** 而不是 (静态值, 随机量) 的字段，键是 `(类型短名, 字段名)`。
-#:
-#: 必须按 (类型, 字段) 而不是裸字段名——`VanishFrame` 在 `Life` 上是 `RangeI`、在
-#: `VanishArea3D` 上是 `Range`，裸名会误伤。
-#:
-#: 语料判据（`EfxBridge condstats`，91178 个 `Life` 实例）：四个字段**全部 100% 满足
-#: `r <= s`，`r > s` 出现 0 次**。而同为 `RangeI` 的 `Spawn.LoopNum` 有 74.7% 是 `r > s`、
-#: `Velocity3D.GravityDelayFrame` 有 9.6%——所以这不是 `RangeI` 的通性，是 `Life` 独有。
-#: 非相等的取值对也长得像区间而不像"基值+浮动"：VanishFrame 的 `(30,40) (60,80) (80,100)
-#: (100,120)`、KeepFrame 的 `(150,200)`。
-#:
-#: ⚠ **同概念不等于同语义**：`RgbCommon.*AppearFrame/KeepFrame/VanishFrame` 全族实测是
-#: static/random（副值<主值 1 万~2 万例），`VanishArea3D.VanishFrame` 同理。这张表只收
-#: 逐个查过的，不按名字外推。完整依据见 `model.py` 同名常量。
+#: 仍是 `{s,r}`、语料判出是 (min, max) 的字段，键是 `(类型短名, 字段名)`。判据：副值 < 主值
+#: 0 例，且"副值 == 主值且主值 ≠ 0"占比高（static/random 下那等于"浮动幅度恰好等于基值"）。
+#: 括号里是那个占比。同一批判出的 Life 四个 Frame、EmitterShape3D.Range*、PtCollision、
+#: UVSequenceModifier 在新结构里已有类型，不再列。
 PAIR_MIN_MAX_FIELDS = frozenset({
-    ("Life", "AppearFrame"),
-    ("Life", "KeepFrame"),
-    ("Life", "VanishFrame"),
-    ("Life", "KeepHoldFrame"),
-    # --- `EmitterShape3D` 的三个逐轴区间。2026-09-13 全语料定的，判据是**外边界是 `q`
-    # 还是 `p+q`**（min+max vs MHWI 那种 min+offset），不是 static/random：
-    #   `q < p` 0/62492，而主值非零的有 36590/20748/36840 例（58.6%/33.2%/59.0%）——
-    #   min+offset 下 `q` 是**厚度**，半径 1.0 厚 0.1 的薄壳就该写成 `(1.0, 0.1)` 即 `q < p`，
-    #   这种组合一次都没出现，等于说"从来没人做过半径大于厚度的壳"，讲不通。
-    #   反过来看"厚度"：读作 min+max 时 `q-p == 0`（粒子正好落在壳面上）占 69.2%/33.3%/60.0%，
-    #   是最常见的写法；读作 min+offset 时 `q == 0` 占 0.0%/11.1%/0.0%——没人做过纯表面
-    #   发射器，每个都非得有个中位 0.5~1.0 的厚度，不成立。
-    #   另有 Y 轴的对称负数对 `(-0.1,0.1)×588` `(-0.5,0.5)×507` `(-1,1)×489`：min+max 读作
-    #   "以原点为中心上下对称"，min+offset 则要求作者恰好挑一个等于 |min| 的 offset，挑了 1584 次。
-    ("EmitterShape3D", "RangeX"),
-    ("EmitterShape3D", "RangeY"),
-
-    ("EmitterShape3D", "RangeZ"),
-    # --- 以下 13 个是 2026-09-13 用 `EfxBridge pairstats` + `tools/audit_range_fields.py`
-    # 全语料排查出来的（223 个二元字段扫了一遍），此前一直被当成 (静态值, 随机量) 读。
-    # 共同判据：**副值 < 主值 0 例**（min/max 的必要条件），且**"副值==主值且主值≠0"占比高**
-    # ——static/random 下那等于"浮动幅度恰好等于基值"，不可能成规模。括号里是那个占比。
-    #
-    # ⚠ **必须按 (类型, 字段) 键**，这批里真有撞名的：`AngularVelocity3D.Radius`（1796 例）
-    # 和 `PtVortexelPhysics.BounceRate`（2192 例）都是**确证的 static/random**，用裸字段名会
-    # 把它们一起误伤。
-    ("PtCollision", "Radius"),                       # 94.7%  (0.1,0.1)×869
-    ("PtCollision", "BounceNum"),                    # 81.4%  (2,2) (1,1) (3,3) (2,3)
-    ("PtCollision", "BounceRate"),                   # 70.0%  (0.1,0.1) (0.1,0.2)
     ("PlaneCollider", "BounceNum"),                  # 54.0%  (1,1) (1,2) (2,3)
     ("PlaneCollider", "BounceRate"),                 # 16.1%  (0.4,0.5) (0.5,0.8)
     ("PlaneCollider", "IdleTime"),                   # 12.6%  (10,10) (60,60) (500,500)
-    ("UVSequenceModifier", "PlaySpeedInit"),         # 83.4%  (1,1) (2,2) (1.5,1.5)
-    ("UVSequenceModifier", "PlaySpeedFinal"),        # 74.5%  (0.5,0.5) (0.3,0.3)
-    ("UVSequenceModifier", "PlaySpeedChangeTimeCoef"),  # 93.4%  (0.97,0.97) (0.98,0.98)
     ("EmitterHSV", "Range1"),                        # 77.5%  (100,100) (100,650)
     ("EmitterHSV", "Range3"),                        # 75.0%  (100,100) (240,650)
     ("TexelChannelOperator", "Keep"),                # 26.3%  (20,60) (100,100) (0,5)
     ("TexelChannelOperator", "Vanish"),              # 73.7%  (80,80) (20,20)
-    # --- `Attractor.ShapeRangeX/Y/Z`，2026-09-18 用户实机测试（依据见 model.py 同名常量）。
-    ("Attractor", "ShapeRangeX"),
-    ("Attractor", "ShapeRangeY"),
-    ("Attractor", "ShapeRangeZ"),
+    # 2026-09-18 用户实机测试：改这一对会让衰减区沿对应轴伸缩，按区间读。
+    ("Attractor", "AttractShapeSizeX"),
+    ("Attractor", "AttractShapeSizeY"),
+    ("Attractor", "AttractShapeSizeZ"),
 })
 
 _XYZ_UPPER = ("X", "Y", "Z")
 _XYZ_LOWER = ("x", "y", "z")
 
 
-def _primary_secondary(v):
-    """`{s,r}` -> `(主值, 副值)`。主键按结构体类型选：`RangeI`(int) 是 `r`，`Range`(float)
-    是 `s`（见模块说明）。
+def pair_shape(v):
+    """成对数值 dict -> `(主键, 副键, 语义)`；不是成对数值返回 `None`。"""
+    if not isinstance(v, dict):
+        return None
+    for keys, kind in PAIR_SHAPES:
+        if keys[0] in v and keys[1] in v:
+            return keys[0], keys[1], kind
+    if "x" in v and "y" in v and "z" not in v:
+        return "x", "y", "int2"
+    return None
 
-    类型判定：两个分量都是 `int` 就当 `RangeI`。走 Blender 那条路时类型来自
-    `EFXValueNode.data_type`（`INT` -> Python int、`FLOAT` -> Python float），是权威的；
-    走 JSON 那条路时靠 EfxBridge 把浮点写成 `1.0` 这种带小数点的形式来区分。
-    """
-    s, r = v["s"], v["r"]
-    is_ranged_int = (isinstance(s, int) and isinstance(r, int)
-                     and not isinstance(s, bool) and not isinstance(r, bool))
-    return (r, s) if is_ranged_int else (s, r)
+
+def _primary_secondary(v):
+    """成对数值 -> `(主值, 副值)`。主值恒为文件里的第一个数（`PAIR_SHAPES` 的第一个键）。"""
+    shape = pair_shape(v)
+    if shape is None:
+        raise KeyError("not a pair: %r" % (sorted(v) if isinstance(v, dict) else v,))
+    return v[shape[0]], v[shape[1]]
 
 
 class FieldShapeError(ValueError):
@@ -226,81 +192,71 @@ class FieldView(object):
             return default.copy()
         raise FieldShapeError("%s.%s 的键不是 XYZ/xyz: %r" % (self.type_name, key, sorted(v)))
 
-    # -- Range / RangeI ----------------------------------------------------
-    def sr(self, key, default=(0.0, 0.0)):
-        """`Range`/`RangeI` → `(static, random)`（**主值在前**，见 `_primary_secondary`）。
+    # -- 成对数值 ----------------------------------------------------------
+    def pair_kind(self, key):
+        """字段的成对语义（`PAIR_SHAPES` 的语义名，或 `"int2"`）；不是成对数值返回 `None`。"""
+        shape = pair_shape(self.raw.get(key))
+        return shape[2] if shape else None
 
-        字段在 `PAIR_MIN_MAX_FIELDS` / `SR_INDEX_FIELDS` / `SR_MIN_MAX_FIELDS` 里时**直接抛**
-        ——那几类的 `{s,r}` 不是静态/随机，走 `min_max_pair()` / `sr_index()` / `sr_min_max()`。
-        宁可炸也不静默按错误语义读。
-        """
-        if (self.type_name, key) in PAIR_MIN_MAX_FIELDS:
+    def pair(self, key, default=(0.0, 0.0)):
+        """任意成对数值 -> `(主值, 副值)`，不解释语义。用来判断"是不是默认值"这类事。"""
+        v = self.raw.get(key)
+        if pair_shape(v) is None:
+            return (float(default[0]), float(default[1]))
+        a, b = _primary_secondary(v)
+        return (float(a), float(b))
+
+    def sr(self, key, default=(0.0, 0.0)):
+        """(静态值, 随机量)：只接受 `{center, spread}` 和未定型的 `{s, r}`。其他语义直接抛，
+        免得按错误语义读。"""
+        kind = self.pair_kind(key)
+        if kind is None:
+            return (float(default[0]), float(default[1]))
+        if kind == "range":
+            if (self.type_name, key) in PAIR_MIN_MAX_FIELDS or key in SR_MIN_MAX_FIELDS:
+                raise FieldShapeError(
+                    "%s.%s 是 (min, max) 语义，不能按 static/random 读，用 min_max_pair()"
+                    % (self.type_name, key))
+        elif kind != "center_spread":
             raise FieldShapeError(
-                "%s.%s 是 (min, max) 语义（全语料 r<=s 恒成立），不能按 static/random 读，"
-                "用 min_max_pair()" % (self.type_name, key))
-        if key in SR_INDEX_FIELDS:
-            raise FieldShapeError(
-                "%s.%s 是索引语义（s=配套计数 / r=随机上限索引），不能按 static/random 读，"
-                "用 sr_index()" % (self.type_name, key))
-        if key in SR_MIN_MAX_FIELDS:
-            raise FieldShapeError(
-                "%s.%s 是 min/max 语义，不能按 static/random 读，用 sr_min_max()"
-                % (self.type_name, key))
-        return self._sr_raw(key, default)
+                "%s.%s 是 %s，不是 (静态值, 随机量)；用 pair() / min_max_pair() / roll()"
+                % (self.type_name, key, kind))
+        return self.pair(key, default)
 
     def min_max_pair(self, key, default=(0.0, 0.0)):
-        """`PAIR_MIN_MAX_FIELDS` 里的 `{s,r}` → `(min, max)`。主值即 min。"""
-        if (self.type_name, key) not in PAIR_MIN_MAX_FIELDS:
-            raise FieldShapeError(
-                "%s.%s 不在 PAIR_MIN_MAX_FIELDS 里，`{s,r}` 默认是 (静态值, 随机量)，用 sr()"
-                % (self.type_name, key))
-        return self._sr_raw(key, default)
-
-    def _sr_raw(self, key, default=(0.0, 0.0)):
-        v = self.raw.get(key)
-        if not isinstance(v, dict) or "s" not in v or "r" not in v:
+        """区间语义的成对数值 -> `(min, max)`。`{min, extra}` 换算成 `(min, min + extra)`，
+        `{min, maxExclusive}` 原样给 `(min, maxExclusive)`。"""
+        kind = self.pair_kind(key)
+        if kind is None:
             return (float(default[0]), float(default[1]))
-        primary, secondary = _primary_secondary(v)
-        return (float(primary), float(secondary))
-
-    def sr_index(self, key):
-        """`SequenceNo` 专用 → `(实际生效的随机上限索引, 配套计数)`。
-
-        `SequenceNo` 是 `RangeI`，主值在 `r`——而 `model.py` 记的正是"`r` 才是实际生效的
-        索引、`s` 疑似只是配套计数（全语料恒等于 `r+1`）"。和"主值 = 二进制首字段"自洽。
-        """
-        if key not in SR_INDEX_FIELDS:
-            raise FieldShapeError("%s.%s 不在 SR_INDEX_FIELDS 里" % (self.type_name, key))
-        return self._sr_raw(key)
+        a, b = self.pair(key, default)
+        if kind in ("min_max", "min_max_exclusive", "int2"):
+            return (a, b)
+        if kind == "min_extra":
+            return (a, a + b)
+        if kind == "range" and ((self.type_name, key) in PAIR_MIN_MAX_FIELDS
+                                or key in SR_MIN_MAX_FIELDS):
+            return (a, b)
+        raise FieldShapeError("%s.%s 是 %s，不是区间语义" % (self.type_name, key, kind))
 
     def roll_sr_min_max_int(self, key, rng):
-        """`SR_MIN_MAX_FIELDS` 里的整数区间 -> 抽一个整数值，**上界开闭由名单说了算**。
-
-        存在的意义就是不让"开闭"这件事散落到各个 behavior 里：`PatternNo` 的左闭右开原本是
-        `uvsequence.py` 里一句光秃秃的 `hi - 1`，`PartsStartNo` 是同样的约定却还没有消费者
-        ——下一个实现它的人拿 `sr_min_max()` 得到的是裸 `(min, max)`，几乎必然当闭区间用，
-        静默偏一位。约定写在名单里、取样只此一条路，才不会再漂。
-        """
-        lo, hi = self.sr_min_max(key)
+        """整数区间 -> 抽一个整数。`{min, maxExclusive}` 和 `HALF_OPEN_MAX_FIELDS` 上界不含。"""
+        lo, hi = self.min_max_pair(key)
         lo = int(lo)
         hi = int(hi)
-        if key in HALF_OPEN_MAX_FIELDS:
-            hi -= 1          # `[lo, hi)` -> 闭区间取样器要的 `[lo, hi-1]`
+        if self.pair_kind(key) == "min_max_exclusive" or key in HALF_OPEN_MAX_FIELDS:
+            hi -= 1
         if hi <= lo:
-            return lo        # 空区间 / 单值区间：退回下界，不抛
+            return lo
         return _rng.roll_uniform_int(lo, hi, rng)
 
-    def sr_min_max(self, key):
-        """`PatternNo` / `PlaySpeed` 专用 → `(min, max)`。
+    def sr_index(self, key):
+        """`SequenceNo`（`{min, maxExclusive}`）-> `(min, maxExclusive)`。"""
+        return self.min_max_pair(key)
 
-        **不需要逐字段翻转。** `model.py` 记的"`PatternNo` 是 s=Max/r=Min，`PlaySpeed` 是
-        s=Min/r=Max，两者顺序相反"——那其实就是 `PatternNo` 是 `RangeI`（主值在 `r`）、
-        `PlaySpeed` 是 `Range`（主值在 `s`）的表现，不是两套独立规则。**主值恒为 min。**
-        已知的三个例外字段（`SequenceNo`/`PatternNo`/`PlaySpeed`）全部符合这条统一规律。
-        """
-        if key not in SR_MIN_MAX_FIELDS:
-            raise FieldShapeError("%s.%s 不在 SR_MIN_MAX_FIELDS 里" % (self.type_name, key))
-        return self._sr_raw(key)
+    def sr_min_max(self, key):
+        """`PatternNo` / `PlaySpeed` 这类区间 -> `(min, max)`。"""
+        return self.min_max_pair(key)
 
     # -- Int2 --------------------------------------------------------------
     def xy(self, key, default=(0, 0)):
@@ -311,45 +267,57 @@ class FieldView(object):
         return (v["x"], v["y"])
 
     def min_max(self, key, default=(0, 0)):
-        """`Int2{x,y}` → `(min, max)`。只对 `MIN_MAX_INT2_FIELDS` 里的字段合法。
-
-        ⚠ **不保证 `min <= max`**：语料里 max < min 真实存在（面板为此有崩溃风险提示），
-        原样交出去，由调用方/`rng.roll_uniform_int` 处理，这里不静默交换。
-        """
+        """整数 min/max（`{min, max}`，旧数据是 `Int2{x,y}`）→ `(min, max)`，原样不交换。"""
+        v = self.raw.get(key)
+        if isinstance(v, dict) and "min" in v and "max" in v:
+            return (v["min"], v["max"])
         if key not in MIN_MAX_INT2_FIELDS:
             raise FieldShapeError(
-                "%s.%s 不在 MIN_MAX_INT2_FIELDS 里，`{x,y}` 不一定是 min/max，用 xy()"
-                % (self.type_name, key))
+                "%s.%s 不是 {min,max}，也不在 MIN_MAX_INT2_FIELDS 里" % (self.type_name, key))
         return self.xy(key, default)
 
-    # -- 抽取（把 Range 变成一个具体值）-------------------------------------
+    # -- 抽取（把成对数值变成一个具体值）------------------------------------
     def roll(self, key, rng, mode=_rng.DIST_SYMMETRIC, default=(0.0, 0.0)):
-        """`Range` → 抽一个浮点值。"""
+        """成对数值 → 抽一个浮点值，按形状选公式；只有未定型的 `{s,r}` 才看 `mode`。"""
+        kind = self.pair_kind(key)
+        if kind in ("min_max", "min_extra", "min_max_exclusive"):
+            lo, hi = self.min_max_pair(key, default)
+            return _rng.roll_uniform(lo, hi, rng)
         s, r = self.sr(key, default)
+        if kind == "center_spread":
+            mode = _rng.DIST_SYMMETRIC
         return _rng.roll_static_random(s, r, rng, mode)
 
     def roll_int(self, key, rng, mode=_rng.DIST_SYMMETRIC, default=(0, 0)):
-        """`RangeI` → 抽一个整数值。"""
+        """整数成对数值 → 抽一个整数。"""
+        kind = self.pair_kind(key)
+        if kind in ("min_max", "min_extra", "int2"):
+            lo, hi = self.min_max_pair(key, default)
+            return _rng.roll_uniform_int(int(lo), int(hi), rng)
+        if kind == "min_max_exclusive":
+            return self.roll_sr_min_max_int(key, rng)
         s, r = self.sr(key, default)
+        if kind == "center_spread":
+            mode = _rng.DIST_SYMMETRIC
         return _rng.roll_static_random_int(s, r, rng, mode)
 
     def roll_min_max_int(self, key, rng, default=(0, 0)):
-        """`Int2{x,y}` min/max → 抽一个整数值。"""
+        """整数 min/max → 抽一个整数值。"""
         lo, hi = self.min_max(key, default)
         return _rng.roll_uniform_int(lo, hi, rng)
 
     def roll_min_max_pair(self, key, rng, default=(0.0, 0.0)):
-        """`PAIR_MIN_MAX_FIELDS` 里的 `{s,r}` min/max → 抽一个浮点值。"""
+        """区间语义的成对数值 → 抽一个浮点值。"""
         lo, hi = self.min_max_pair(key, default)
         return _rng.roll_uniform(lo, hi, rng)
 
     def roll_min_max_pair_int(self, key, rng, default=(0, 0)):
-        """`PAIR_MIN_MAX_FIELDS` 里的 `{s,r}` min/max → 抽一个整数值（`Life` 的帧数用这个）。"""
+        """区间语义的成对数值 → 抽一个整数值（`Life` 的帧数用这个）。"""
         lo, hi = self.min_max_pair(key, default)
-        return _rng.roll_uniform_int(lo, hi, rng)
+        return _rng.roll_uniform_int(int(lo), int(hi), rng)
 
     def roll_vec3(self, key_x, key_y, key_z, rng, mode=_rng.DIST_SYMMETRIC):
-        """三个 `Range` 字段合成一个向量（`Velocity3D.DirectionVectorX/Y/Z` 那种）。"""
+        """三个成对字段合成一个向量（`Velocity3D.DirectionVectorX/Y/Z` 那种）。"""
         return Vec3(self.roll(key_x, rng, mode),
                     self.roll(key_y, rng, mode),
                     self.roll(key_z, rng, mode))

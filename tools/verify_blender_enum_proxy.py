@@ -87,7 +87,7 @@ def main() -> int:
     obj = bpy.data.objects.new("probe", None)
     bpy.context.scene.collection.objects.link(obj)
     node = obj.efx_fields.add()
-    node.key = "translationX"
+    node.key = "LocalPositionX"
     node.data_type = "INT"
 
     # vendor `ExpressionAssignType` 的成员表（`EfxCommon.cs`）——`ForceWord = -1` 是关键
@@ -128,8 +128,8 @@ def main() -> int:
     print("\n=== ForceWord 已从下拉里剔除（全语料 0 次，且它不是游戏语义）")
     from blender_efx_re import attribute_types
     members = attribute_types.enum_members(
-        "ReeLib.Efx.Structs.Transforms.EFXAttributeTransform3DExpression", "translationX")
-    _check(members is not None, "Transform3DExpression.translationX 认得出是枚举字段")
+        "ReeLib.Efx.Structs.Transforms.EFXAttributeTransform3DExpression", "LocalPositionX")
+    _check(members is not None, "Transform3DExpression.LocalPositionX 认得出是枚举字段")
     if members:
         names = [m[1] for m in members]
         values = [m[0] for m in members]

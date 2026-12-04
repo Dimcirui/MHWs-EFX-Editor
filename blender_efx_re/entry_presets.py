@@ -124,9 +124,11 @@ class EFX_RE_OT_entry_preset_save(Operator):
                 and io_tree.dict_has_expressions(data)):
             self.report({"ERROR"}, io_tree.EXPR_NOTATION_STALE_MESSAGE)
             return {"CANCELLED"}
+        io_tree.upgrade_exported_data(io_tree.find_root(context.object), data)
         presets = [p for p in load_presets() if p.get("name") != name]
         presets.append({"name": name, "data": data,
-                        "expr_notation": io_tree.EXPR_NOTATION_VERSION})
+                        "expr_notation": io_tree.EXPR_NOTATION_VERSION,
+                        "field_schema": io_tree.FIELD_SCHEMA_VERSION})
         _write_presets(presets)
         self.report({"INFO"}, f"已把 Entry 另存为预设 '{name}'")
         return {"FINISHED"}
@@ -164,6 +166,14 @@ class EFX_RE_OT_entry_preset_new(Operator):
             return {"CANCELLED"}
 
         root_col = io_tree.resolve_root(context)
+        if not io_tree.has_current_field_schema(root_col):
+            self.report({"ERROR"}, io_tree.FIELD_SCHEMA_STALE_MESSAGE)
+            return {"CANCELLED"}
+        # 旧版插件存的预设是旧字段名：升级（或修好）后连同版本号写回预设文件，下次不用再升级。
+        before = json.dumps(preset, sort_keys=True)
+        io_tree.upgrade_payload_data(preset)
+        if json.dumps(preset, sort_keys=True) != before:
+            _write_presets(load_presets())
         entries_collection, _ = io_tree.root_collections(root_col)
         siblings = io_tree.root_entries(root_col)
         new_index = io_tree.next_sibling_index(siblings)

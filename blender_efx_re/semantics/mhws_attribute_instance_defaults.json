@@ -13,47 +13,45 @@
       "randomSeedTable7": -1,
       "tableSelectionGroup": -1
     },
-    "FixRandomGeneratorExpression": {
-      "unknownData": "AAAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAAAAAA=="
-    },
+    "FixRandomGeneratorExpression": {},
     "EffectShader": {
-      "unknShaderCRCHash0": 2922616865,
-      "unknShaderCRCHash1": 4294967044,
-      "unknShaderCRCHash2": 2524694182,
-      "unknShaderCRCHash3": 386597617,
-      "unknShaderCRCHash4": 0,
-      "unknShaderCRCHash5": 0,
-      "unkn3": {
-        "value": 0
+      "ShaderNameHash": 2214568040,
+      "GroupIds": {
+        "b1": 19,
+        "b2": 255,
+        "b3": 255,
+        "b4": 255
       },
-      "unknShaderCRCHash6": 0,
-      "unknShaderCRCHash7": 0,
-      "unknShaderCRCHash8": 0,
-      "unknShaderCRCHash9": 2798728193,
-      "unknShaderCRCHash10": 991434273,
-      "unknShaderCRCHash11": 0,
-      "unkn10": {
-        "value": 0
-      },
-      "unknShaderCRCHash12": 0,
-      "unknShaderCRCHash13": 0,
-      "unknShaderCRCHash14": 0,
-      "unknShaderCRCHash15": 0,
-      "unknShaderCRCHash16": 1136360014,
-      "unknShaderCRCHash17": 3908490516,
-      "unkn18": {
-        "value": 0
-      },
-      "unknShaderCRCHash18": 0,
-      "unknShaderCRCHash19": 0,
-      "unknShaderCRCHash20": 0,
-      "unknShaderCRCHash21": 0,
-      "unkn20": {
-        "b1": 0,
-        "b2": 0,
-        "b3": 0,
-        "b4": 0
-      },
+      "DefaultHashes": [
+        4279791121,
+        657781221,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "StereoHashes": [
+        2088069307,
+        2731904806,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "StereoFsrHashes": [
+        1793799223,
+        3663620293,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
       "shaderPath": ""
     },
     "Transform2D": {
@@ -87,78 +85,118 @@
       "prag_unkn": 0
     },
     "Transform3DModifierDelayFrame": {
-      "frameDelay": 30,
-      "unkn1": 0
+      "DelayFrameS": 30,
+      "DelayFrameR": 0
     },
     "Transform3DModifier": {
-      "unkn0": 128,
-      "unkn1": 0.0,
-      "unkn2": 0.0,
-      "unkn3": 0.0,
-      "unkn4": 0.0,
-      "unkn5": 0.0,
-      "unkn6": 0.0,
-      "unkn7": 0.0,
-      "unkn8": 0.0,
-      "unkn9": 0.0,
-      "unkn10": 0.0,
-      "unkn11": 0.0,
-      "unkn12": 0.0,
-      "unkn13": 0.0,
-      "unkn14": 0.0,
-      "unkn15": 0.0,
-      "unkn16": 0.0,
-      "unkn17": 0.0,
-      "unkn18": 0.0,
-      "unkn19": 0.0,
-      "unkn20": 0.0,
-      "unkn21": 0.0,
-      "unkn22": {
-        "value": 0
+      "Flags": 131,
+      "TranslateX": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "unkn23": 0.0,
-      "unkn24": 0.0,
-      "unkn25": 0.0,
-      "unkn26": {
-        "value": 0
+      "TranslateY": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "unkn27": 0.0,
-      "unkn28": 0.0,
-      "unkn29": 0.0,
-      "unkn30": 0.0,
-      "unkn31": 0.0,
-      "unkn32": 0.0,
-      "unkn33": 0.0,
-      "unkn34": {
-        "value": 0
+      "TranslateZ": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "unkn35": 0.0,
-      "unkn36": 0.0,
-      "unkn37": 0.0,
-      "unkn38": 0.0,
-      "unkn39": 0.0,
-      "unkn40": 0.0,
-      "unkn41": 0.0,
-      "unkn42": 0.0,
-      "unkn43": 0.0,
-      "unkn44": 0.0,
-      "unkn45": 0.0,
-      "unkn46": {
-        "value": 0
+      "RotateX": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "unkn47": 0.0,
-      "unkn48": {
-        "value": 0
+      "RotateY": {
+        "center": 0.0,
+        "spread": 3.1415927
       },
-      "unkn49": 0.0,
-      "unkn50": {
-        "value": 0
+      "RotateZ": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "unkn51": 0.0,
-      "unkn52": 0.0,
-      "unkn53": 0.0,
-      "unkn54": {
-        "value": 0
+      "ScaleX": {
+        "center": 0.0,
+        "spread": 0.0
+      },
+      "ScaleY": {
+        "center": 0.0,
+        "spread": 0.0
+      },
+      "ScaleZ": {
+        "center": 0.0,
+        "spread": 0.0
+      },
+      "TranslateXAdd": {
+        "center": 0.0,
+        "spread": 0.0
+      },
+      "TranslateXAddCoef": {
+        "center": 1.0,
+        "spread": 0.0
+      },
+      "TranslateYAdd": {
+        "center": 0.15,
+        "spread": 0.0
+      },
+      "TranslateYAddCoef": {
+        "center": 0.98,
+        "spread": 0.0
+      },
+      "TranslateZAdd": {
+        "center": 0.0,
+        "spread": 0.0
+      },
+      "TranslateZAddCoef": {
+        "center": 1.0,
+        "spread": 0.0
+      },
+      "RotateXAdd": {
+        "center": 0.0,
+        "spread": 0.0
+      },
+      "RotateXAddCoef": {
+        "center": 1.0,
+        "spread": 0.0
+      },
+      "RotateYAdd": {
+        "center": 0.17453294,
+        "spread": 0.03490659
+      },
+      "RotateYAddCoef": {
+        "center": 1.0,
+        "spread": 0.0
+      },
+      "RotateZAdd": {
+        "center": 0.0,
+        "spread": 0.0
+      },
+      "RotateZAddCoef": {
+        "center": 1.0,
+        "spread": 0.0
+      },
+      "ScaleXAdd": {
+        "center": 0.0,
+        "spread": 0.0
+      },
+      "ScaleXAddCoef": {
+        "center": 0.0,
+        "spread": 0.0
+      },
+      "ScaleYAdd": {
+        "center": 0.0,
+        "spread": 0.0
+      },
+      "ScaleYAddCoef": {
+        "center": 0.0,
+        "spread": 0.0
+      },
+      "ScaleZAdd": {
+        "center": 0.0,
+        "spread": 0.0
+      },
+      "ScaleZAddCoef": {
+        "center": 0.0,
+        "spread": 0.0
       }
     },
     "Transform3DClip": {
@@ -335,8 +373,7 @@
             "frameTime": 182.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       },
       "ClipBits": {
         "bitCount": 9,
@@ -529,8 +566,7 @@
             "frameTime": 182.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       }
     },
     "Transform3DExpression": {
@@ -651,15 +687,15 @@
           7
         ]
       },
-      "translationX": 2,
-      "translationY": 2,
-      "translationZ": 2,
-      "rotationX": 2,
-      "rotationY": 2,
-      "rotationZ": 2,
-      "scaleX": 2,
-      "scaleY": 2,
-      "scaleZ": 2,
+      "LocalPositionX": 2,
+      "LocalPositionY": 2,
+      "LocalPositionZ": 2,
+      "LocalRotationX": 2,
+      "LocalRotationY": 2,
+      "LocalRotationZ": 2,
+      "LocalScaleX": 2,
+      "LocalScaleY": 2,
+      "LocalScaleZ": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -764,16 +800,16 @@
       "ParticleUseLocal_re7": 0,
       "ParticleUseLocal": 0,
       "ConstInheritRate": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "ConstFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "ConstReleaseFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "ConstInheritReleaseRate": 0.0,
       "PragUkn1": 0,
@@ -965,14 +1001,14 @@
           5
         ]
       },
-      "unkn1_1": 2,
-      "unkn1_2": 2,
-      "unkn1_3": 2,
-      "unkn1_4": 2,
-      "unkn1_5": 4,
-      "unkn1_6": 4,
-      "unkn1_7": 2,
-      "unkn1_8": 4,
+      "ConstInheriteRate": 2,
+      "ConstInheriteRateRange": 2,
+      "MinConstFrame": 2,
+      "MaxConstFrame": 2,
+      "MinConstReleaseFrame": 4,
+      "MaxConstReleaseFrame": 4,
+      "ConstInheriteReleaseRate": 2,
+      "JointName": 4,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -1146,30 +1182,29 @@
       "MaxParticles": 1,
       "ParticleInterval": 1,
       "SpawnNum": {
-        "x": 1,
-        "y": 1
+        "min": 1,
+        "max": 1
       },
       "IntervalFrame": {
-        "x": 0,
-        "y": 0
+        "min": 0,
+        "max": 0
       },
       "LoopNumDmc5": {
-        "r": 0,
-        "s": 0
+        "s": 0,
+        "r": 0
       },
-      "UseSpawnFrameInt": 0,
       "UseSpawnFrame": false,
       "SpawnFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "LoopNum": {
-        "r": 1,
-        "s": 0
+        "min": 1,
+        "extra": 0
       },
       "EmitterDelayFrame": {
-        "x": 0,
-        "y": 0
+        "min": 0,
+        "max": 0
       },
       "RingBufferMode": false,
       "UseLoopNumRatio": false,
@@ -1177,23 +1212,18 @@
       "DistancePerSpawn": 1.0,
       "UseRevival": false,
       "RevivalNum": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "RevivalInterval": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
-      "re4_unkn0": 0,
-      "re4_unkn1": 0.0,
-      "re4_unkn2": 0,
-      "re4_unkn3": 0,
-      "re4_unkn4": 0,
       "TrySpawnAllParticles": false,
       "SpawnChanceFrame": 0,
       "InitializeFull": false,
       "OriginalMaxParticles": 1,
-      "mhws_unkn_toggle": 0
+      "IgnoreParentExternParameters": 0
     },
     "SpawnExpression": {
       "Expression": {
@@ -1355,13 +1385,13 @@
           2
         ]
       },
-      "spawnNum": 2,
-      "spawnNumRange": 2,
-      "intervalFrame": 2,
-      "intervalFrameRange": 2,
-      "emitterDelayFrame": 2,
-      "emitterDelayFrameRange": 2,
-      "speed": 4,
+      "SpawnNum": 2,
+      "SpawnNumRange": 2,
+      "IntervalFrame": 2,
+      "IntervalFrameRange": 2,
+      "EmitterDelayFrame": 2,
+      "EmitterDelayFrameRange": 2,
+      "LoopNumRatio": 4,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -1804,8 +1834,7 @@
             "frameTime": 60.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       },
       "ClipBits": {
         "bitCount": 4,
@@ -1837,7 +1866,7 @@
           3
         ]
       },
-      "unkn1": 0,
+      "UserData": 0,
       "clipData": {
         "IsParsed": true,
         "ParsedClip": {
@@ -2142,14 +2171,13 @@
             "frameTime": 60.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       }
     },
     "Layout": {
-      "flags1": 64,
-      "flags2": 0,
-      "Unkn3": 0,
+      "Flags": 64,
+      "ParticleLength": 0,
+      "RibbonControlPointMaxNum": 0,
       "layoutName": null,
       "layoutDataFloats": null
     },
@@ -2169,22 +2197,22 @@
       "EdgeBlendRange": 0.0,
       "AlphaRate": 0.0,
       "Rotation": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "SizeScalar": {
-        "s": 5.0,
-        "r": 0.0
+        "center": 5.0,
+        "spread": 0.0
       },
       "SizeX": {
-        "s": 256.0,
-        "r": 0.0
+        "center": 256.0,
+        "spread": 0.0
       },
       "SizeY": {
-        "s": 256.0,
-        "r": 0.0
+        "center": 256.0,
+        "spread": 0.0
       },
-      "Repeat": 0
+      "Flags2D": 0
     },
     "TypeBillboard3D": {
       "Flags": 0,
@@ -2196,26 +2224,26 @@
       },
       "ColorRate": 1.0,
       "Intensity": 0.0,
-      "AlphaRate": 0.0,
       "EdgeBlendRange": 0.0,
+      "AlphaRate": 0.0,
       "Rotation": {
-        "s": 0.0,
-        "r": 3.1415927
+        "center": 0.0,
+        "spread": 3.1415927
       },
       "SizeScalar": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "SizeX": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "SizeY": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "ShadowType": 0,
-      "unknDD2": 1.0,
+      "ShadowMultiplier": 1.0,
       "ParticleIgnoreScale": 0,
       "EnableGroupColor": false,
       "OcclusionByParticleShadow": false,
@@ -2345,19 +2373,19 @@
           6
         ]
       },
-      "color": 2,
-      "colorRange": 2,
-      "alpha": 2,
-      "alphaRate": 2,
-      "emissive": 2,
-      "unkn6": 2,
-      "size": 2,
-      "sizeRand": 2,
-      "unkn9": 2,
-      "unkn10": 2,
-      "unkn11": 2,
-      "unkn12": 2,
-      "unkn13": 2,
+      "Color": 2,
+      "ColorAlpha": 2,
+      "ColorRange": 2,
+      "ColorRangeAlpha": 2,
+      "ColorRate": 2,
+      "Intensity": 2,
+      "SizeScalar": 2,
+      "SizeScalarRange": 2,
+      "AlphaRate": 2,
+      "SizeX": 2,
+      "SizeXRange": 2,
+      "SizeY": 2,
+      "SizeYRange": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -2449,7 +2477,7 @@
     "TypeMesh": {
       "Flags": 2147488768,
       "Flags2": 8,
-      "WildsUknFloat": 1.0,
+      "ShadowMultiplier": 1.0,
       "Color": {
         "rgba": 4294967295
       },
@@ -2463,54 +2491,54 @@
       "EmissiveRate": 1.0,
       "MaxPartsNum": 1,
       "PartsStartNo": {
-        "r": 0,
-        "s": 1
+        "min": 0,
+        "maxExclusive": 1
       },
       "PlaySpeed": {
-        "s": 1.0,
-        "r": 1.0
+        "min": 1.0,
+        "max": 1.0
       },
       "PlaySpeedCoef": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "PlayType": 0,
       "PlayOrder": 0,
       "RotationOrder": 2,
       "RotationX": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "RotationY": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "RotationZ": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
-      "ScaleX": {
-        "s": 1.0,
-        "r": 0.0
+      "SizeX": {
+        "center": 1.0,
+        "spread": 0.0
       },
-      "ScaleY": {
-        "s": 1.0,
-        "r": 0.0
+      "SizeY": {
+        "center": 1.0,
+        "spread": 0.0
       },
-      "ScaleZ": {
-        "s": 1.0,
-        "r": 0.0
+      "SizeZ": {
+        "center": 1.0,
+        "spread": 0.0
       },
-      "ScaleMultiplier": {
-        "s": 1.0,
-        "r": 0.0
+      "SizeScalar": {
+        "center": 1.0,
+        "spread": 0.0
       },
       "FrontAxis": 2,
       "cbSize": 368,
-      "re4_unkn1": 1,
-      "dd2_unkn1": 1.0,
-      "texCount": 0,
-      "dd2_unkn2": 0,
+      "OrientDirectionUpVector": 1,
+      "DirectionSmoothness": 1.0,
+      "TextureNum": 0,
+      "BufferNum": 0,
       "MeshPath": "Art/Model/Item/it50/21/0001/it5021_0001_0.mesh",
       "MirrorMeshPath": "",
       "MaterialPath": "Art/Model/Item/it50/21/0001/it5021_0002_0.mdf2",
@@ -2531,11 +2559,10 @@
           }
         }
       ],
-      "texPathBlockLength": 0,
-      "texPaths": []
+      "texPathBlockLength": 0
     },
     "TypeRibbonFollow": {
-      "BlendFlags": 0,
+      "BlendTypeParamsFlags": 0,
       "Color": {
         "rgba": 4294967295
       },
@@ -2555,36 +2582,33 @@
         "s": 1.0,
         "r": 0.0
       },
-      "TextureRepeatNum": 1.1e-44,
-      "unkn14_re2": 0,
+      "ShapeDivision": 8,
+      "TexRepeatNum": 1.0,
       "ShadowMultiplier": 1.0,
-      "FadeSide": 1065353216,
-      "FollowFlags": 3212836864,
+      "FadeSide": -1.0,
+      "FlagsFollow": 1,
       "StretchDistance": {
-        "X": 1e-45,
-        "Y": 15.0
+        "s": 15.0,
+        "r": 0.0
       },
-      "Unkn": 0,
-      "ShapeDivision": 0,
       "SplineDivision": 0,
-      "unkn_re7": 0.0,
-      "unkn_re7_2": 0,
-      "HeadColor": {
+      "IntervalFrame": 0,
+      "ColorPlaceHead": {
         "rgba": 4294967295
       },
-      "ColorPlace1": {
+      "ColorPlacePlace1": {
         "rgba": 4294967295
       },
-      "ColorPlace2": {
+      "ColorPlacePlace2": {
         "rgba": 4294967295
       },
-      "ColorPlace1Ratio": 0.5,
-      "ColorPlace2Ratio": 1.0,
-      "HeadScale": 1.0,
-      "ScalePlace1": 1.0,
-      "ScalePlace2": 1.0,
-      "ScalePlace1Ratio": 0.5,
-      "ScalePlace2Ratio": 1.0,
+      "ColorPlacePlace1Ratio": 0.5,
+      "ColorPlacePlace2Ratio": 1.0,
+      "ScalePlaceHead": 1.0,
+      "ScalePlacePlace1": 1.0,
+      "ScalePlacePlace2": 1.0,
+      "ScalePlacePlace1Ratio": 0.5,
+      "ScalePlacePlace2Ratio": 1.0,
       "FadeByTwistMin": 1.0,
       "FadeByTwistMax": 1.0,
       "GhostStretch": {
@@ -2593,7 +2617,7 @@
       }
     },
     "TypeRibbonLength": {
-      "BlendFlags": 0,
+      "BlendTypeParamsFlags": 0,
       "Color": {
         "rgba": 4294967295
       },
@@ -2613,15 +2637,15 @@
         "s": 1.0,
         "r": 0.0
       },
-      "TextureRepeatNum": 3e-45,
+      "ShapeDivision": 2,
+      "TexRepeatNum": 1.0,
       "ShadowMultiplier": 1.0,
-      "FadeSide": 1.0,
-      "LengthFlags": 3212836864,
+      "FadeSide": -1.0,
+      "FlagsLength": 1025,
       "Length": {
-        "s": 1.436e-42,
-        "r": 1.0
+        "s": 1.0,
+        "r": 0.0
       },
-      "ShapeDivision": 0,
       "BasingPoint": {
         "s": 0.5,
         "r": 1.0
@@ -2642,205 +2666,239 @@
         "s": 0.0,
         "r": 0.0
       },
-      "HeadColor": {
+      "ColorPlaceHead": {
         "rgba": 4294967295
       },
-      "ColorPlace1": {
+      "ColorPlacePlace1": {
         "rgba": 4294967295
       },
-      "ColorPlace2": {
+      "ColorPlacePlace2": {
         "rgba": 4294967295
       },
-      "ColorPlace1Ratio": 0.5,
-      "ColorPlace2Ratio": 1.0,
-      "HeadScale": 1.0,
-      "ScalePlace1": 1.0,
-      "ScalePlace2": 1.0,
-      "ScalePlace1Ratio": 0.5,
-      "ScalePlace2Ratio": 1.0,
+      "ColorPlacePlace1Ratio": 0.5,
+      "ColorPlacePlace2Ratio": 1.0,
+      "ScalePlaceHead": 1.0,
+      "ScalePlacePlace1": 1.0,
+      "ScalePlacePlace2": 1.0,
+      "ScalePlacePlace1Ratio": 0.5,
+      "ScalePlacePlace2Ratio": 1.0,
       "GhostStretch": {
         "s": 1.0,
         "r": 0.0
       }
     },
     "TypeRibbonChain": {
-      "unkn1": 0,
-      "color1": {
+      "BlendTypeParamsFlags": 0,
+      "Color": {
         "rgba": 4289767302
       },
-      "color2": {
+      "ColorRange": {
         "rgba": 4294967295
       },
-      "unkn2_0": 1.0,
-      "unkn2_1": 0.0,
-      "unkn2_2": 0.0,
-      "unkn2_3": 0.0,
-      "re4_unkn1_1": 0,
-      "re4_unkn1_2": 0,
-      "re4_unkn1_3": 0,
-      "re4_unkn1_4": 0,
-      "unkn2_4": 1.0,
-      "unkn2_5": 0.0,
-      "unkn2_6": 1.0,
-      "unkn2_7": 0.0,
-      "mhws_unkn1": 20,
-      "unkn2_8": 1.0,
-      "rert_unkn1": 1.0,
-      "dd2_unkn0": -1.0,
-      "unkn2_9_1": {
-        "b1": 0,
-        "b2": 32,
-        "b3": 0,
-        "b4": 0
+      "ColorRate": 1.0,
+      "Intensity": 0.0,
+      "EdgeBlendRange": 0.0,
+      "AlphaRate": 0.0,
+      "Flags": 0,
+      "SizeScalar": {
+        "s": 1.0,
+        "r": 0.0
       },
-      "unkn2_10": 2.0,
-      "unkn2_11": 0.0,
-      "unkn2_12": 0.15,
-      "unkn2_13": 0.0,
-      "unkn2_14": 0.5,
-      "unkn2_15": 0.0,
-      "unkn2_16": 0.1,
-      "unkn2_17": 0.0,
-      "unkn2_18": 0,
-      "unkn2_19": 0.5,
-      "unkn2_20": 0.0,
-      "unkn2_21": 0.0,
-      "rert_unkn0": 0.0,
-      "sb_unkn1": 0.0,
-      "sb_unkn2": 0.0,
-      "unkn2_22": -1.0,
-      "unkn2_23": 0.0,
-      "re4_unkn2_hash": 3015425326,
-      "unkn2_24": 0.0,
-      "unkn2_25": 0.0,
-      "unkn2_26": 0.0,
-      "unkn2_27": 1.0,
-      "unkn2_28": 0.0,
-      "unkn2_29": 0.0,
-      "unkn2_30": 0.0,
-      "unkn2_31": 1.0,
-      "unkn2_32": 0.0,
-      "unkn2_33": {
+      "Width": {
+        "s": 1.0,
+        "r": 0.0
+      },
+      "ShapeDivision": 20,
+      "TexRepeatNum": 1.0,
+      "ShadowMultiplier": 1.0,
+      "FadeSide": -1.0,
+      "FlagsChain": 8192,
+      "Length": {
+        "s": 2.0,
+        "r": 0.0
+      },
+      "Acceleration": {
+        "s": 0.15,
+        "r": 0.0
+      },
+      "FrameInfluence": {
+        "s": 0.5,
+        "r": 0.0
+      },
+      "VertexInfluence": {
+        "s": 0.1,
+        "r": 0.0
+      },
+      "BasingPoint": {
+        "X": 0.5,
+        "Y": 0.0
+      },
+      "DirectionX": {
+        "s": 0.0,
+        "r": 0.0
+      },
+      "DirectionY": {
+        "s": -1.0,
+        "r": 0.0
+      },
+      "DirectionZ": {
+        "s": -8.742278e-08,
+        "r": 0.0
+      },
+      "BlendDirectionX": {
+        "s": 0.0,
+        "r": 0.0
+      },
+      "BlendDirectionY": {
+        "s": 1.0,
+        "r": 0.0
+      },
+      "BlendDirectionZ": {
+        "s": 0.0,
+        "r": 0.0
+      },
+      "AxisBlendRate": {
+        "s": 1.0,
+        "r": 0.0
+      },
+      "ColorPlaceHead": {
         "rgba": 4294967295
       },
-      "unkn2_34": {
+      "ColorPlacePlace1": {
         "rgba": 4294967295
       },
-      "unkn2_35": {
+      "ColorPlacePlace2": {
         "rgba": 4294967295
       },
-      "unkn2_36": 0.5,
-      "unkn2_37": 1.0,
-      "unkn2_38": 1.0,
-      "unkn2_39": 1.0,
-      "unkn2_40": 1.0,
-      "unkn2_41": 0.5,
-      "unkn2_42": 1.0,
-      "unkn2_43": 1.0,
-      "unkn2_44": 1.0,
-      "unkn2_45": 1.0,
-      "unkn2_46": 0.5,
-      "unkn2_47": 1.0,
-      "unkn2_48": 1.0,
-      "unkn2_49": 1.0,
-      "dd2_unkn1": 0.0,
-      "dd2_unkn2": 0.0,
-      "dd2_unkn3": 0.0,
-      "dd2_unkn4": 0.0,
-      "dd2_unkn5": 1.0,
-      "dd2_unkn6": 0.0,
-      "dd2_unkn7": -1.0,
-      "mhws_unkn2": 1.5707964
+      "ColorPlacePlace1Ratio": 0.5,
+      "ColorPlacePlace2Ratio": 1.0,
+      "ScalePlaceHead": 1.0,
+      "ScalePlacePlace1": 1.0,
+      "ScalePlacePlace2": 1.0,
+      "ScalePlacePlace1Ratio": 0.5,
+      "ScalePlacePlace2Ratio": 1.0,
+      "BlendPlaceHead": 1.0,
+      "BlendPlacePlace1": 1.0,
+      "BlendPlacePlace2": 1.0,
+      "BlendPlacePlace1Ratio": 0.5,
+      "BlendPlacePlace2Ratio": 1.0,
+      "FadeByTwistMin": 1.0,
+      "FadeByTwistMax": 1.0,
+      "WindBlendRate": {
+        "s": 0.0,
+        "r": 0.0
+      },
+      "WindBlendCurve": {
+        "s": 0.0,
+        "r": 0.0
+      },
+      "WindBlendScale": 1.0,
+      "MinWindSpeed": 0.0,
+      "MaxWindSpeed": -1.0,
+      "LimitAngle": 1.5707964
     },
     "TypeRibbonFixEnd": {
+      "BlendTypeParamsFlags": 0,
+      "Color": {
+        "rgba": 4294967295
+      },
+      "ColorRange": {
+        "rgba": 4294967295
+      },
+      "ColorRate": 1.0,
+      "Intensity": 0.0,
+      "EdgeBlendRange": 0.0,
+      "AlphaRate": 0.0,
       "Flags": 0,
-      "color0": {
+      "SizeScalar": {
+        "s": 0.5,
+        "r": 0.0
+      },
+      "Width": {
+        "s": 0.5,
+        "r": 0.19999999
+      },
+      "ShapeDivision": 5,
+      "TexRepeatNum": 1.0,
+      "ShadowMultiplier": 1.0,
+      "FadeSide": -1.0,
+      "FlagsFixEnd": 0,
+      "BasingPoint": {
+        "s": 0.5,
+        "r": 1.0
+      },
+      "ReleaseFrame": {
+        "s": 10,
+        "r": 20
+      },
+      "ReleaseInterpolation": 0.1,
+      "ColorPlaceHead": {
         "rgba": 4294967295
       },
-      "color1": {
+      "ColorPlacePlace1": {
         "rgba": 4294967295
       },
-      "unkn2_0": 1.0,
-      "unkn2_1": 0.0,
-      "unkn2_2": 0.0,
-      "unkn2_3": 0.0,
-      "re4_unkn0": 0,
-      "unkn2_4": 0.5,
-      "unkn2_5": 0.0,
-      "unkn2_6": 0.5,
-      "unkn2_7": 0.19999999,
-      "Flags2_Wilds": 5,
-      "unkn2_8": 1.0,
-      "sb_unkn0": 1.0,
-      "dd2_unkn0": -1.0,
-      "unkn2_9": 0,
-      "unkn2_10": 0.5,
-      "unkn2_11": 1.0,
-      "unkn2_12": 10,
-      "unkn2_13": 20,
-      "Flags2": 0,
-      "unkn2_15": 0.1,
-      "unkn2_16": -1,
-      "unkn2_17": -1,
-      "unkn2_18": -1,
-      "unkn2_19": 0.5,
-      "unkn2_20": 1.0,
-      "unkn2_21": 1.0,
-      "unkn2_22": 1.0,
-      "unkn2_23": 1.0,
-      "unkn2_24": 0.5,
-      "unkn2_25": 1.0,
-      "unkn2_26": 1.0,
-      "unkn2_27": 1.0
+      "ColorPlacePlace2": {
+        "rgba": 4294967295
+      },
+      "ColorPlacePlace1Ratio": 0.5,
+      "ColorPlacePlace2Ratio": 1.0,
+      "ScalePlaceHead": 1.0,
+      "ScalePlacePlace1": 1.0,
+      "ScalePlacePlace2": 1.0,
+      "ScalePlacePlace1Ratio": 0.5,
+      "ScalePlacePlace2Ratio": 1.0,
+      "FadeByTwistMin": 1.0,
+      "FadeByTwistMax": 1.0
     },
     "TypeRibbonParticle": {
-      "ukn1": 0,
-      "color1": {
+      "BlendTypeParamsFlags": 0,
+      "Color": {
         "rgba": 4294967295
       },
-      "color2": {
+      "ColorRange": {
         "rgba": 4294967295
       },
-      "ukn5": 1.0,
-      "ukn6": 0,
-      "ukn7": 0,
-      "ukn8": 2.0,
-      "ukn9": 16385,
-      "ukn10": 1.0,
-      "ukn11": 0.0,
-      "ukn12": 3.0,
-      "ukn14": 0.0,
-      "ukn15": 6e-45,
-      "ukn16": 0.8,
-      "ukn17": 1.0,
-      "color3": 3212836864,
-      "color4": 0,
-      "color5": 12,
-      "ukn18": 1,
-      "ukn19": 0.0,
-      "ukn20": 0.0,
-      "ukn21": 0.0,
-      "ukn22": {
+      "ColorRate": 1.0,
+      "Intensity": 0.0,
+      "EdgeBlendRange": 0.0,
+      "AlphaRate": 2.0,
+      "Flags": 16385,
+      "SizeScalarS": 1.0,
+      "SizeScalarR": 0.0,
+      "WidthS": 3.0,
+      "WidthR": 0.0,
+      "ShapeDivision": 6e-45,
+      "TexRepeatNum": 0.8,
+      "ShadowMultiplier": 1.0,
+      "FadeSide": 3212836864,
+      "FlagsParticle": 0,
+      "SplineDivision": 12,
+      "IntervalFrame": 1,
+      "SegmentAppearFrame": 0.0,
+      "SegmentKeepFrame": 0.0,
+      "SegmentVanishFrame": 0.0,
+      "ColorPlaceHead": {
         "rgba": 4294967295
       },
-      "ukn23": {
+      "ColorPlacePlace1": {
         "rgba": 4294967295
       },
-      "ukn24": {
+      "ColorPlacePlace2": {
         "rgba": 4294967295
       },
-      "ukn25": 0.5,
-      "ukn26": 1.0,
-      "ukn27": 1.0,
-      "ukn28": 1.0,
-      "ukn29": 1.0,
-      "ukn30": 0.5,
-      "ukn31": 1.0,
-      "ukn32": 0.95,
-      "ukn33": 1.0
+      "ColorPlacePlace1Ratio": 0.5,
+      "ColorPlacePlace2Ratio": 1.0,
+      "ScalePlaceHead": 1.0,
+      "ScalePlacePlace1": 1.0,
+      "ScalePlacePlace2": 1.0,
+      "ScalePlacePlace1Ratio": 0.5,
+      "ScalePlacePlace2Ratio": 1.0,
+      "FadeByTwistMin": 0.95,
+      "FadeByTwistMax": 1.0
     },
     "TypeRibbonFollowMaterial": {
-      "BlendFlags": 16,
+      "RibbonBlendTypeParamsFlags": 16,
       "Color": {
         "rgba": 3859088389
       },
@@ -2851,7 +2909,7 @@
       "Intensity": 0.0,
       "EdgeBlendRange": 0.0,
       "AlphaRate": 0.0,
-      "Flags": 16386,
+      "RibbonFlags": 16386,
       "SizeScalar": {
         "s": 1.5,
         "r": 0.0
@@ -2860,38 +2918,38 @@
         "s": 0.8,
         "r": 0.100000024
       },
-      "TextureRepeatNum": 1.4e-44,
-      "ShadowMultiplier": 0.5,
-      "FadeSide": 1.0,
-      "FollowFlags": 3212836864,
+      "ShapeDivision": 1.4e-44,
+      "TexRepeatNum": 0.5,
+      "ShadowMultiplier": 1.0,
+      "FadeSide": 3212836864,
       "StretchDistance": {
         "X": 2.4e-44,
         "Y": 15.0
       },
-      "ShapeDivision": 0,
+      "StretchDistanceR": 0,
       "SplineDivision": 6,
-      "Unkn1": 0,
-      "HeadColor": {
+      "IntervalFrame": 0,
+      "RibbonColorPlaceHead": {
         "rgba": 12889776
       },
-      "ColorPlace1": {
+      "RibbonColorPlacePlace1": {
         "rgba": 4294967295
       },
-      "ColorPlace2": {
+      "RibbonColorPlacePlace2": {
         "rgba": 4294967295
       },
-      "ColorPlace1Ratio": 0.05,
-      "ColorPlace2Ratio": 1.0,
-      "HeadScale": 2.5,
-      "ScalePlace1": 1.0,
-      "ScalePlace2": 1.0,
-      "ScalePlace1Ratio": 0.5,
-      "ScalePlace2Ratio": 1.0,
-      "Unkn2": 0.9233717,
-      "Unkn3": 0.9770115,
-      "Unkn4": 1.0,
-      "FadeByTwistMin": 0.0,
-      "FadeByTwistFlags": 19,
+      "RibbonColorPlacePlace1Ratio": 0.05,
+      "RibbonColorPlacePlace2Ratio": 1.0,
+      "RibbonScalePlaceHead": 2.5,
+      "RibbonScalePlacePlace1": 1.0,
+      "RibbonScalePlacePlace2": 1.0,
+      "RibbonScalePlacePlace1Ratio": 0.5,
+      "RibbonScalePlacePlace2Ratio": 1.0,
+      "FadeByTwistMin": 0.9233717,
+      "FadeByTwistMax": 0.9770115,
+      "GhostStretchS": 1.0,
+      "GhostStretchR": 0.0,
+      "Flags": 19,
       "material": {
         "$type": "ReeLib.Efx.Structs.Common.EfxMaterialStructV2",
         "ukn1": 96,
@@ -2985,68 +3043,60 @@
       }
     },
     "TypeRibbonLengthMaterial": {
-      "Flags": 0,
-      "color1": {
+      "RibbonBlendTypeParamsFlags": 0,
+      "Color": {
         "rgba": 3017267159
       },
-      "color2": {
+      "ColorRange": {
         "rgba": 4294967295
       },
-      "unkn4": 1.0,
-      "unkn5": {
-        "value": 0
-      },
-      "unkn6": {
-        "value": 0
-      },
-      "unkn7": 0.0,
-      "unkn8": 0,
-      "unkn9": 1.5,
-      "unkn10": 0.0,
-      "unkn11": 1.0,
-      "unkn12": 0.0,
+      "ColorRate": 1.0,
+      "Intensity": 0.0,
+      "EdgeBlendRange": 0.0,
+      "AlphaRate": 0.0,
+      "RibbonFlags": 0,
+      "SizeScalarS": 1.5,
+      "SizeScalarR": 0.0,
+      "WidthS": 1.0,
+      "WidthR": 0.0,
       "dd2_unkn1": 0.0,
-      "Flags2_Wilds": 2,
-      "dd2_unkn2": 1.0,
-      "wilds_unkn1": 1.0,
-      "dd2_unkn3": -1.0,
-      "unkn13": 1025,
-      "unkn14": 1.0,
-      "unkn15": 0.0,
+      "ShapeDivision": 2,
+      "TexRepeatNum": 1.0,
+      "ShadowMultiplier": 1.0,
+      "FadeSide": -1.0,
+      "FlagsLength": 1025,
+      "LengthS": 1.0,
+      "LengthR": 0.0,
       "Flags2": 0,
-      "unkn17": 0.5,
-      "unkn18": 0.8,
-      "unkn19": 0.0,
-      "unkn20": {
-        "value": 0
-      },
-      "unkn21": 0.0,
-      "unkn22": 0.0,
-      "unkn23": 1.0,
-      "unkn24": 0.0,
-      "unkn25": 0.0,
-      "unkn26": 0.0,
-      "color3": {
+      "BasingPointS": 0.5,
+      "BasingPointR": 0.8,
+      "ReleaseFixEndS": 0.0,
+      "ReleaseFixEndR": 0.0,
+      "DirectionXS": 0.0,
+      "DirectionXR": 0.0,
+      "DirectionYS": 1.0,
+      "DirectionYR": 0.0,
+      "DirectionZS": 0.0,
+      "DirectionZR": 0.0,
+      "RibbonColorPlaceHead": {
         "rgba": 4294967295
       },
-      "color4": {
+      "RibbonColorPlacePlace1": {
         "rgba": 4294967295
       },
-      "color5": {
+      "RibbonColorPlacePlace2": {
         "rgba": 4294967295
       },
-      "unkn30": 0.5,
-      "unkn31": 1.0,
-      "unkn32": 1.0,
-      "unkn33": 1.0,
-      "unkn34": 1.0,
-      "unkn35": 0.5,
-      "unkn36": 1.0,
-      "unkn37": 1.0,
-      "unkn38": {
-        "value": 0
-      },
-      "unkn39": 0,
+      "RibbonColorPlacePlace1Ratio": 0.5,
+      "RibbonColorPlacePlace2Ratio": 1.0,
+      "RibbonScalePlaceHead": 1.0,
+      "RibbonScalePlacePlace1": 1.0,
+      "RibbonScalePlacePlace2": 1.0,
+      "RibbonScalePlacePlace1Ratio": 0.5,
+      "RibbonScalePlacePlace2Ratio": 1.0,
+      "GhostStretchS": 1.0,
+      "GhostStretchR": 0.0,
+      "Flags": 0,
       "material": {
         "$type": "ReeLib.Efx.Structs.Common.EfxMaterialStructV2",
         "ukn1": 96,
@@ -3059,58 +3109,56 @@
         "mdfPath": "Art/VFX/Mesh/Common/PrimitiveMaterial/solidexp/11_solidexp_liquid_00.mdf2",
         "mmtrPath": "MaterialShader/Variation/VFX_ParticleMaterial_SolidExp.mmtr",
         "propDataSize": 0,
-        "properties": [],
         "texBlockSize": 0,
-        "texPaths": [],
         "Version": 5571972
       }
     },
     "TypeRibbonParticleMaterial": {
-      "ukn1": 0,
-      "color1": {
+      "RibbonBlendTypeParamsFlags": 0,
+      "Color": {
         "rgba": 3005358626
       },
-      "color2": {
+      "ColorRange": {
         "rgba": 4289967027
       },
-      "ukn5": 1.0,
-      "ukn6": 0,
-      "ukn7": 0,
-      "ukn8": 0.0,
-      "ukn9": 0,
-      "ukn10": 1.0,
-      "ukn11": 0.05,
-      "ukn12": 0.3,
-      "ukn14": 0.099999994,
-      "ukn15": 2,
-      "ukn16": 1.0,
-      "ukn17": 1.0,
-      "ukn18": -1.0,
-      "ukn19": 10,
-      "ukn20": 1,
-      "ukn21": 2,
-      "ukn22": 0.0,
-      "ukn23": 0.0,
-      "ukn24": 0.0,
-      "color3": {
+      "ColorRate": 1.0,
+      "Intensity": 0.0,
+      "EdgeBlendRange": 0.0,
+      "AlphaRate": 0.0,
+      "RibbonFlags": 0,
+      "SizeScalarS": 1.0,
+      "SizeScalarR": 0.05,
+      "WidthS": 0.3,
+      "WidthR": 0.099999994,
+      "ShapeDivision": 2,
+      "TexRepeatNum": 1.0,
+      "ShadowMultiplier": 1.0,
+      "FadeSide": -1.0,
+      "FlagsParticle": 10,
+      "SplineDivision": 1,
+      "IntervalFrame": 2,
+      "SegmentAppearFrame": 0.0,
+      "SegmentKeepFrame": 0.0,
+      "SegmentVanishFrame": 0.0,
+      "RibbonColorPlaceHead": {
         "rgba": 855638016
       },
-      "color4": {
+      "RibbonColorPlacePlace1": {
         "rgba": 4278190080
       },
-      "color5": {
+      "RibbonColorPlacePlace2": {
         "rgba": 1291845632
       },
-      "ukn25": 0.5,
-      "ukn26": 1.0,
-      "ukn27": 1.0,
-      "ukn28": 2.0,
-      "ukn29": 1.0,
-      "ukn30": 0.47,
-      "ukn31": 1.0,
-      "ukn32": 0.95,
-      "ukn33": 1.0,
-      "ukn34": 0,
+      "RibbonColorPlacePlace1Ratio": 0.5,
+      "RibbonColorPlacePlace2Ratio": 1.0,
+      "RibbonScalePlaceHead": 1.0,
+      "RibbonScalePlacePlace1": 2.0,
+      "RibbonScalePlacePlace2": 1.0,
+      "RibbonScalePlacePlace1Ratio": 0.47,
+      "RibbonScalePlacePlace2Ratio": 1.0,
+      "FadeByTwistMin": 0.95,
+      "FadeByTwistMax": 1.0,
+      "Flags": 0,
       "material": {
         "$type": "ReeLib.Efx.Structs.Common.EfxMaterialStructV2",
         "ukn1": 96,
@@ -3334,22 +3382,22 @@
         ]
       },
       "color": 2,
-      "unkn2": 2,
-      "scale": 2,
-      "scaleRand": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "unkn7": 2,
-      "unkn8": 2,
-      "unkn9": 2,
-      "unkn10": 2,
-      "unkn11": 2,
-      "unkn12": 2,
-      "unkn13": 2,
-      "unkn14": 2,
-      "unkn15": 2,
-      "unkn16": 2,
-      "unkn17": 2,
+      "ColorAlpha": 2,
+      "ColorRange": 2,
+      "ColorRangeAlpha": 2,
+      "ColorRateEmissionRateContrastRateInnerIntensityMultiplyColorRate": 2,
+      "BackIntensityOuterIntensityMultiplyBlackRate": 2,
+      "SizeScalar": 2,
+      "SizeScalarRange": 2,
+      "AlphaRate": 2,
+      "Width": 2,
+      "WidthRange": 2,
+      "HeadColor": 2,
+      "HeadAlpha": 2,
+      "Place1Color": 2,
+      "Place1Alpha": 2,
+      "Place2Color": 2,
+      "Place2Alpha": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -3504,25 +3552,25 @@
           17
         ]
       },
-      "color": 2,
-      "alpha": 2,
-      "size1": 2,
-      "size2": 2,
-      "emissive": 2,
-      "unkn6": 2,
-      "size": 2,
-      "unkn8": 2,
-      "unkn9": 2,
-      "unkn10": 2,
-      "unkn11": 2,
-      "unkn12": 2,
-      "unkn13": 2,
-      "unkn14": 2,
-      "unkn15": 2,
-      "unkn16": 2,
-      "unkn17": 2,
-      "unkn18": 2,
-      "unkn19": 2,
+      "Color": 2,
+      "ColorAlpha": 2,
+      "ColorRange": 2,
+      "ColorRangeAlpha": 2,
+      "ColorRate": 2,
+      "Intensity": 2,
+      "SizeScalar": 2,
+      "SizeScalarRange": 2,
+      "AlphaRate": 2,
+      "Width": 2,
+      "WidthRange": 2,
+      "HeadColor": 2,
+      "HeadAlpha": 2,
+      "Place1Color": 2,
+      "Place1Alpha": 2,
+      "Place2Color": 2,
+      "Place2Alpha": 2,
+      "Length": 2,
+      "LengthRange": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -3629,23 +3677,23 @@
           1
         ]
       },
-      "unkn1": 2,
-      "unkn2": 2,
-      "unkn3": 2,
-      "unkn4": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "unkn7": 2,
-      "unkn8": 2,
-      "unkn9": 2,
-      "unkn10": 2,
-      "unkn11": 2,
-      "unkn12": 2,
-      "unkn13": 2,
-      "unkn14": 2,
-      "unkn15": 2,
-      "unkn16": 2,
-      "unkn17": 2,
+      "Color": 2,
+      "ColorAlpha": 2,
+      "ColorRange": 2,
+      "ColorRangeAlpha": 2,
+      "ColorRateEmissionRateContrastRateInnerIntensityMultiplyColorRate": 2,
+      "BackIntensityOuterIntensityMultiplyBlackRate": 2,
+      "SizeScalar": 2,
+      "SizeScalarRange": 2,
+      "AlphaRate": 2,
+      "Width": 2,
+      "WidthRange": 2,
+      "HeadColor": 2,
+      "HeadAlpha": 2,
+      "Place1Color": 2,
+      "Place1Alpha": 2,
+      "Place2Color": 2,
+      "Place2Alpha": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -3871,22 +3919,22 @@
         ]
       },
       "color": 2,
-      "alpha": 4,
-      "unkn3": 2,
-      "unkn4": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "unkn7": 2,
-      "unkn8": 2,
-      "unkn9": 2,
-      "unkn10": 2,
-      "unkn11": 2,
-      "color2": 2,
-      "unkn13": 2,
-      "color3": 2,
-      "unkn15": 2,
-      "unkn16": 2,
-      "unkn17": 2,
+      "ColorAlpha": 4,
+      "ColorRange": 2,
+      "ColorRangeAlpha": 2,
+      "ColorRateEmissionRateContrastRateInnerIntensityMultiplyColorRate": 2,
+      "BackIntensityOuterIntensityMultiplyBlackRate": 2,
+      "SizeScalar": 2,
+      "SizeScalarRange": 2,
+      "AlphaRate": 2,
+      "Width": 2,
+      "WidthRange": 2,
+      "HeadColor": 2,
+      "HeadAlpha": 2,
+      "Place1Color": 2,
+      "Place1Alpha": 2,
+      "Place2Color": 2,
+      "Place2Alpha": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -4166,22 +4214,22 @@
         ]
       },
       "color": 2,
-      "unkn2": 2,
-      "unkn3": 2,
-      "unkn4": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "unkn7": 2,
-      "unkn8": 2,
-      "unkn9": 2,
-      "unkn10": 2,
-      "unkn11": 2,
-      "unkn12": 2,
-      "unkn13": 2,
-      "unkn14": 2,
-      "unkn15": 2,
-      "unkn16": 2,
-      "unkn17": 2,
+      "ColorAlpha": 2,
+      "ColorRange": 2,
+      "ColorRangeAlpha": 2,
+      "ColorRateEmissionRateContrastRateInnerIntensityMultiplyColorRate": 2,
+      "BackIntensityOuterIntensityMultiplyBlackRate": 2,
+      "SizeScalar": 2,
+      "SizeScalarRange": 2,
+      "AlphaRate": 2,
+      "Width": 2,
+      "WidthRange": 2,
+      "HeadColor": 2,
+      "HeadAlpha": 2,
+      "Place1Color": 2,
+      "Place1Alpha": 2,
+      "Place2Color": 2,
+      "Place2Alpha": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -4313,7 +4361,7 @@
       }
     },
     "TypePolygon": {
-      "Flags": 0,
+      "BlendTypeParamsFlags": 0,
       "Color": {
         "rgba": 4294967295
       },
@@ -4324,31 +4372,31 @@
       "Intensity": 0.0,
       "EdgeBlendRange": 0.0,
       "AlphaRate": 0.0,
-      "Flags2": 0,
+      "Flags": 0,
       "RotationOrder": 2,
       "RotationX": {
-        "s": 1.5707964,
-        "r": 0.0
+        "center": 1.5707964,
+        "spread": 0.0
       },
       "RotationY": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "RotationZ": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "SizeScalar": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "Width": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "Height": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "Offset": {
         "s": 0.0,
@@ -4430,8 +4478,7 @@
             "frameTime": 65.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       },
       "ClipBits": {
         "bitCount": 9,
@@ -4447,7 +4494,7 @@
           8
         ]
       },
-      "unkn1": 0,
+      "UserData": 0,
       "clipData": {
         "IsParsed": true,
         "ParsedClip": {
@@ -4519,8 +4566,7 @@
             "frameTime": 65.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       }
     },
     "TypePolygonExpression": {
@@ -4697,25 +4743,25 @@
           1
         ]
       },
-      "color": 2,
-      "alpha": 2,
-      "emissive": 2,
-      "colorStrength": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "unkn7": 2,
-      "unkn8": 2,
-      "unkn9": 2,
-      "unkn10": 2,
-      "unkn11": 2,
-      "scale": 2,
-      "unkn13": 2,
-      "size": 2,
-      "unkn15": 2,
-      "unkn16": 2,
-      "unkn17": 2,
-      "unkn18": 2,
-      "unkn19": 2,
+      "Color": 2,
+      "ColorAlpha": 2,
+      "ColorRange": 2,
+      "ColorRangeAlpha": 2,
+      "ColorRate": 2,
+      "Intensity": 2,
+      "RotatetionX": 2,
+      "RotationXRange": 2,
+      "RotatetionY": 2,
+      "RotationYRange": 2,
+      "RotatetionZ": 2,
+      "RotationZRange": 2,
+      "SizeScalar": 2,
+      "SizeScalarRange": 2,
+      "Width": 2,
+      "WidthRange": 2,
+      "Height": 2,
+      "HeightRange": 2,
+      "AlphaRate": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -4948,7 +4994,7 @@
       }
     },
     "TypePolygonTrail": {
-      "Flags": 2,
+      "BlendTypeParamsFlags": 2,
       "Color": {
         "rgba": 4294967295
       },
@@ -4957,21 +5003,21 @@
       },
       "ColorRate": 1.0,
       "Intensity": 0.0,
-      "EdgeBlendRate": 0.0,
+      "EdgeBlendRange": 0.0,
       "AlphaRate": 0.0,
-      "re4_unkn": 32,
-      "sb_unkn0": 1.0,
+      "Flags": 32,
+      "ShadowMultiplier": 1.0,
       "Axis": 5,
       "Length": {
-        "s": 1.1,
-        "r": 0.0
+        "center": 1.1,
+        "spread": 0.0
       },
       "StretchDistance": 3.0,
       "NumTrailDivision": 2,
       "NumVerticalDivision": 1,
       "NumSplineDivision": 3,
       "IntervalFrame": 1,
-      "HeadColor": {
+      "Head": {
         "rgba": 4294967295
       },
       "Place1": {
@@ -4992,54 +5038,60 @@
         "rgba": 4294967295
       },
       "RotationOrder": 2,
-      "Rotation": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
+      "RotationX": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "RotationRandom": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
+      "RotationY": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "Size": {
-        "X": 1.0,
-        "Y": 0.0,
-        "Z": 1.0
+      "RotationZ": {
+        "center": 0.0,
+        "spread": 0.0
       },
-      "SizeRandom": {
-        "X": 0.0,
-        "Y": 1.0,
-        "Z": 0.0
+      "SizeX": {
+        "center": 1.0,
+        "spread": 0.0
       },
-      "unkn14": 1.0,
-      "unkn15": 0.0
+      "SizeY": {
+        "center": 1.0,
+        "spread": 0.0
+      },
+      "SizeZ": {
+        "center": 1.0,
+        "spread": 0.0
+      },
+      "SizeScalar": {
+        "s": 1.0,
+        "r": 0.0
+      }
     },
     "Velocity3D": {
       "Flags": 0,
       "DirectionVectorX": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "DirectionVectorY": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "DirectionVectorZ": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "Speed": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "SpeedCoef": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "SpeedDelayFrame": {
-        "r": 0,
-        "s": 0
+        "center": 0,
+        "spread": 0
       },
       "Offset": {
         "X": 0.0,
@@ -5053,29 +5105,29 @@
       },
       "VelocityType": 1,
       "GravityRate": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "GravityDelayFrame": {
-        "r": 0,
-        "s": 0
+        "center": 0,
+        "spread": 0
       },
       "InheritRate": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "InheritDistance": {
-        "s": 0.0,
-        "r": 1.0
+        "min": 0.0,
+        "max": 1.0
       },
       "Spread": {
-        "s": 0.0,
-        "r": 0.0
+        "min": 0.0,
+        "extra": 0.0
       }
     },
     "Velocity3DDelayFrame": {
-      "frameDelay": 20,
-      "unkn2": 0
+      "DelayFrameS": 20,
+      "DelayFrameR": 0
     },
     "Velocity3DExpression": {
       "Expression": {
@@ -5227,8 +5279,8 @@
           0
         ]
       },
-      "rert_unkn0": 0,
-      "rert_unkn1": 2,
+      "AxisType": 0,
+      "RotationOrder": 2,
       "range1": {
         "X": 0.0,
         "Y": 0.0
@@ -5261,25 +5313,25 @@
           0
         ]
       },
-      "speed": 2,
-      "speedRand": 2,
-      "unkn3": 2,
-      "unkn4": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "velocityX": 2,
-      "velocityXRandom": 2,
-      "velocityY": 2,
-      "velocityYRandom": 2,
-      "velocityZ": 2,
-      "velocityZRandom": 2,
-      "unkn13": 2,
-      "unkn14": 2,
-      "unkn15": 2,
-      "unkn16": 2,
-      "unkn17": 2,
-      "unkn18": 2,
-      "unkn19": 2,
+      "Speed": 2,
+      "SpeedRange": 2,
+      "SpeedCoef": 2,
+      "SpeedCoefRange": 2,
+      "Gravity": 2,
+      "GravityRange": 2,
+      "DirectionX": 2,
+      "DirectionXRange": 2,
+      "DirectionY": 2,
+      "DirectionYRange": 2,
+      "DirectionZ": 2,
+      "DirectionZRange": 2,
+      "OffsetX": 2,
+      "OffsetY": 2,
+      "OffsetZ": 2,
+      "SizeX": 2,
+      "SizeY": 2,
+      "SizeZ": 2,
+      "VelocityType": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -5411,38 +5463,38 @@
       }
     },
     "RotateAnimDelayFrame": {
-      "frameDelay": 30,
-      "unkn2": 0
+      "DelayFrameS": 30,
+      "DelayFrameR": 0
     },
     "RotateAnim": {
       "Flags": 1,
       "RotationAddX": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "RotationAddY": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "RotationAddZ": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "RotationCoefX": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "RotationCoefY": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "RotationCoefZ": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "RotationDelayFrame": {
-        "r": 0,
-        "s": 0
+        "s": 0,
+        "r": 0
       }
     },
     "RotateAnimExpression": {
@@ -5603,18 +5655,18 @@
           0
         ]
       },
-      "rotateSpeedX": 2,
-      "rotateSpeedXRand": 2,
-      "rotateSpeedY": 2,
-      "rotateSpeedYRand": 2,
-      "rotateSpeedZ": 2,
-      "rotateSpeedZRand": 2,
-      "ukn1_7": 2,
-      "ukn1_8": 2,
-      "ukn1_9": 2,
-      "ukn1_10": 2,
-      "ukn1_11": 2,
-      "ukn1_12": 2,
+      "RotationAddX": 2,
+      "RotationAddXRange": 2,
+      "RotationAddY": 2,
+      "RotationAddYRange": 2,
+      "RotationAddZ": 2,
+      "RotationAddZRange": 2,
+      "RotationCoefX": 2,
+      "RotationCoefXRange": 2,
+      "RotationCoefY": 2,
+      "RotationCoefYRange": 2,
+      "RotationCoefZ": 2,
+      "RotationCoefZRange": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -5746,56 +5798,56 @@
       }
     },
     "ScaleAnimDelayFrame": {
-      "frameDelay": 5,
-      "unkn2": 0
+      "DelayFrameS": 5,
+      "DelayFrameR": 0
     },
     "ScaleAnim": {
       "SizeScalarAdd": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "SizeScalarCoef": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "SizeXAdd": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "SizeXAddCoef": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "SizeYAdd": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "SizeYAddCoef": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "SizeZAdd": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "SizeZAddCoef": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "SizeDelayFrame": {
-        "r": 0,
-        "s": 0
+        "s": 0,
+        "r": 0
       }
     },
     "VanishArea3D": {
       "ParentBone": null,
       "Flags": 5,
-      "wilds_unkn0": {
+      "AreaPosition": {
         "X": 0.0,
         "Y": 0.0,
         "Z": 0.0
       },
-      "AreaPosition": {
+      "AreaOffset": {
         "X": 0.0,
         "Y": 0.0,
         "Z": 0.0
@@ -5818,20 +5870,20 @@
     },
     "Life": {
       "AppearFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "max": 0
       },
       "KeepFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "max": 0
       },
       "VanishFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "max": 0
       },
       "KeepHoldFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "max": 0
       },
       "Flags": 0
     },
@@ -6112,12 +6164,12 @@
           5
         ]
       },
-      "appearLife": 2,
-      "appearLifeRand": 2,
-      "keepLife": 2,
-      "keepLifeRand": 2,
-      "vanishLife": 2,
-      "vanishLifeRand": 2,
+      "Appear": 2,
+      "AppearRange": 2,
+      "Keep": 2,
+      "KeepRange": 2,
+      "Vanish": 2,
+      "VanishRange": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -6373,16 +6425,16 @@
     },
     "UVSequence": {
       "SequenceNo": {
-        "r": 0,
-        "s": 1
+        "min": 0,
+        "maxExclusive": 1
       },
       "PatternNo": {
-        "r": 0,
-        "s": 64
+        "min": 0,
+        "maxExclusive": 64
       },
       "PlaySpeed": {
-        "s": 1.0,
-        "r": 1.0
+        "min": 1.0,
+        "max": 1.0
       },
       "Flags": 553,
       "UVSPath": "Art/VFX/UVS/Common/11_cm_smoke_000.uvs"
@@ -6390,16 +6442,16 @@
     "UVSequenceModifier": {
       "Flags": 1,
       "PlaySpeedInit": {
-        "s": 1.0,
-        "r": 1.0
+        "min": 1.0,
+        "max": 1.0
       },
       "PlaySpeedFinal": {
-        "s": 0.5,
-        "r": 0.5
+        "min": 0.5,
+        "max": 0.5
       },
       "PlaySpeedChangeTimeCoef": {
-        "s": 0.97,
-        "r": 0.97
+        "min": 0.97,
+        "max": 0.97
       }
     },
     "UVSequenceExpression": {
@@ -6837,12 +6889,12 @@
           1
         ]
       },
-      "speed": 2,
-      "speedRand": 2,
-      "unkn3": 2,
-      "unkn4": 2,
-      "unkn5": 2,
-      "unkn6": 2,
+      "PlaySpeed": 2,
+      "PlaySpeedRange": 2,
+      "SequenceNo": 2,
+      "SequenceNoRange": 2,
+      "PatternNo": 2,
+      "PatternNoRange": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -7304,20 +7356,20 @@
     },
     "EmitterShape3D": {
       "RangeX": {
-        "s": 0.0,
-        "r": 1.0
+        "inner": 0.0,
+        "outer": 1.0
       },
       "RangeY": {
-        "s": 0.0,
-        "r": 0.0
+        "inner": 0.0,
+        "outer": 0.0
       },
       "RangeZ": {
-        "s": 0.0,
-        "r": 1.0
+        "inner": 0.0,
+        "outer": 1.0
       },
       "ShapeType": 2,
       "RangeDivideNum": 0,
-      "RangeDivideAxis": 0,
+      "DivideAxis": 0,
       "RangeDivideHorizontalNum": 0,
       "RangeDivideVerticalNum": 0,
       "LocalRotation": {
@@ -7331,13 +7383,13 @@
       "DivideEquidistantCalcOuterCurveData": false,
       "DivideEquidistantRecalcEveryFrameData": false,
       "UseExtension": false,
-      "ScaleHorizontal": {
-        "s": 0.0,
-        "r": 6.2831855
+      "BoxScaleX": {
+        "start": 0.0,
+        "span": 6.2831855
       },
-      "ScaleVertical": {
-        "s": 1.0,
-        "r": 0.0
+      "BoxScaleZ": {
+        "start": 1.0,
+        "span": 0.0
       }
     },
     "EmitterShape3DExpression": {
@@ -7457,15 +7509,15 @@
           3
         ]
       },
-      "rangeXMin": 2,
-      "rangeXMax": 2,
-      "rangeYMin": 2,
-      "rangeYMax": 2,
-      "rangeZMin": 2,
-      "rangeZMax": 2,
-      "spawnNum": 2,
-      "unkn8": 2,
-      "unkn9": 2,
+      "RangeX": 2,
+      "RangeXRange": 2,
+      "RangeY": 2,
+      "RangeYRange": 2,
+      "RangeZ": 2,
+      "RangeZRange": 2,
+      "RangeDivideNum": 2,
+      "RangeDivideHorizontalNum": 2,
+      "RangeDivideVerticalNum": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -7553,8 +7605,8 @@
     },
     "AlphaCorrection": {
       "Flags": 1,
-      "LowPass": 1.0,
-      "HighPass": 1.0,
+      "HiPass": 1.0,
+      "LoPass": 1.0,
       "CurveConst": 0.0
     },
     "Blink": {
@@ -7562,20 +7614,20 @@
       "MinRate": 0.0,
       "MaxRate": 1.0,
       "LowFrequency": {
-        "s": 2.0,
-        "r": 0.0
+        "center": 2.0,
+        "spread": 0.0
       },
       "LowFrequencyWidth": {
-        "s": 1.0,
-        "r": 0.0
+        "center": 1.0,
+        "spread": 0.0
       },
       "HighFrequency": {
-        "s": 10.0,
-        "r": 10.0
+        "center": 10.0,
+        "spread": 10.0
       },
       "HighFrequencyWidth": {
-        "s": 0.5,
-        "r": 0.0
+        "center": 0.5,
+        "spread": 0.0
       }
     },
     "TexelChannelOperator": {
@@ -7593,73 +7645,74 @@
       "HueIntensityCurve": 1.0,
       "UseIntEnvelope": 1,
       "Appear": {
-        "r": 0,
-        "s": 0
+        "s": 0,
+        "r": 0
       },
       "Keep": {
-        "r": 20,
-        "s": 60
+        "s": 20,
+        "r": 60
       },
       "Vanish": {
-        "r": 80,
-        "s": 80
+        "s": 80,
+        "r": 80
       }
     },
     "ShaderSettings": {
-      "Saturation": 1.0,
-      "unkn2": 1,
-      "re8_unkn1": 0.0,
-      "re8_unkn2": 0.0,
-      "LayerNegative": 0.0,
+      "SoftParticleDistance": 0.5,
+      "ParticleLighting": 0,
+      "DistanceBias": 0.0,
+      "PriorityBias": 0,
+      "DepthBias": -0.5,
       "LayerPositive": 0,
       "toggle_re7": 0,
-      "re8_unkn000": 3588,
-      "color0": {
+      "Flags": 2052,
+      "ShadowColor": {
         "rgba": 4278190080
       },
-      "unkn6": 0.15,
-      "unkn7": 0.15,
-      "unkn8": 1.0,
-      "unkn9": 1.0,
-      "unkn10": 1.0,
-      "unkn11": 100.0,
-      "unkn12": 0.0,
-      "unkn13": 0,
-      "unkn14": 0,
-      "unkn15": 0.0,
-      "unkn16": 0.0398,
-      "unkn17": 0.0,
-      "re4_unkn1": 0.2,
-      "re4_unkn2": 0.0,
-      "re4_unkn3": 0.0,
-      "unkn19": 0,
-      "sb_unkn2": 0.0,
-      "sb_unkn3": 0.0,
-      "sb_unkn4": 0.0,
-      "sb_unkn5": 0.0,
+      "RayleighCoeff": 0.15,
+      "MieCoeff": 0.15,
+      "MieDropoff": 1.0,
+      "AlphaScale": 1.0,
+      "DensityScale": 1.0,
+      "DensityMax": 100.0,
+      "DensityMin": 0.0,
+      "LifeDecayType": 0,
+      "ScatteringMode": 0,
+      "LightShadowRatio": 0.2,
+      "BackfaceLightRatio": 0.125,
+      "LightingGrayscaleRatio": 0.0,
+      "MieShadowRatio": 0.2,
+      "LightingOffsetX": 0.0,
+      "LightingOffsetY": 0.0,
+      "LightingOffsetZ": 0.0,
+      "LightingVelocityOffset": 0.0,
+      "InShadowDelay": 0.0,
+      "TimeToFullShadow": 0.0,
+      "OutShadowDelay": 0.0,
+      "TimeToNoShadow": 0.0,
       "toggle_re4": 0,
-      "dd2_unkn1": 0.0,
-      "ColorBrightness": 0.0,
+      "Detonemap": 0.0,
+      "DetonemapRatio": 1.0,
       "toggle_dd2": 0,
-      "unkn21": 1.0,
-      "sb_unkn9": 0.0,
-      "sb_unkn10": 0.0,
-      "sb_unkn11": 5.0,
-      "sb_unkn12": 1.0,
+      "VolumeDepth": 0.0,
+      "VolumetricIntensityBlend": 0.0,
+      "DeinterlaceDistance": 5.0,
+      "AlphaCoverage": 1.0,
+      "SSRAlphaThreshold": 0.0,
       "dd2_unkn2": 0.0,
-      "unkn22": 7,
+      "StencilTarget": 7,
       "re8_unkn3": 0.0,
       "re8_unkn4": 0.0,
       "re8_unkn5": 0.0,
-      "unkn24": 0,
-      "unkn25": 0,
-      "unkn26": 0,
-      "unkn27": 0,
-      "unkn28": 0,
-      "unkn29": 0,
-      "mhws_unkn1": -1.0,
-      "mhws_unkn2": -1.0,
-      "mhws_unkn_short": 32767
+      "NormalFromEmitter": 0,
+      "ParticleShadingRate": 0,
+      "LightingShadingRate": 0,
+      "ShadowShadingRate": 0,
+      "ZPrepassShadingRate": 0,
+      "StochasticShadingRate": 0,
+      "ParticleDirectLightingCoef": -1.0,
+      "ParticleIndirectLightingCoef": -1.0,
+      "ShadingRates": 32767
     },
     "Distortion": {
       "DistortionType": 1,
@@ -7673,7 +7726,7 @@
       "FadeScreenEdge": true
     },
     "UnitCulling": {
-      "Flags": 37,
+      "Attribute": 37,
       "Center": {
         "X": 0.0,
         "Y": 0.0,
@@ -7689,7 +7742,7 @@
         "Y": 0.0,
         "Z": 0.0
       },
-      "DrawDistance": -1.0
+      "Distance": -1.0
     },
     "PtLife": {
       "Flags": 12,
@@ -7701,7 +7754,7 @@
       "Cone": 0.17453292,
       "Spread": 0.34906584,
       "AlphaRate": 0.0,
-      "ConeDirection": {
+      "ConeDir": {
         "X": 0.0,
         "Y": -1.0,
         "Z": 0.0
@@ -7722,14 +7775,14 @@
       "MinSize": 0.2
     },
     "FakeDoF": {
-      "NearDistance": 10.0,
+      "Near": 10.0,
       "MaxScale": 10.0,
       "MinAlpha": 0.1,
       "UsingMipLevel": 5,
       "VanishDistance": 10.0
     },
     "LuminanceBleed": {
-      "BleedType": 1,
+      "Type": 1,
       "SamplingType": 0,
       "Bleed": 10.0,
       "Slide": 0.0,
@@ -7738,11 +7791,10 @@
       "TexelScaler": 0.0
     },
     "PlayEmitter": {
-      "efxrSize": 1255,
+      "StreamSize": 1255,
       "efxrData": {
         "Entries": [
           {
-            "Groups": [],
             "index": 9,
             "entryAssignment": 2,
             "Attributes": [
@@ -7791,16 +7843,16 @@
                 "ParticleUseLocal_re7": 0,
                 "ParticleUseLocal": 1,
                 "ConstInheritRate": {
-                  "s": 1.0,
-                  "r": 0.0
+                  "center": 1.0,
+                  "spread": 0.0
                 },
                 "ConstFrame": {
-                  "r": 1,
-                  "s": 0
+                  "min": 1,
+                  "extra": 0
                 },
                 "ConstReleaseFrame": {
-                  "r": 1,
-                  "s": 9
+                  "min": 1,
+                  "extra": 9
                 },
                 "ConstInheritReleaseRate": 0.0,
                 "PragUkn1": 0,
@@ -7816,30 +7868,30 @@
                 "MaxParticles": 1,
                 "ParticleInterval": 1,
                 "SpawnNum": {
-                  "x": 512,
-                  "y": 512
+                  "min": 512,
+                  "max": 512
                 },
                 "IntervalFrame": {
-                  "x": 0,
-                  "y": 0
+                  "min": 0,
+                  "max": 0
                 },
                 "LoopNumDmc5": {
-                  "r": 0,
-                  "s": 0
+                  "s": 0,
+                  "r": 0
                 },
                 "UseSpawnFrameInt": 0,
                 "UseSpawnFrame": false,
                 "SpawnFrame": {
-                  "r": 20,
-                  "s": 0
+                  "min": 20,
+                  "extra": 0
                 },
                 "LoopNum": {
-                  "r": 1,
-                  "s": 0
+                  "min": 1,
+                  "extra": 0
                 },
                 "EmitterDelayFrame": {
-                  "x": 0,
-                  "y": 0
+                  "min": 0,
+                  "max": 0
                 },
                 "RingBufferMode": false,
                 "UseLoopNumRatio": false,
@@ -7847,54 +7899,54 @@
                 "DistancePerSpawn": 1.0,
                 "UseRevival": false,
                 "RevivalNum": {
-                  "r": 0,
-                  "s": 0
+                  "s": 0,
+                  "min": 0,
+                  "extra": 0
                 },
                 "RevivalInterval": {
                   "r": 0,
-                  "s": 0
+                  "s": 0,
+                  "extra": 0
                 },
                 "re4_unkn0": 0,
                 "re4_unkn1": 0.0,
-                "re4_unkn2": 0,
                 "re4_unkn3": 0,
-                "re4_unkn4": 0,
                 "TrySpawnAllParticles": false,
                 "SpawnChanceFrame": 0,
                 "InitializeFull": false,
                 "OriginalMaxParticles": 512,
-                "mhws_unkn_toggle": 0,
                 "IsTypeAttribute": false,
                 "type": 15,
                 "UniqueID": 886,
-                "Version": 5571972
+                "Version": 5571972,
+                "IgnoreParentExternParameters": 0
               },
               {
                 "$type": "ReeLib.Efx.Structs.Transforms.EFXAttributeVelocity3D",
                 "Flags": 1,
                 "DirectionVectorX": {
-                  "s": 0.0,
-                  "r": 1.0
+                  "center": 0.0,
+                  "spread": 1.0
                 },
                 "DirectionVectorY": {
-                  "s": 0.0,
-                  "r": 1.0
+                  "center": 0.0,
+                  "spread": 1.0
                 },
                 "DirectionVectorZ": {
-                  "s": 0.0,
-                  "r": 1.0
+                  "center": 0.0,
+                  "spread": 1.0
                 },
                 "Speed": {
-                  "s": 1.5,
-                  "r": 1.0
+                  "center": 1.5,
+                  "spread": 1.0
                 },
                 "SpeedCoef": {
-                  "s": 0.96,
-                  "r": 0.0
+                  "center": 0.96,
+                  "spread": 0.0
                 },
                 "SpeedDelayFrame": {
-                  "r": 0,
-                  "s": 0
+                  "center": 0,
+                  "spread": 0
                 },
                 "Offset": {
                   "X": 0.0,
@@ -7908,24 +7960,24 @@
                 },
                 "VelocityType": 1,
                 "GravityRate": {
-                  "s": 0.02,
-                  "r": 0.01
+                  "center": 0.02,
+                  "spread": 0.01
                 },
                 "GravityDelayFrame": {
-                  "r": 0,
-                  "s": 0
+                  "center": 0,
+                  "spread": 0
                 },
                 "InheritRate": {
-                  "s": 0.5,
-                  "r": 0.0
+                  "center": 0.5,
+                  "spread": 0.0
                 },
                 "InheritDistance": {
-                  "s": 1.0,
-                  "r": 1.0
+                  "min": 1.0,
+                  "max": 1.0
                 },
                 "Spread": {
-                  "s": 0.0,
-                  "r": 0.0
+                  "min": 0.0,
+                  "extra": 0.0
                 },
                 "IsTypeAttribute": false,
                 "type": 78,
@@ -7935,40 +7987,40 @@
               {
                 "$type": "ReeLib.Efx.Structs.Transforms.EFXAttributeScaleAnim",
                 "SizeScalarAdd": {
-                  "s": -0.001,
-                  "r": 0.0
+                  "center": -0.001,
+                  "spread": 0.0
                 },
                 "SizeScalarCoef": {
-                  "s": 1.0,
-                  "r": 0.0
+                  "center": 1.0,
+                  "spread": 0.0
                 },
                 "SizeXAdd": {
-                  "s": 0.0,
-                  "r": 0.0
+                  "center": 0.0,
+                  "spread": 0.0
                 },
                 "SizeXAddCoef": {
-                  "s": 1.0,
-                  "r": 0.0
+                  "center": 1.0,
+                  "spread": 0.0
                 },
                 "SizeYAdd": {
-                  "s": 0.0,
-                  "r": 0.0
+                  "center": 0.0,
+                  "spread": 0.0
                 },
                 "SizeYAddCoef": {
-                  "s": 1.0,
-                  "r": 0.0
+                  "center": 1.0,
+                  "spread": 0.0
                 },
                 "SizeZAdd": {
-                  "s": 0.0,
-                  "r": 0.0
+                  "center": 0.0,
+                  "spread": 0.0
                 },
                 "SizeZAddCoef": {
-                  "s": 0.0,
-                  "r": 0.0
+                  "center": 0.0,
+                  "spread": 0.0
                 },
                 "SizeDelayFrame": {
-                  "r": 0,
-                  "s": 20
+                  "s": 0,
+                  "r": 20
                 },
                 "IsTypeAttribute": false,
                 "type": 85,
@@ -7978,20 +8030,20 @@
               {
                 "$type": "ReeLib.Efx.Structs.Basic.EFXAttributeLife",
                 "AppearFrame": {
-                  "r": 0,
-                  "s": 0
+                  "min": 0,
+                  "max": 0
                 },
                 "KeepFrame": {
-                  "r": 10,
-                  "s": 80
+                  "min": 10,
+                  "max": 80
                 },
                 "VanishFrame": {
-                  "r": 20,
-                  "s": 20
+                  "min": 20,
+                  "max": 20
                 },
                 "KeepHoldFrame": {
-                  "r": 0,
-                  "s": 0
+                  "min": 0,
+                  "max": 0
                 },
                 "Flags": 0,
                 "IsTypeAttribute": false,
@@ -8002,16 +8054,16 @@
               {
                 "$type": "ReeLib.Efx.Structs.Basic.EFXAttributeUVSequence",
                 "SequenceNo": {
-                  "r": 0,
-                  "s": 1
+                  "min": 0,
+                  "maxExclusive": 1
                 },
                 "PatternNo": {
-                  "r": 0,
-                  "s": 1
+                  "min": 0,
+                  "maxExclusive": 1
                 },
                 "PlaySpeed": {
-                  "s": 1.0,
-                  "r": 1.0
+                  "min": 1.0,
+                  "max": 1.0
                 },
                 "Flags": 0,
                 "UVSPath": "Art/VFX/UVS/Common/11_cm_lens_900.uvs",
@@ -8023,16 +8075,16 @@
               {
                 "$type": "ReeLib.Efx.Structs.Transforms.EFXAttributeEmitterShape3D",
                 "RangeX": {
-                  "s": 0.1,
-                  "r": 0.15
+                  "inner": 0.1,
+                  "outer": 0.15
                 },
                 "RangeY": {
-                  "s": -0.05,
-                  "r": 0.05
+                  "inner": -0.05,
+                  "outer": 0.05
                 },
                 "RangeZ": {
-                  "s": 0.1,
-                  "r": 0.15
+                  "inner": 0.1,
+                  "outer": 0.15
                 },
                 "ShapeType": 2,
                 "RangeDivideNum": 0,
@@ -8051,12 +8103,12 @@
                 "DivideEquidistantRecalcEveryFrameData": false,
                 "UseExtension": false,
                 "ScaleHorizontal": {
-                  "s": 0.0,
-                  "r": 6.2831855
+                  "start": 0.0,
+                  "span": 6.2831855
                 },
                 "ScaleVertical": {
-                  "s": 1.0,
-                  "r": 0.0
+                  "start": 1.0,
+                  "span": 0.0
                 },
                 "IsTypeAttribute": false,
                 "type": 97,
@@ -8066,13 +8118,13 @@
               {
                 "$type": "ReeLib.Efx.Structs.Basic.EFXAttributeAlphaCorrection",
                 "Flags": 1,
-                "LowPass": 1.0,
-                "HighPass": 1.0,
                 "CurveConst": -1.0,
                 "IsTypeAttribute": false,
                 "type": 99,
                 "UniqueID": 893,
-                "Version": 5571972
+                "Version": 5571972,
+                "HiPass": 1.0,
+                "LoPass": 1.0
               },
               {
                 "$type": "ReeLib.Efx.Structs.Misc.EFXAttributeBlink",
@@ -8080,20 +8132,20 @@
                 "MinRate": 0.0,
                 "MaxRate": 1.0,
                 "LowFrequency": {
-                  "s": 1.0,
-                  "r": 0.0
+                  "center": 1.0,
+                  "spread": 0.0
                 },
                 "LowFrequencyWidth": {
-                  "s": 1.0,
-                  "r": 0.0
+                  "center": 1.0,
+                  "spread": 0.0
                 },
                 "HighFrequency": {
-                  "s": 2.0,
-                  "r": 2.0
+                  "center": 2.0,
+                  "spread": 2.0
                 },
                 "HighFrequencyWidth": {
-                  "s": 2.0,
-                  "r": 0.0
+                  "center": 2.0,
+                  "spread": 0.0
                 },
                 "IsTypeAttribute": false,
                 "type": 100,
@@ -8103,20 +8155,20 @@
               {
                 "$type": "ReeLib.Efx.Structs.Misc.EFXAttributeNoise",
                 "LowFrequency": {
-                  "s": 0.6,
-                  "r": 0.1
+                  "center": 0.6,
+                  "spread": 0.1
                 },
                 "LowFrequencyWidth": {
-                  "s": 0.1,
-                  "r": 0.1
+                  "center": 0.1,
+                  "spread": 0.1
                 },
                 "HighFrequency": {
-                  "s": 0.0,
-                  "r": 0.0
+                  "center": 0.0,
+                  "spread": 0.0
                 },
                 "HighFrequencyWidth": {
-                  "s": 0.0,
-                  "r": 0.0
+                  "center": 0.0,
+                  "spread": 0.0
                 },
                 "IsTypeAttribute": false,
                 "type": 202,
@@ -8125,64 +8177,64 @@
               },
               {
                 "$type": "ReeLib.Efx.Structs.Basic.EFXAttributeShaderSettings",
-                "Saturation": 0.0,
-                "unkn2": 0,
-                "re8_unkn1": 0.0,
                 "re8_unkn2": 0.0,
-                "LayerNegative": 1.0,
                 "LayerPositive": 0,
                 "toggle_re7": 0,
-                "re8_unkn000": 2052,
-                "color0": {
-                  "rgba": 4278190080
-                },
-                "unkn6": 0.15,
-                "unkn7": 0.15,
-                "unkn8": 1.0,
-                "unkn9": 1.0,
-                "unkn10": 1.0,
-                "unkn11": 100.0,
-                "unkn12": 0.0,
-                "unkn13": 0,
-                "unkn14": 0,
-                "unkn15": 0.5,
-                "unkn16": 0.0398,
-                "unkn17": 0.0,
-                "re4_unkn1": 0.2,
-                "re4_unkn2": 0.0,
-                "re4_unkn3": 0.0,
                 "unkn19": 0,
                 "sb_unkn2": 0.0,
                 "sb_unkn3": 0.0,
-                "sb_unkn4": 0.0,
-                "sb_unkn5": 0.0,
                 "toggle_re4": 0,
                 "dd2_unkn1": 0.0,
                 "ColorBrightness": 0.0,
                 "toggle_dd2": 0,
                 "unkn21": 1.0,
-                "sb_unkn9": 0.0,
-                "sb_unkn10": 0.0,
-                "sb_unkn11": 5.0,
-                "sb_unkn12": 1.0,
-                "dd2_unkn2": 0.0,
-                "unkn22": 7,
                 "re8_unkn3": 0.0,
                 "re8_unkn4": 0.0,
                 "re8_unkn5": 0.0,
-                "unkn24": 0,
-                "unkn25": 0,
-                "unkn26": 0,
-                "unkn27": 0,
-                "unkn28": 0,
-                "unkn29": 0,
-                "mhws_unkn1": -1.0,
-                "mhws_unkn2": -1.0,
-                "mhws_unkn_short": 32767,
                 "IsTypeAttribute": false,
                 "type": 104,
                 "UniqueID": 892,
-                "Version": 5571972
+                "Version": 5571972,
+                "SoftParticleDistance": 0.0,
+                "ParticleLighting": 0,
+                "DistanceBias": 0.0,
+                "DepthBias": 1.0,
+                "Flags": 2052,
+                "ShadowColor": {
+                  "rgba": 4278190080
+                },
+                "RayleighCoeff": 0.15,
+                "MieCoeff": 0.15,
+                "MieDropoff": 1.0,
+                "AlphaScale": 1.0,
+                "DensityScale": 1.0,
+                "DensityMax": 100.0,
+                "DensityMin": 0.0,
+                "LifeDecayType": 0,
+                "ScatteringMode": 0,
+                "LightShadowRatio": 0.5,
+                "BackfaceLightRatio": 0.0398,
+                "LightingGrayscaleRatio": 0.0,
+                "MieShadowRatio": 0.2,
+                "LightingOffsetX": 0.0,
+                "LightingOffsetY": 0.0,
+                "OutShadowDelay": 0.0,
+                "TimeToNoShadow": 0.0,
+                "VolumeDepth": 0.0,
+                "VolumetricIntensityBlend": 0.0,
+                "DeinterlaceDistance": 5.0,
+                "AlphaCoverage": 1.0,
+                "SSRAlphaThreshold": 0.0,
+                "StencilTarget": 7,
+                "NormalFromEmitter": 0,
+                "ParticleShadingRate": 0,
+                "LightingShadingRate": 0,
+                "ShadowShadingRate": 0,
+                "ZPrepassShadingRate": 0,
+                "StochasticShadingRate": 0,
+                "ParticleDirectLightingCoef": -1.0,
+                "ParticleIndirectLightingCoef": -1.0,
+                "ShadingRates": 32767
               },
               {
                 "$type": "ReeLib.Efx.Structs.Transforms.EFXAttributeFadeByDepth",
@@ -8201,10 +8253,6 @@
                   "s": 0.005,
                   "r": 0.0
                 },
-                "unkn7": {
-                  "s": 0.0,
-                  "r": 0.0
-                },
                 "TransitionThreshold": 1.0,
                 "MaxSpeed": 5.0,
                 "TransitionWaitFrame": 0,
@@ -8214,7 +8262,11 @@
                 "IsTypeAttribute": false,
                 "type": 142,
                 "UniqueID": 857,
-                "Version": 5571972
+                "Version": 5571972,
+                "InitialTransitionRate": {
+                  "s": 0.0,
+                  "r": 0.0
+                }
               },
               {
                 "$type": "ReeLib.Efx.Structs.Main.EFXAttributeTypeGpuBillboard",
@@ -8233,7 +8285,6 @@
                 "AlphaRate": 0.0,
                 "ParticleNum": 512,
                 "Flags": 1,
-                "re4Ukn": 0,
                 "Rotation": {
                   "s": 0.0,
                   "r": 3.1415927
@@ -8257,7 +8308,8 @@
                 "IsTypeAttribute": true,
                 "type": 265,
                 "UniqueID": 890,
-                "Version": 5571972
+                "Version": 5571972,
+                "BufferType": 0
               }
             ],
             "Version": 5571972,
@@ -8265,7 +8317,6 @@
             "name": "2_PT_GPU3"
           }
         ],
-        "Bones": [],
         "Header": {
           "Version": 5571972,
           "magic": 1920493157,
@@ -8284,11 +8335,6 @@
         "BoneRelations": [
           -1
         ],
-        "ExpressionParameters": [],
-        "Actions": [],
-        "FieldParameterValues": [],
-        "EffectGroups": [],
-        "UvarGroups": [],
         "Strings": {
           "Header": {
             "Version": 5571972,
@@ -8305,29 +8351,24 @@
             "boneAttributeEntryCount": 1,
             "propBindingIndexCount": 0
           },
-          "ExpressionParameterNames": [],
-          "BoneNames": [],
-          "ActionNames": [],
-          "FieldParameterNames": [],
           "EfxNames": [
             "2_PT_GPU3"
-          ],
-          "GroupNames": []
+          ]
         }
       }
     },
     "PtTransform3D": {
-      "position": {
+      "LocalPosition": {
         "X": 0.0,
         "Y": 0.0,
         "Z": 0.0
       },
-      "rotation": {
+      "LocalRotation": {
         "X": 0.0,
         "Y": 0.0,
         "Z": 0.0
       },
-      "scale": {
+      "LocalScale": {
         "X": 1.0,
         "Y": 1.0,
         "Z": 1.0
@@ -8567,8 +8608,7 @@
             "frameTime": 59.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       },
       "ClipBits": {
         "bitCount": 9,
@@ -8588,7 +8628,7 @@
           8
         ]
       },
-      "unkn1": 0,
+      "UserData": 0,
       "clipData": {
         "IsParsed": true,
         "ParsedClip": {
@@ -8822,8 +8862,7 @@
             "frameTime": 59.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       }
     },
     "PtTransform3DExpression": {
@@ -9114,15 +9153,15 @@
           8
         ]
       },
-      "posX": 2,
-      "posY": 2,
-      "posZ": 2,
-      "rotationX": 2,
-      "rotationY": 2,
-      "rotationZ": 2,
-      "scaleX": 2,
-      "scaleY": 2,
-      "scaleZ": 2,
+      "LocalPositionX": 2,
+      "LocalPositionY": 2,
+      "LocalPositionZ": 2,
+      "LocalRotationX": 2,
+      "LocalRotationY": 2,
+      "LocalRotationZ": 2,
+      "LocalScaleX": 2,
+      "LocalScaleY": 2,
+      "LocalScaleZ": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -9374,10 +9413,12 @@
       }
     },
     "PtVelocity3D": {
-      "unkn1_0": 0.0,
-      "unkn1_1": -1.0,
-      "unkn1_2": 0.0,
-      "unkn1_3": 0.2
+      "Direction": {
+        "X": 0.0,
+        "Y": -1.0,
+        "Z": 0.0
+      },
+      "Speed": 0.2
     },
     "PtVelocity3DClip": {
       "Clip": {
@@ -9451,8 +9492,7 @@
             "frameTime": 40.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       },
       "ClipBits": {
         "bitCount": 4,
@@ -9539,17 +9579,18 @@
             "frameTime": 40.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       }
     },
     "PtColliderAction": {
-      "dataFlags": 4,
-      "unkn1": 0.1,
-      "unkn2": 0.1,
+      "Flags": 4,
+      "Radius": {
+        "min": 0.1,
+        "max": 0.1
+      },
       "linkedAction": 1,
-      "ukn_flag2_0": 0,
-      "ukn_flag2_2": 0.0,
+      "DelayFrameCollisionS": 0,
+      "DelayFrameCollisionR": 0.0,
       "ukn_flag2_3": 0.0,
       "ukn_flag2_4": 0.0,
       "ukn_flag2_5": 0.0,
@@ -9562,66 +9603,59 @@
       "dd2_unkn0": 0,
       "dd2_unkn1": 0,
       "dd2_unkn2": 0,
-      "unknString_flag2": null,
-      "unknString_flag1": null,
+      "LayerName": null,
+      "MaskName": null,
       "wilds_unkn0": 0
     },
     "PtProjection": {
       "flags": 128,
-      "unkn2": 0.0,
-      "unkn3": 2.0,
-      "unkn4": 0.0,
-      "unkn5": 0.0,
-      "unkn6": {
-        "value": 0
-      },
-      "unkn7": {
-        "value": 0
-      },
+      "ProjectionOffset": 0.0,
+      "ProjectionDist": 2.0,
+      "ProjectionCorrectDistS": 0.0,
+      "ProjectionCorrectDistR": 0.0,
+      "LayerNameHash": 0,
+      "MaskNameHash": 0,
       "unknString0": null
     },
     "PtCollision": {
-      "stringBitFlag": 8,
-      "unkn0_1": 0,
-      "unkn0_2": 0,
-      "unkn0_3": 0,
+      "Flags": 8,
       "Radius": {
-        "s": 0.1,
-        "r": 0.1
+        "min": 0.1,
+        "max": 0.1
       },
       "BounceNum": {
-        "r": 2,
-        "s": 2
+        "min": 2,
+        "maxExclusive": 2
       },
       "BounceRate": {
-        "s": 0.1,
-        "r": 0.2
+        "min": 0.1,
+        "max": 0.2
       },
       "VerticalBounce": 1.0,
       "HorizontalBounce": 1.0,
       "FinishType": 2,
-      "projectionOffset": 0.0,
-      "projectionDist": 0.0,
-      "unkn12": 0.0,
-      "unkn13": 0.0,
+      "ProjectionOffset": 0.0,
+      "ProjectionDist": 0.0,
+      "ProjectionCorrectDist": 0.0,
+      "ProjectionCorrectDistR": 0.0,
       "LookNormalDirectionOffset": 0.0,
       "DelayFrameCollision": {
-        "r": 0,
-        "s": 0
+        "center": 0,
+        "spread": 0
       },
-      "unknString0": null,
-      "unknString1": null
+      "LayerName": null,
+      "MaskName": null
     },
     "PtCollisionInfluence": {
       "Flags": 2,
-      "Unkn1": 0,
-      "Unkn2": 0,
-      "Unkn3": 10,
-      "Unkn4": 0,
-      "Unkn5": 0,
-      "Unkn6": 0,
-      "Unkn7": 0.1,
-      "Unkn8": 0,
+      "LayerHash": 0,
+      "MaskHash": 0,
+      "StartIntervalFrameS": 10,
+      "StartIntervalFrameR": 0,
+      "IntervalFrameS": 0,
+      "IntervalFrameR": 0,
+      "RadiusS": 0.1,
+      "RadiusR": 0.0,
       "Data": [
         {
           "Hash": 2509877755,
@@ -10057,8 +10091,7 @@
             "frameTime": 78.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       },
       "ClipBits": {
         "bitCount": 4,
@@ -10090,7 +10123,7 @@
           3
         ]
       },
-      "unkn1": 0,
+      "UserData": 0,
       "clipData": {
         "IsParsed": true,
         "ParsedClip": {
@@ -10395,15 +10428,14 @@
             "frameTime": 78.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       }
     },
     "PtColorMixer": {
-      "Unkn0": 0,
-      "colorCount": 2,
-      "Unkn2": 1,
-      "Unkn3": 1.0,
+      "Flags": 0,
+      "ColorListNum": 2,
+      "GradationMode": 1,
+      "BlendRate": 1.0,
       "Colors": [
         {
           "rgba": 4284790009
@@ -10413,9 +10445,7 @@
         }
       ]
     },
-    "PtColorMixerClip": {
-      "unknownData": "AQAAAAAAAAD/////AADEQgEAAAAPAAAAAAAAAAgAAAC0AAAAAAAAAA8AAAAFAAAAAAAAAAEAAAAAAAAAAADgQAEAAAAAAIA/AABgQQEAAAAAAAAAAACoQQEAAAAAAIA/AADgQQEAAAAAAAAAAAAMQgEAAAAAAIA/AAAoQgEAAAAAAAAAAABEQgEAAAAAAIA/AABgQgEAAAAAAAAAAAB8QgEAAAAAAIA/AACMQgEAAAAAAAAAAACaQgEAAAAAAIA/AACoQgEAAAAAAAAAAAC2QgEAAAAAAIA/AADEQgEAAAAAAAAA"
-    },
+    "PtColorMixerClip": {},
     "VectorFieldParameter": {
       "Parameter": {
         "X": 10.0,
@@ -10425,8 +10455,8 @@
       "Lacunarity": 1.0,
       "Gain": 3.0,
       "Blend": 0.75,
-      "lfoRange": 3.0,
-      "lfoTime": 10.0,
+      "LfoRange": 3.0,
+      "LfoTime": 10.0,
       "Rotation": {
         "X": 0.0,
         "Y": 0.0,
@@ -10449,9 +10479,21 @@
     "VectorFieldParameterExpression": {
       "Expression": {
         "version": 5571972,
-        "parsedExpressions": null,
+        "parsedExpressions": [
+          {
+            "expression": "Lerp(10, 20, SmoothStep(0, 20, ext:302732036))",
+            "parameters": [
+              {
+                "parameterNameHash": 302732036,
+                "constantValue": 0.0,
+                "source": 2
+              }
+            ]
+          }
+        ],
         "expressions": [
           {
+            "IsStringSolver": false,
             "Components": [
               {
                 "type": 0,
@@ -10513,7 +10555,7 @@
             "Version": 5571972,
             "parameterCount": 1,
             "componentsCount": 7,
-            "struct3Count": 0,
+            "SolverFlags": 0,
             "parameters": [
               {
                 "parameterNameHash": 302732036,
@@ -10572,49 +10614,104 @@
                 }
               }
             ],
+            "stringTokens": null,
             "expressionTree": null
           }
         ]
       },
       "ExpressionBits": {
         "bitCount": 20,
-        "bitNames": null,
+        "bitNames": [
+          "Frequency",
+          "Amplitude",
+          "Lacunarity",
+          "Gain",
+          "VelocityBlend",
+          "OscillationRange",
+          "OscillationTime",
+          "Coefficient",
+          "CoefficientRange",
+          "Range",
+          "Detail",
+          "RotationX",
+          "RotationY",
+          "RotationZ",
+          "ScaleX",
+          "ScaleY",
+          "ScaleZ",
+          "EdgeOffset",
+          "Falloff",
+          "SmoothBlend"
+        ],
         "bits": [
           1
         ]
       },
       "expressionBits": {
         "bitCount": 20,
-        "bitNames": null,
+        "bitNames": [
+          "Frequency",
+          "Amplitude",
+          "Lacunarity",
+          "Gain",
+          "VelocityBlend",
+          "OscillationRange",
+          "OscillationTime",
+          "Coefficient",
+          "CoefficientRange",
+          "Range",
+          "Detail",
+          "RotationX",
+          "RotationY",
+          "RotationZ",
+          "ScaleX",
+          "ScaleY",
+          "ScaleZ",
+          "EdgeOffset",
+          "Falloff",
+          "SmoothBlend"
+        ],
         "bits": [
           1
         ]
       },
-      "unkn1": 4,
-      "unkn2": 4,
-      "unkn3": 2,
-      "unkn4": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "unkn7": 2,
-      "unkn8": 2,
-      "unkn9": 2,
-      "unkn10": 2,
-      "unkn11": 2,
-      "unkn12": 2,
-      "unkn13": 2,
-      "unkn14": 2,
-      "unkn15": 2,
-      "unkn16": 2,
-      "unkn17": 2,
-      "unkn18": 2,
-      "unkn19": 2,
-      "unkn20": 2,
+      "Frequency": 4,
+      "Amplitude": 4,
+      "Lacunarity": 2,
+      "Gain": 2,
+      "VelocityBlend": 2,
+      "OscillationRange": 2,
+      "OscillationTime": 2,
+      "CoefficientScalar": 2,
+      "CoefficientRange": 2,
+      "Range": 2,
+      "Detail": 2,
+      "RotationX": 2,
+      "RotationY": 2,
+      "RotationZ": 2,
+      "ScaleX": 2,
+      "ScaleY": 2,
+      "ScaleZ": 2,
+      "EdgeOffset": 2,
+      "Falloff": 2,
+      "SmoothBlend": 2,
       "expressions": {
         "version": 5571972,
-        "parsedExpressions": null,
+        "parsedExpressions": [
+          {
+            "expression": "Lerp(10, 20, SmoothStep(0, 20, ext:302732036))",
+            "parameters": [
+              {
+                "parameterNameHash": 302732036,
+                "constantValue": 0.0,
+                "source": 2
+              }
+            ]
+          }
+        ],
         "expressions": [
           {
+            "IsStringSolver": false,
             "Components": [
               {
                 "type": 0,
@@ -10676,7 +10773,7 @@
             "Version": 5571972,
             "parameterCount": 1,
             "componentsCount": 7,
-            "struct3Count": 0,
+            "SolverFlags": 0,
             "parameters": [
               {
                 "parameterNameHash": 302732036,
@@ -10735,6 +10832,7 @@
                 }
               }
             ],
+            "stringTokens": null,
             "expressionTree": null
           }
         ]
@@ -10743,48 +10841,46 @@
     "Attractor": {
       "ParentBone": null,
       "Flags": 0,
-      "AttractPositionWorld": {
+      "AttractPosition": {
         "X": 0.0,
         "Y": 0.0,
         "Z": 0.0
       },
-      "AttractPositionLocal": {
+      "AttractOffset": {
         "X": 0.0,
         "Y": 0.0,
         "Z": 0.0
       },
-      "ForceStatic": 1.0,
-      "ForceBiRand": 0.0,
-      "unkn1": 1.0,
+      "ForceScale": 1.0,
+      "ForceScaleRandom": 0.0,
+      "ReversalForceScale": 1.0,
+      "ReversalForceScaleRandom": 0.0,
+      "ReversalDistance": 0.0,
+      "ReversalDistanceRandom": 0.0,
       "ForceResist": 0.0,
-      "ForceResistWilds": 0.0,
-      "unknWild2": {
-        "value": 0
-      },
-      "AttractAxisBias": 0.0,
-      "MaxAttractDistance": -1.0,
-      "MultZoneRadius": 0.0,
-      "ZoneVelocityMultiplier": {
+      "InfluenceRadius": -1.0,
+      "AttenuationRadius": 0.0,
+      "AttenuationRate": {
         "s": 1.0,
         "r": 0.0
       },
-      "SpawnDelay": {
+      "DelayFrame": {
         "s": 0.0,
         "r": 0.0
       },
-      "ShapeRangeX": {
+      "AttractShapeSizeX": {
         "s": 0.0,
         "r": 0.0
       },
-      "ShapeRangeY": {
+      "AttractShapeSizeY": {
         "s": 0.0,
         "r": 0.0
       },
-      "ShapeRangeZ": {
+      "AttractShapeSizeZ": {
         "s": 0.0,
         "r": 0.0
       },
-      "ShapeRotation": {
+      "AttractShapeRotation": {
         "X": 0.0,
         "Y": 0.0,
         "Z": 0.0
@@ -10863,8 +10959,7 @@
             "frameTime": 48.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       },
       "ClipBits": {
         "bitCount": 7,
@@ -10880,7 +10975,7 @@
           3
         ]
       },
-      "unkn1": 0,
+      "UserData": 0,
       "clipData": {
         "IsParsed": true,
         "ParsedClip": {
@@ -10952,8 +11047,7 @@
             "frameTime": 48.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       }
     },
     "PtVortexelWind": {
@@ -10961,7 +11055,7 @@
         "s": 0.01,
         "r": 0.0
       },
-      "unkn7": {
+      "InitialTransitionRate": {
         "s": 0.0,
         "r": 0.0
       },
@@ -10975,9 +11069,21 @@
     "PtVortexelWindExpression": {
       "Expression": {
         "version": 5571972,
-        "parsedExpressions": null,
+        "parsedExpressions": [
+          {
+            "expression": "(1 - IsPreview)",
+            "parameters": [
+              {
+                "parameterNameHash": 4186398122,
+                "constantValue": 0.0,
+                "source": 0
+              }
+            ]
+          }
+        ],
         "expressions": [
           {
+            "IsStringSolver": false,
             "Components": [
               {
                 "type": 0,
@@ -11011,7 +11117,7 @@
             "Version": 5571972,
             "parameterCount": 1,
             "componentsCount": 3,
-            "struct3Count": 0,
+            "SolverFlags": 0,
             "parameters": [
               {
                 "parameterNameHash": 4186398122,
@@ -11042,33 +11148,56 @@
                 }
               }
             ],
+            "stringTokens": null,
             "expressionTree": null
           }
         ]
       },
       "ExpressionBits": {
         "bitCount": 4,
-        "bitNames": null,
+        "bitNames": [
+          "TransitionRate",
+          "TransitionRateRange",
+          "TransitionThreshold",
+          "MaxSpeed"
+        ],
         "bits": [
           0
         ]
       },
       "expressionBits": {
         "bitCount": 4,
-        "bitNames": null,
+        "bitNames": [
+          "TransitionRate",
+          "TransitionRateRange",
+          "TransitionThreshold",
+          "MaxSpeed"
+        ],
         "bits": [
           0
         ]
       },
-      "unkn1": 2,
-      "unkn2": 2,
-      "unkn3": 2,
-      "unkn4": 2,
+      "TransitionRate": 2,
+      "TransitionRateRange": 2,
+      "TransitionThreshold": 2,
+      "MaxSpeed": 2,
       "expressions": {
         "version": 5571972,
-        "parsedExpressions": null,
+        "parsedExpressions": [
+          {
+            "expression": "(1 - IsPreview)",
+            "parameters": [
+              {
+                "parameterNameHash": 4186398122,
+                "constantValue": 0.0,
+                "source": 0
+              }
+            ]
+          }
+        ],
         "expressions": [
           {
+            "IsStringSolver": false,
             "Components": [
               {
                 "type": 0,
@@ -11102,7 +11231,7 @@
             "Version": 5571972,
             "parameterCount": 1,
             "componentsCount": 3,
-            "struct3Count": 0,
+            "SolverFlags": 0,
             "parameters": [
               {
                 "parameterNameHash": 4186398122,
@@ -11133,6 +11262,7 @@
                 }
               }
             ],
+            "stringTokens": null,
             "expressionTree": null
           }
         ]
@@ -11148,23 +11278,24 @@
         "Y": 0.0,
         "Z": 1.0
       },
-      "Speed": 0.0,
+      "CycloneSpread": 0.0,
+      "CycloneUpper": 0.0,
+      "Speed": 10.0,
       "UseOcclusionRate": false,
       "UsePressureRate": false,
       "IsOutdoorWind": false,
-      "AttenuatePressure": false,
-      "unkn0": 10.0,
-      "flags": 16777216,
-      "unkn1": 10.0,
-      "unkn2": 50.0,
-      "unkn3": 20.0,
-      "unkn4": 20.0,
-      "unkn5": 20.0,
-      "unkn6": 1.0,
-      "unkn7": 3.0,
-      "unkn8": 1.0,
-      "unkn9": 1.0,
-      "unkn10": 1
+      "AttenuatePressure": true,
+      "PressureX": 10.0,
+      "PressureY": 50.0,
+      "SizeX": 20.0,
+      "SizeY": 20.0,
+      "SizeZ": 20.0,
+      "Radius": 1.0,
+      "Length": 3.0,
+      "HeadRadius": 1.0,
+      "BottomRadius": 1.0,
+      "UseLife": true,
+      "IsCullingDisable": false
     },
     "VortexelWindEmitterExpression": {
       "Expression": {
@@ -11254,16 +11385,16 @@
           0
         ]
       },
-      "unkn1": 4,
-      "unkn2": 2,
-      "unkn3": 2,
-      "unkn4": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "unkn7": 2,
-      "unkn8": 2,
-      "unkn9": 2,
-      "unkn10": 2,
+      "Speed": 4,
+      "BoxSizeX": 2,
+      "BoxSizeY": 2,
+      "BoxSizeZ": 2,
+      "Radius": 2,
+      "Length": 2,
+      "HeadRadius": 2,
+      "BottomRadius": 2,
+      "PressureMin": 2,
+      "PressureMax": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -11339,28 +11470,28 @@
       }
     },
     "PtVortexelHeatSource": {
-      "Unkn0": 1.0,
-      "unkn1": 1,
-      "unkn2": 0,
-      "unkn3": 1000
+      "Radius": 1.0,
+      "OverwriteType": 1,
+      "OverwritePriority": 0,
+      "DurationFrame": 1000
     },
     "VortexelCollider": {
-      "Flags": 2,
-      "Unkn0": 1.0,
-      "Unkn1": 1.5,
-      "Unkn2": 2.0,
-      "Unkn3": 1.0,
-      "Unkn4": 1.0,
-      "Unkn5": 1.0,
-      "Unkn6": 0
+      "Shape": 2,
+      "SizeX": 1.0,
+      "SizeY": 1.5,
+      "SizeZ": 2.0,
+      "Radius": 1.0,
+      "Length": 1.0,
+      "VelocityBias": 1.0,
+      "CollisionGroup": 0
     },
     "VortexelIndoorMask": {
-      "Flags": 0,
-      "Unkn0": 10.0,
-      "Unkn1": 4.0,
-      "Unkn2": 10.0,
-      "Unkn3": 1.0,
-      "Unkn4": 1.0
+      "Shape": 0,
+      "SizeX": 10.0,
+      "SizeY": 4.0,
+      "SizeZ": 10.0,
+      "Radius": 1.0,
+      "Length": 1.0
     },
     "PtVortexelPhysics": {
       "Flags": 3984,
@@ -11432,12 +11563,12 @@
     },
     "EmitterPriority": {},
     "AngularVelocity3DDelayFrame": {
-      "frameDelay": 90,
-      "unkn1": 0
+      "DelayFrameS": 90,
+      "DelayFrameR": 0
     },
     "AngularVelocity3D": {
       "Flags": 0,
-      "RotationOrder": 2,
+      "Order": 2,
       "Radius": {
         "s": 1.0,
         "r": 0.0
@@ -11474,25 +11605,25 @@
       "AddRotationCoef": 1.0
     },
     "PtPathTranslate": {
-      "unkn1": 0,
-      "unkn2": 5,
-      "unkn3": 0.0,
-      "dataSize": 9,
-      "unkn4": 20.0,
-      "unkn5": 0.0,
-      "unkn6": 0.999,
-      "unkn7": 0.0,
-      "unkn8": 0.0,
-      "unkn9": 0.0,
-      "unkn10": 0.0,
-      "unkn11": 0.0,
-      "unkn12": 0.0,
-      "rotation": {
+      "Flags": 0,
+      "PathTranslateType": 5,
+      "PathLength": 0.0,
+      "PathCount": 9,
+      "SpeedX": 20.0,
+      "SpeedY": 0.0,
+      "CoefX": 0.999,
+      "CoefY": 0.0,
+      "StartPointS": 0.0,
+      "StartPointR": 0.0,
+      "LocalPositionX": 0.0,
+      "LocalPositionY": 0.0,
+      "LocalPositionZ": 0.0,
+      "LocalRotation": {
         "X": 0.0,
         "Y": 0.0,
         "Z": 0.0
       },
-      "scale": {
+      "LocalScale": {
         "X": 1.0,
         "Y": 1.0,
         "Z": 1.0
@@ -11500,84 +11631,84 @@
       "substruct2": [
         {
           "unkn0": 1e-45,
-          "unkn1": 0.0,
-          "unkn2": 0.0,
-          "unkn3": 0.0,
-          "unkn4": 0.0,
-          "unkn5": 0.0,
-          "unkn6": 0.0
+          "Flags": 0.0,
+          "PathTranslateType": 0,
+          "PathLength": 0.0,
+          "SpeedX": 0.0,
+          "SpeedY": 0.0,
+          "CoefX": 0.0
         },
         {
           "unkn0": 0.0,
-          "unkn1": 0.0,
-          "unkn2": 0.0,
-          "unkn3": 0.0,
-          "unkn4": 0.0,
-          "unkn5": 0.0,
-          "unkn6": 0.0
+          "Flags": 0.0,
+          "PathTranslateType": 0,
+          "PathLength": 0.0,
+          "SpeedX": 0.0,
+          "SpeedY": 0.0,
+          "CoefX": 0.0
         },
         {
           "unkn0": 0.0,
-          "unkn1": 0.0,
-          "unkn2": 0.0,
-          "unkn3": 0.0,
-          "unkn4": 0.0,
-          "unkn5": 0.0,
-          "unkn6": 0.0
+          "Flags": 0.0,
+          "PathTranslateType": 0,
+          "PathLength": 0.0,
+          "SpeedX": 0.0,
+          "SpeedY": 0.0,
+          "CoefX": 0.0
         },
         {
           "unkn0": 0.0,
-          "unkn1": 0.0,
-          "unkn2": 0.0,
-          "unkn3": 0.0,
-          "unkn4": 0.0,
-          "unkn5": 0.0,
-          "unkn6": 0.0
+          "Flags": 0.0,
+          "PathTranslateType": 0,
+          "PathLength": 0.0,
+          "SpeedX": 0.0,
+          "SpeedY": 0.0,
+          "CoefX": 0.0
         },
         {
           "unkn0": 0.0,
-          "unkn1": 0.0,
-          "unkn2": 0.0,
-          "unkn3": 0.0,
-          "unkn4": 0.0,
-          "unkn5": 0.0,
-          "unkn6": 0.0
+          "Flags": 0.0,
+          "PathTranslateType": 0,
+          "PathLength": 0.0,
+          "SpeedX": 0.0,
+          "SpeedY": 0.0,
+          "CoefX": 0.0
         },
         {
           "unkn0": 0.0,
-          "unkn1": 0.0,
-          "unkn2": 0.0,
-          "unkn3": 0.0,
-          "unkn4": 0.0,
-          "unkn5": 0.0,
-          "unkn6": 0.0
+          "Flags": 0.0,
+          "PathTranslateType": 0,
+          "PathLength": 0.0,
+          "SpeedX": 0.0,
+          "SpeedY": 0.0,
+          "CoefX": 0.0
         },
         {
           "unkn0": 0.0,
-          "unkn1": 0.0,
-          "unkn2": 0.0,
-          "unkn3": 0.0,
-          "unkn4": 0.0,
-          "unkn5": 0.0,
-          "unkn6": 0.0
+          "Flags": 0.0,
+          "PathTranslateType": 0,
+          "PathLength": 0.0,
+          "SpeedX": 0.0,
+          "SpeedY": 0.0,
+          "CoefX": 0.0
         },
         {
           "unkn0": 0.0,
-          "unkn1": 0.0,
-          "unkn2": 0.0,
-          "unkn3": 0.0,
-          "unkn4": 0.0,
-          "unkn5": 0.0,
-          "unkn6": 0.0
+          "Flags": 0.0,
+          "PathTranslateType": 0,
+          "PathLength": 0.0,
+          "SpeedX": 0.0,
+          "SpeedY": 0.0,
+          "CoefX": 0.0
         },
         {
           "unkn0": 0.0,
-          "unkn1": 0.0,
-          "unkn2": 0.0,
-          "unkn3": 0.0,
-          "unkn4": 0.0,
-          "unkn5": 0.0,
-          "unkn6": 0.0
+          "Flags": 0.0,
+          "PathTranslateType": 0,
+          "PathLength": 0.0,
+          "SpeedX": 0.0,
+          "SpeedY": 0.0,
+          "CoefX": 0.0
         }
       ],
       "nameFlags": 0,
@@ -11614,9 +11745,21 @@
     "PtPathTranslateExpression": {
       "Expression": {
         "version": 5571972,
-        "parsedExpressions": null,
+        "parsedExpressions": [
+          {
+            "expression": "Lerp(20, 16, GLength)",
+            "parameters": [
+              {
+                "parameterNameHash": 1386164193,
+                "constantValue": 0.0,
+                "source": 0
+              }
+            ]
+          }
+        ],
         "expressions": [
           {
+            "IsStringSolver": false,
             "Components": [
               {
                 "type": 0,
@@ -11657,7 +11800,7 @@
             "Version": 5571972,
             "parameterCount": 1,
             "componentsCount": 4,
-            "struct3Count": 0,
+            "SolverFlags": 0,
             "parameters": [
               {
                 "parameterNameHash": 1386164193,
@@ -11695,33 +11838,56 @@
                 }
               }
             ],
+            "stringTokens": null,
             "expressionTree": null
           }
         ]
       },
       "ExpressionBits": {
         "bitCount": 4,
-        "bitNames": null,
+        "bitNames": [
+          "Speed",
+          "SpeedRange",
+          "Coef",
+          "CoefRange"
+        ],
         "bits": [
           0
         ]
       },
       "expressionBits": {
         "bitCount": 4,
-        "bitNames": null,
+        "bitNames": [
+          "Speed",
+          "SpeedRange",
+          "Coef",
+          "CoefRange"
+        ],
         "bits": [
           0
         ]
       },
-      "Field1": 4,
-      "Field2": 2,
-      "Field3": 2,
-      "Field4": 2,
+      "Speed": 4,
+      "SpeedRange": 2,
+      "Coef": 2,
+      "CoefRange": 2,
       "expressions": {
         "version": 5571972,
-        "parsedExpressions": null,
+        "parsedExpressions": [
+          {
+            "expression": "Lerp(20, 16, GLength)",
+            "parameters": [
+              {
+                "parameterNameHash": 1386164193,
+                "constantValue": 0.0,
+                "source": 0
+              }
+            ]
+          }
+        ],
         "expressions": [
           {
+            "IsStringSolver": false,
             "Components": [
               {
                 "type": 0,
@@ -11762,7 +11928,7 @@
             "Version": 5571972,
             "parameterCount": 1,
             "componentsCount": 4,
-            "struct3Count": 0,
+            "SolverFlags": 0,
             "parameters": [
               {
                 "parameterNameHash": 1386164193,
@@ -11800,6 +11966,7 @@
                 }
               }
             ],
+            "stringTokens": null,
             "expressionTree": null
           }
         ]
@@ -11813,12 +11980,12 @@
       "Flags": 0,
       "UScale": 1.0,
       "VScale": 1.0,
-      "WaveFrequency": 1.0,
-      "WaveAmplitude": 0.1,
-      "WaveAmplitudeCoef": 0.0,
-      "WaveOffset": 1.0,
-      "WaveTimer": 0.1,
-      "SpinInit": 0.0,
+      "VerticalFrequency": 1.0,
+      "VerticalAmplitude": 0.1,
+      "VerticalTimer": 0.0,
+      "HorizontalFrequency": 1.0,
+      "HorizontalAmplitude": 0.1,
+      "HorizontalTimer": 0.0,
       "SpinMax": 0.0,
       "SpinTimer": 0.0,
       "SpinTimerCoef": 0.0,
@@ -11962,8 +12129,7 @@
             "frameTime": 100.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       },
       "ClipBits": {
         "bitCount": 7,
@@ -11979,9 +12145,7 @@
           2
         ]
       },
-      "unkn1": {
-        "value": 0
-      },
+      "UserData": 0,
       "clipData": {
         "IsParsed": true,
         "ParsedClip": {
@@ -12113,8 +12277,7 @@
             "frameTime": 100.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       }
     },
     "AttractorExpression": {
@@ -12234,17 +12397,17 @@
           10
         ]
       },
-      "posX": 2,
-      "posY": 2,
-      "posZ": 2,
-      "posX_2": 2,
-      "posY_2": 2,
-      "posZ_2": 2,
-      "attractionForce": 2,
-      "unkn8": 2,
-      "unkn9": 2,
-      "unkn10": 2,
-      "unkn11_Wilds": 2,
+      "AttractPositionX": 2,
+      "AttractPositionY": 2,
+      "AttractPositionZ": 2,
+      "AttractOffsetX": 2,
+      "AttractOffsetY": 2,
+      "AttractOffsetZ": 2,
+      "ForceScale": 2,
+      "ReversalForceScale": 2,
+      "ReversalDistance": 2,
+      "ForceResist": 2,
+      "InfluenceRadius": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -12343,40 +12506,36 @@
       "LowGradingBorder": 0.5
     },
     "Trigger": {
-      "unkn1": 1,
-      "unkn2": {
-        "value": 0
-      },
-      "unkn3": 5.0
+      "Flags": 1,
+      "MaxTriggerNum": 0,
+      "SpeedThreshold": 5.0
     },
     "DepthOcclusion": {
-      "Flags": 5
+      "Attribute": 5
     },
     "DepthOperator": {
-      "unkn0": 72,
-      "unkn1": 0.0,
-      "unkn2": 0.0,
-      "unkn3": 0.0,
-      "unkn4": 0.25,
-      "unkn5": {
-        "value": 1115708457
+      "Attribute": 72,
+      "FrontDistance": 0.0,
+      "BackDistance": 0.0,
+      "BounceRate": 0.0,
+      "Distance": 0.25,
+      "YNormalRange": 64.18,
+      "Parameter4": 0.0,
+      "TimeStuck": {
+        "s": 0.0,
+        "r": 0.0
       },
-      "mhws_unkn1": 0.0,
-      "unkn6": 0.0,
-      "unkn7": {
-        "value": 0
+      "DripSpeed": {
+        "s": 0.0,
+        "r": 0.0
       },
-      "unkn8": 0.0,
-      "unkn9": {
-        "value": 0
+      "DripLength": {
+        "s": 0.0,
+        "r": 0.0
       },
-      "radians10": 0.0,
-      "mhws_unkn2": {
-        "value": 0
-      },
-      "unkn11": 0.0,
-      "unkn12": {
-        "value": 0
+      "DripSpeedCoef": {
+        "s": 0.0,
+        "r": 0.0
       }
     },
     "DistortionExpression": {
@@ -12523,11 +12682,11 @@
           0
         ]
       },
-      "unkn1": 2,
-      "unkn2": 2,
-      "unkn3": 2,
-      "unkn4": 2,
-      "unkn5": 2,
+      "Influence": 2,
+      "SpecularPower": 2,
+      "SpecularIntensity": 2,
+      "SpecularColor": 2,
+      "SpecularAlpha": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -12659,25 +12818,25 @@
       }
     },
     "EmitMask": {
-      "mask": 1024
+      "MaskBit": 1024
     },
     "EmitterHSV": {
       "Flags": 1,
       "Hue": 0,
-      "color": {
+      "Saturate": {
         "rgba": 100
       },
       "Range1": {
-        "r": 100,
-        "s": 100
+        "s": 100,
+        "r": 100
       },
       "Range2": {
-        "r": 720,
-        "s": 100
+        "s": 720,
+        "r": 100
       },
       "Range3": {
-        "r": 100,
-        "s": 100
+        "s": 100,
+        "r": 100
       },
       "Group1": {
         "x": 0,
@@ -12814,27 +12973,6 @@
         ],
         "bits": []
       },
-      "emitRate": 1,
-      "unkn2": 2,
-      "unkn3": 2,
-      "unkn4": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "unkn7": 2,
-      "unkn8": 2,
-      "unkn9": 2,
-      "unkn10": 2,
-      "unkn11": 2,
-      "unkn12": 2,
-      "unkn13": 2,
-      "unkn14": 2,
-      "unkn15": 2,
-      "unkn16": 2,
-      "unkn17": 2,
-      "unkn18": 2,
-      "unkn19": 2,
-      "unkn20": 2,
-      "unkn21": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -12968,73 +13106,47 @@
     "FluidParticle2DSimulator": {
       "ParentBone": null,
       "Flags": 9240,
-      "unkn1": 256,
-      "unkn2": 256,
-      "unkn3": 2,
-      "unkn4": 10,
-      "unkn5": 0.075,
-      "unkn6": {
-        "value": 0
-      },
-      "unkn7": 3.0,
-      "unkn8": 20.0,
-      "unkn9": {
-        "value": 0
-      },
-      "unkn10": {
-        "value": 0
-      },
-      "unkn11": 0.5,
-      "unkn12": 0.1,
-      "unkn13": {
-        "value": 0
-      },
-      "unkn14": 0.5,
-      "unkn15": 0.0,
-      "unkn16": 30.0,
-      "unkn17": 0.05,
-      "unkn18": 0.8,
-      "unkn19": 0.4,
-      "unkn20": 1.0,
-      "unkn21": 0.03,
-      "unkn22": {
-        "value": 0
-      },
-      "unkn23": 1.1,
-      "unkn24": {
-        "value": 0
-      },
-      "unkn25": 0.001,
-      "unkn26": {
-        "value": 0
-      },
-      "unkn27": {
-        "value": 0
-      },
-      "unkn28": {
-        "value": 0
-      },
-      "unkn29": {
-        "value": 0
-      },
-      "unkn30": 0.2,
-      "unkn31": 0.2,
-      "unkn32": {
-        "value": 0
-      },
-      "unkn33": 0.0,
-      "unkn34": 0.0,
-      "unkn35": 0.02,
-      "unkn36": 5,
-      "unkn37": 5,
-      "unkn38": 1,
-      "unkn39": {
-        "value": 0
-      },
-      "unkn40": {
-        "value": 0
-      },
-      "dataCount": 2,
+      "GridResolutionX": 256,
+      "GridResolutionY": 256,
+      "VisualResolutionScale": 2,
+      "JacobiIterationCount": 10,
+      "SwirlCoefficient": 0.075,
+      "VortexelWindTransitionRate": 0.0,
+      "VortexelWindTransitionThreshold": 3.0,
+      "VortexelWindMaxSpeed": 20.0,
+      "VortexelWindStartFrame": 0,
+      "VortexelWindTransitionFrame": 0,
+      "EdgeDropoff": 0.5,
+      "PostEdgeDropoff": 0.1,
+      "DensityColorMin": 0.0,
+      "DensityColorMax": 0.5,
+      "DensityAlphaMin": 0.0,
+      "DensityAlphaMax": 30.0,
+      "Dissipation": 0.05,
+      "SourceDensityDecayCoef": 0.8,
+      "SourceVelocityDecayCoef": 0.4,
+      "SourceDensityScale": 1.0,
+      "SourceVelocityScale": 0.03,
+      "SourcePressureScale": 0.0,
+      "ParticleRangeScale": 1.1,
+      "WaterVelocityScale": 0.0,
+      "WaterVelocityAddRate": 0.001,
+      "WaterMinPosX": 0.0,
+      "WaterMinPosZ": 0.0,
+      "WaterMaxPosX": 0.0,
+      "WaterMaxPosZ": 0.0,
+      "DepthCollisionZWidth": 0.2,
+      "VortexelCollisionZWidth": 0.2,
+      "VortexelCollisionZOffset": 0.0,
+      "InternalInherit": 0.0,
+      "Buoyancy": 0.0,
+      "VelocityLimit": 0.02,
+      "TraceSplitNumVel": 5,
+      "TraceSplitNumDensity": 5,
+      "MotionBlurIteration": 1,
+      "MotionBlurScale": 0.0,
+      "MotionBlurThresholdUVSpeed": 0.0,
+      "ColorMapRampKeyNum": 2,
       "str1": "",
       "str2": "",
       "str3": "",
@@ -13052,10 +13164,10 @@
       ]
     },
     "MeshEmitter": {
-      "Flags": 64,
+      "Attribute": 64,
       "YNormalRange": 45.0,
-      "PartsNumber": 0,
-      "ClusterNumber": 0,
+      "PartsNo": 0,
+      "ClusterNo": 0,
       "RotationOrder": 2,
       "LocalScale": {
         "X": 1.0,
@@ -13095,28 +13207,60 @@
     },
     "Noise": {
       "LowFrequency": {
-        "s": 0.2,
-        "r": 0.1
+        "center": 0.2,
+        "spread": 0.1
       },
       "LowFrequencyWidth": {
-        "s": 0.1,
-        "r": 0.1
+        "center": 0.1,
+        "spread": 0.1
       },
       "HighFrequency": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       },
       "HighFrequencyWidth": {
-        "s": 0.0,
-        "r": 0.0
+        "center": 0.0,
+        "spread": 0.0
       }
     },
     "NoiseExpression": {
       "Expression": {
         "version": 5571972,
-        "parsedExpressions": null,
+        "parsedExpressions": [
+          {
+            "expression": "(Lerp(0.1, 10, GOAL) * SmoothStep(0, 60, TIMER))",
+            "parameters": [
+              {
+                "parameterNameHash": 922667669,
+                "constantValue": 0.0,
+                "source": 0
+              },
+              {
+                "parameterNameHash": 2589222962,
+                "constantValue": 0.0,
+                "source": 2
+              }
+            ]
+          },
+          {
+            "expression": "(Lerp(0.1, 5, GOAL) * SmoothStep(0, 60, TIMER))",
+            "parameters": [
+              {
+                "parameterNameHash": 922667669,
+                "constantValue": 0.0,
+                "source": 0
+              },
+              {
+                "parameterNameHash": 2589222962,
+                "constantValue": 0.0,
+                "source": 2
+              }
+            ]
+          }
+        ],
         "expressions": [
           {
+            "IsStringSolver": false,
             "Components": [
               {
                 "type": 0,
@@ -13197,7 +13341,7 @@
             "Version": 5571972,
             "parameterCount": 2,
             "componentsCount": 9,
-            "struct3Count": 0,
+            "SolverFlags": 0,
             "parameters": [
               {
                 "parameterNameHash": 922667669,
@@ -13275,9 +13419,11 @@
                 }
               }
             ],
+            "stringTokens": null,
             "expressionTree": null
           },
           {
+            "IsStringSolver": false,
             "Components": [
               {
                 "type": 0,
@@ -13358,7 +13504,7 @@
             "Version": 5571972,
             "parameterCount": 2,
             "componentsCount": 9,
-            "struct3Count": 0,
+            "SolverFlags": 0,
             "parameters": [
               {
                 "parameterNameHash": 922667669,
@@ -13436,13 +13582,23 @@
                 }
               }
             ],
+            "stringTokens": null,
             "expressionTree": null
           }
         ]
       },
       "ExpressionBits": {
         "bitCount": 8,
-        "bitNames": null,
+        "bitNames": [
+          "LowFrequency",
+          "LowFrequencyRange",
+          "LowFrequencyWidth",
+          "LowFrequencyWidthRange",
+          "HighFrequency",
+          "HighFrequencyRange",
+          "HighFrequencyWidth",
+          "HighFrequencyWidthRange"
+        ],
         "bits": [
           2,
           6
@@ -13450,25 +13606,66 @@
       },
       "expressionBits": {
         "bitCount": 8,
-        "bitNames": null,
+        "bitNames": [
+          "LowFrequency",
+          "LowFrequencyRange",
+          "LowFrequencyWidth",
+          "LowFrequencyWidthRange",
+          "HighFrequency",
+          "HighFrequencyRange",
+          "HighFrequencyWidth",
+          "HighFrequencyWidthRange"
+        ],
         "bits": [
           2,
           6
         ]
       },
-      "unkn1": 2,
-      "unkn2": 2,
-      "unkn3": 2,
-      "unkn4": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "unkn7": 2,
-      "unkn8": 2,
+      "LowFrequency": 2,
+      "LowFrequencyRange": 2,
+      "LowFrequencyWidth": 2,
+      "LowFrequencyWidthRange": 2,
+      "HighFrequency": 2,
+      "HighFrequencyRange": 2,
+      "HighFrequencyWidth": 2,
+      "HighFrequencyWidthRange": 2,
       "expressions": {
         "version": 5571972,
-        "parsedExpressions": null,
+        "parsedExpressions": [
+          {
+            "expression": "(Lerp(0.1, 10, GOAL) * SmoothStep(0, 60, TIMER))",
+            "parameters": [
+              {
+                "parameterNameHash": 922667669,
+                "constantValue": 0.0,
+                "source": 0
+              },
+              {
+                "parameterNameHash": 2589222962,
+                "constantValue": 0.0,
+                "source": 2
+              }
+            ]
+          },
+          {
+            "expression": "(Lerp(0.1, 5, GOAL) * SmoothStep(0, 60, TIMER))",
+            "parameters": [
+              {
+                "parameterNameHash": 922667669,
+                "constantValue": 0.0,
+                "source": 0
+              },
+              {
+                "parameterNameHash": 2589222962,
+                "constantValue": 0.0,
+                "source": 2
+              }
+            ]
+          }
+        ],
         "expressions": [
           {
+            "IsStringSolver": false,
             "Components": [
               {
                 "type": 0,
@@ -13549,7 +13746,7 @@
             "Version": 5571972,
             "parameterCount": 2,
             "componentsCount": 9,
-            "struct3Count": 0,
+            "SolverFlags": 0,
             "parameters": [
               {
                 "parameterNameHash": 922667669,
@@ -13627,9 +13824,11 @@
                 }
               }
             ],
+            "stringTokens": null,
             "expressionTree": null
           },
           {
+            "IsStringSolver": false,
             "Components": [
               {
                 "type": 0,
@@ -13710,7 +13909,7 @@
             "Version": 5571972,
             "parameterCount": 2,
             "componentsCount": 9,
-            "struct3Count": 0,
+            "SolverFlags": 0,
             "parameters": [
               {
                 "parameterNameHash": 922667669,
@@ -13788,6 +13987,7 @@
                 }
               }
             ],
+            "stringTokens": null,
             "expressionTree": null
           }
         ]
@@ -13806,8 +14006,8 @@
         "Z": 0.0
       },
       "BounceNum": {
-        "r": 1,
-        "s": 1
+        "s": 1,
+        "r": 1
       },
       "BounceRate": {
         "s": 0.4,
@@ -13819,30 +14019,24 @@
         "Z": 0.0
       },
       "IdleTime": {
-        "r": 0,
-        "s": 0
+        "s": 0,
+        "r": 0
       }
     },
     "PlayEfx": {
       "efxPath": "Art/VFX/EffectEditor/Enemy/em_cm/em_ground/11_em_land_ss_001.efx"
     },
     "PtAngularVelocity3D": {
-      "unkn1": {
+      "Flags": {
         "value": 0
       },
-      "unkn2": 0.0,
-      "unkn3": 1.0,
-      "unkn4": {
-        "value": 0
-      },
-      "unkn5": {
-        "value": 0
-      },
-      "unkn6": {
-        "value": 0
-      },
-      "unkn7": 1.0,
-      "unkn8": 1.0
+      "AddRadius": 0.0,
+      "AddRadiusCoef": 1.0,
+      "AddRotationAxisX": 0.0,
+      "AddRotationAxisY": 0.0,
+      "AddRotationAxisZ": 0.0,
+      "AddRotationRate": 1.0,
+      "AddRotationCoef": 1.0
     },
     "PtAngularVelocity3DExpression": {
       "Expression": {
@@ -13932,13 +14126,13 @@
           3
         ]
       },
-      "unkn1": 2,
-      "unkn2": 2,
-      "unkn3": 2,
-      "unkn4": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "unkn7": 2,
+      "AddRotationAxisX": 2,
+      "AddRotationAxisY": 2,
+      "AddRotationAxisZ": 2,
+      "AddRotationRate": 2,
+      "AddRotationCoef": 2,
+      "AddRadius": 2,
+      "AddRadiusCoef": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -14014,13 +14208,15 @@
       }
     },
     "PtTransform2D": {
-      "unkn0": 0.0,
-      "unkn1": 0.0,
-      "unkn2": {
-        "value": 0
+      "Position": {
+        "X": 0.0,
+        "Y": 0.0
       },
-      "unkn3": 1.0,
-      "unkn4": 1.0
+      "LocalRotation": 0.0,
+      "Scale": {
+        "X": 1.0,
+        "Y": 1.0
+      }
     },
     "PtTransform2DClip": {
       "Clip": {
@@ -14185,8 +14381,7 @@
             "frameTime": 10.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       },
       "ClipBits": {
         "bitCount": 5,
@@ -14204,9 +14399,7 @@
           4
         ]
       },
-      "unkn1": {
-        "value": 0
-      },
+      "UserData": 0,
       "clipData": {
         "IsParsed": true,
         "ParsedClip": {
@@ -14369,12 +14562,11 @@
             "frameTime": 10.0,
             "type": 2
           }
-        ],
-        "interpolationData": []
+        ]
       }
     },
     "RenderTarget": {
-      "unkn_toggle": 0,
+      "Flags": 0,
       "rtexPath": "Art/VFX/Mesh/PL/Collab01/11_collab01_pm_000_RT.rtex"
     },
     "DrawSubscene": {},
@@ -14400,31 +14592,31 @@
       "Alpha": 1.0,
       "UseGreenChLife": false,
       "GreenChAppearFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "GreenChKeepFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "GreenChVanishFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "GreenChLighting": false,
       "GreenChLifeType": 0,
       "UseRedChLife": 0,
       "RedChAppearFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "RedChKeepFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "RedChVanishFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "RedChLighting": true,
       "RedChLifeType": 0
@@ -14595,28 +14787,28 @@
           4
         ]
       },
-      "particleColor": 2,
-      "unkn2": 2,
-      "colorIntensityGreen": 2,
-      "colorSaturate": 2,
-      "unkn5": 4,
-      "particleColor2": 2,
-      "unkn7": 2,
-      "colorIntensityRed": 2,
-      "alpha1": 2,
-      "alpha2": 2,
-      "unkn11": 2,
-      "unkn12": 2,
-      "unkn13": 2,
-      "unkn14": 2,
-      "unkn15": 2,
-      "unkn16": 2,
-      "unkn17": 2,
-      "unkn18": 2,
-      "unkn19": 2,
-      "unkn20": 2,
-      "unkn21": 2,
-      "unkn22": 2,
+      "GreenChColor": 2,
+      "GreenChAlpha": 2,
+      "GreenChIntensity": 2,
+      "GreenChSaturate": 2,
+      "GreenChCurve": 4,
+      "RedChColor": 2,
+      "RedChAlpha": 2,
+      "RedChIntensity": 2,
+      "RedChAlphaToB": 2,
+      "Alpha": 2,
+      "GreenChAppearFrameMin": 2,
+      "GreenChAppearFrameMax": 2,
+      "GreenChKeepFrameMin": 2,
+      "GreenChKeepFrameMax": 2,
+      "GreenChVanishFrameMin": 2,
+      "GreenChVanishFrameMax": 2,
+      "RedChAppearFrameMin": 2,
+      "RedChAppearFrameMax": 2,
+      "RedChKeepFrameMin": 2,
+      "RedChKeepFrameMax": 2,
+      "RedChVanishFrameMin": 2,
+      "RedChVanishFrameMax": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -14751,8 +14943,8 @@
       "SpecularColor": {
         "rgba": 4294967295
       },
-      "mhws_unkn": 1.0,
       "SpecularIntensity": 1.0,
+      "SpecularCurve": 1.0,
       "SheetColor": {
         "rgba": 4294967295
       },
@@ -14761,44 +14953,44 @@
       "Alpha": 1.0,
       "UseSpecularLife": false,
       "SpecularAppearFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "SpecularKeepFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "SpecularVanishFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "SpecularLifeType": 0,
       "UseSheetLife": 0,
       "SheetAppearFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "SheetKeepFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "SheetVanishFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "SheetLifeType": 0,
       "UseGtoBLife": 0,
       "GtoBAppearFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "GtoBKeepFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "GtoBVanishFrame": {
-        "r": 0,
-        "s": 0
+        "min": 0,
+        "extra": 0
       },
       "GtoBLifeType": 0
     },
@@ -14968,33 +15160,33 @@
           2
         ]
       },
-      "particleColor": 2,
-      "unkn2": 2,
-      "colorIntensityGreen": 2,
-      "colorSaturate": 2,
-      "unkn5": 2,
-      "particleColor2": 2,
-      "unkn7": 2,
-      "colorIntensityRed": 2,
-      "alpha1": 2,
-      "alpha2": 2,
-      "unkn11": 2,
-      "unkn12": 2,
-      "unkn13": 2,
-      "unkn14": 2,
-      "unkn15": 2,
-      "unkn16": 2,
-      "unkn17": 2,
-      "unkn18": 2,
-      "unkn19": 2,
-      "unkn20": 2,
-      "unkn21": 2,
-      "unkn22": 2,
-      "unkn23": 2,
-      "unkn24": 2,
-      "unkn25": 2,
-      "unkn26": 2,
-      "unkn27": 2,
+      "SpecularColor": 2,
+      "SpecularAlpha": 2,
+      "SpecularIntensity": 2,
+      "SpecularCurve": 2,
+      "SheetColor": 2,
+      "SheetAlpha": 2,
+      "SheetIntensity": 2,
+      "GtoB": 2,
+      "Alpha": 2,
+      "SpecularAppearFrameMin": 2,
+      "SpecularAppearFrameMax": 2,
+      "SpecularKeepFrameMin": 2,
+      "SpecularKeepFrameMax": 2,
+      "SpecularVanishFrameMin": 2,
+      "SpecularVanishFrameMax": 2,
+      "SheetAppearFrameMin": 2,
+      "SheetAppearFrameMax": 2,
+      "SheetKeepFrameMin": 2,
+      "SheetKeepFrameMax": 2,
+      "SheetVanishFrameMin": 2,
+      "SheetVanishFrameMax": 2,
+      "GtoBAppearFrameMin": 2,
+      "GtoBAppearFrameMax": 2,
+      "GtoBKeepFrameMin": 2,
+      "GtoBKeepFrameMax": 2,
+      "GtoBVanishFrameMin": 2,
+      "GtoBVanishFrameMax": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -15126,29 +15318,23 @@
       }
     },
     "PtFreezer": {
-      "unkn0": 0,
-      "unkn1": 0,
-      "unkn2": 0,
-      "unkn3": 0,
-      "unkn4": 20,
-      "unkn5": 1,
-      "unkn6": {
-        "value": 0
-      },
-      "unkn7": {
-        "value": 0
-      },
-      "unkn8": 0,
-      "unkn9": {
-        "value": 0
-      }
+      "FrozenFrameS": 0,
+      "FrozenFrameR": 0,
+      "UnFreezeFrameS": 0,
+      "UnFreezeFrameR": 0,
+      "IncrementFrozenFrame": 20,
+      "IncrementPerIndex": 1,
+      "ReFreezeFrameS": 0,
+      "ReFreezeFrameR": 0,
+      "FreezeFrameS": 0,
+      "FreezeFrameR": 0
     },
     "AssignCSV": {
       "RandomizeIndexOrder": false,
       "UseTableRange": true,
-      "mTableRange": {
-        "r": 0,
-        "s": 0
+      "TableRange": {
+        "s": 0,
+        "r": 0
       },
       "efcsvPostionListPath": "Art/VFX/Mesh/Props/gm012/gm012_001/11_m012_001_01_csv.efcsv",
       "efcsvRotationListPath": "",
@@ -15156,23 +15342,13 @@
       "efcsvColorListPath": ""
     },
     "DestinationCSV": {
-      "unkn1": 2,
-      "unkn2": {
-        "value": 0
-      },
-      "unkn3": {
-        "value": 0
-      },
-      "unkn4": 5,
-      "unkn5": {
-        "value": 15
-      },
-      "unkn6": {
-        "value": 0
-      },
-      "unkn7": {
-        "value": 0
-      },
+      "Data": 2,
+      "TableRangeS": 0,
+      "TableRangeR": 0,
+      "InterpolateFrameS": 5,
+      "InterpolateFrameR": 15,
+      "InterpolateDelayFrameS": 0,
+      "InterpolateDelayFrameR": 0,
       "efcsvPath": "Art/VFX/Mesh/Enemy/em0070/Shell/11_em0070_01_Hologram.efcsv",
       "unknPath2": "",
       "unknPath3": "",
@@ -15202,16 +15378,16 @@
         "r": 0.0
       },
       "KillParticleHeight": "Infinity",
-      "uknByte": 0
+      "KillOnSnapFailure": 0
     },
     "RepeatArea": {
-      "Flags": 0,
-      "Area": {
+      "Pack": 0,
+      "Size": {
         "X": 5.0,
         "Y": 5.0,
         "Z": 5.0
       },
-      "Unkn": 0.8
+      "FadeoutStart": 0.8
     },
     "ScaleAnimExpression": {
       "Expression": {
@@ -15363,14 +15539,14 @@
           0
         ]
       },
-      "scale": 2,
-      "scaleRand": 2,
-      "unkn3": 2,
-      "unkn4": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "unkn7": 2,
-      "unkn8": 2,
+      "SizeScalarAdd": 2,
+      "SizeScalarAddRange": 2,
+      "SizeXAdd": 2,
+      "SizeXAddRange": 2,
+      "SizeYAdd": 2,
+      "SizeYAddRange": 2,
+      "SizeZAdd": 2,
+      "SizeZAddRange": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -15511,8 +15687,8 @@
       "FarScale": 1.0
     },
     "Listener": {
-      "Unkn1": 18,
-      "Unkn2": 1
+      "Flags": 18,
+      "EmitterIndex": 1
     },
     "ShaderSettingsExpression": {
       "Expression": {
@@ -15770,18 +15946,18 @@
           3
         ]
       },
-      "ukn1": 2,
-      "ukn2": 2,
-      "ukn3": 2,
-      "ukn4": 4,
-      "ukn5": 2,
-      "ukn6": 2,
-      "ukn7": 2,
-      "ukn8": 2,
-      "ukn9": 2,
-      "ukn10": 2,
-      "ukn11": 2,
-      "ukn12": 2,
+      "SoftParticleDist": 2,
+      "AlphaCoverage": 2,
+      "LightShadowRatio": 2,
+      "BackfaceLightRatio": 4,
+      "LightingGrayscaleRatio": 2,
+      "LightingOffsetX": 2,
+      "LightingOffsetY": 2,
+      "LightingOffsetZ": 2,
+      "LightingVelocityOffset": 2,
+      "DistanceBias": 2,
+      "PriorityBias": 2,
+      "StencilTarget": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -16064,103 +16240,99 @@
         "mdfPath": "Art/VFX/Mesh/Common/PrimitiveMaterial/solidexp/11_solidexp_liquid_00.mdf2",
         "mmtrPath": "MaterialShader/Variation/VFX_ParticleMaterial_SolidExp.mmtr",
         "propDataSize": 0,
-        "properties": [],
         "texBlockSize": 0,
-        "texPaths": [],
         "Version": 5571972
       }
     },
     "TypeLightning3D": {
       "ParentBone": "Neck3",
-      "unknBitFlag": 0,
-      "color0": {
+      "BlendTypeParamsFlags": 0,
+      "Color": {
         "rgba": 4293651386
       },
-      "color1": {
+      "ColorRange": {
         "rgba": 4294967295
       },
-      "unkn2_0": 3.0,
-      "unkn2_1": 0.0,
-      "unkn2_2": {
-        "value": 0
-      },
-      "unkn2_3": 0.0,
-      "sb_unkn1": {
+      "ColorRate": 3.0,
+      "Intensity": 0.0,
+      "EdgeBlendRange": 0.0,
+      "AlphaRate": 0.0,
+      "Flags": {
         "b1": 160,
         "b2": 0,
         "b3": 5,
         "b4": 0
       },
-      "unkn2_4": 1.0,
-      "unkn2_5": 5.0,
-      "unkn2_6": 0.0,
-      "unkn2_7": 1.0,
-      "unkn2_8": 0.0,
-      "unkn2_9": 360.0,
-      "unkn2_10": 0.0,
-      "unkn2_11": 5,
-      "unkn2_12": 1,
-      "unkn2_13": 1,
-      "unkn2_14": 1,
-      "unkn2_15": 1,
-      "unkn2_16": 1.0,
-      "unkn2_17": 0.0,
-      "unkn2_18": 1.0,
-      "unkn2_19": 0.0,
-      "unkn2_20": 0.2,
-      "unkn2_21": 0.0,
-      "unkn2_22": 1.0,
-      "unkn2_23": 0.0,
-      "unkn2_24": 1.0,
-      "unkn2_25": 0.0,
-      "unkn2_26": 0.2,
-      "unkn2_27": 0.0,
-      "unkn2_28": 0.5,
-      "unkn2_29": 0.0,
-      "unkn2_30": 180.0,
-      "unkn2_31": 0.0,
-      "unkn2_32": 1.0,
-      "unkn2_33": 0.0,
-      "unkn2_34": 0.5,
-      "unkn2_35": 0.0,
-      "unkn2_36": 1.0,
-      "unkn2_37": 0.0,
-      "unkn2_38": 1.0,
-      "unkn2_39": 0.0,
-      "unkn2_40": 0.5,
-      "unkn2_41": 0.0,
-      "unkn2_42": 0.0,
-      "unkn2_43": 0.45,
-      "unkn2_44": 0.0,
-      "unkn2_45": 0.0,
-      "unkn2_46": 0.0,
-      "unkn2_47": 1.0,
-      "unkn2_48": 0,
-      "unkn2_49": 2,
-      "unkn2_50": 0.0,
-      "unkn2_51": 0.0,
-      "unkn2_52": 0.0,
-      "unkn2_53": 0.0,
-      "unkn2_54": 0.0,
-      "unkn2_55": 0.0,
-      "unkn2_56": 0.2,
-      "unkn2_57": 1.0,
-      "unkn2_58": 2.0,
-      "unkn2_59": 1.0,
-      "unkn2_60": 1.0,
-      "unkn2_61": 0.15,
-      "unkn2_62": 0.15,
-      "unkn2_63": 0.0,
-      "dd2_unkn": 0.0,
-      "unkn2_64": 0,
-      "unkn2_65": 0,
-      "unkn2_66": 0,
-      "unkn2_67": 0.0,
-      "unkn2_68": 0.0,
-      "unkn2_69": 0.0,
-      "unkn2_70": 0,
-      "unkn2_71": 0.0,
-      "unkn2_72": 3e-45,
+      "ShadowMultiplier": 1.0,
+      "RingRadiusS": 5.0,
+      "RingRadiusR": 0.0,
+      "RingStartAngleS": 1.0,
+      "RingStartAngleR": 0.0,
+      "RingCircleRangeS": 360.0,
+      "RingCircleRangeR": 0.0,
+      "DivisionBufferNum": 5,
+      "SectionDivideNumS": 1,
+      "SectionDivideNumR": 1,
+      "SubSectionDivideNumS": 1,
+      "SubSectionDivideNumR": 1,
+      "SectionSinScaleS": 1.0,
+      "SectionSinScaleR": 0.0,
+      "SectionCosScaleS": 1.0,
+      "SectionCosScaleR": 0.0,
+      "SectionHeightScaleS": 0.2,
+      "SectionHeightScaleR": 0.0,
+      "SubSectionSinScaleS": 1.0,
+      "SubSectionSinScaleR": 0.0,
+      "SubSectionCosScaleS": 1.0,
+      "SubSectionCosScaleR": 0.0,
+      "SubSectionHeightScaleS": 0.2,
+      "SubSectionHeightScaleR": 0.0,
+      "AttractPosS": 0.5,
+      "AttractPosR": 0.0,
+      "AttractAngleS": 180.0,
+      "AttractAngleR": 0.0,
+      "AttractRateS": 1.0,
+      "AttractRateR": 0.0,
+      "InitialWidthS": 0.5,
+      "InitialWidthR": 0.0,
+      "BetweenWidthS": 1.0,
+      "BetweenWidthR": 0.0,
+      "TerminalWidthS": 1.0,
+      "TerminalWidthR": 0.0,
+      "WidthScaleS": 0.5,
+      "WidthScaleR": 0.0,
+      "InitialPositionX": 0.0,
+      "InitialPositionY": 0.45,
+      "InitialPositionZ": 0.0,
+      "AddVelocityS": 0.0,
+      "AddVelocityR": 0.0,
+      "AddVelocityCoefS": 1.0,
+      "AddVelocityCoefR": 0.0,
+      "RotationOrder": 2,
+      "RotationXS": 0.0,
+      "RotationXR": 0.0,
+      "RotationYS": 0.0,
+      "RotationYR": 0.0,
+      "RotationZS": 0.0,
+      "RotationZR": 0.0,
+      "EdgeFadePosition": 0.2,
+      "EdgeFadeRate": 1.0,
+      "TextureRepeatNum": 2.0,
+      "FadeByTwistMin": 1.0,
+      "FadeByTwistMax": 1.0,
+      "RangeXS": 0.15,
+      "RangeXR": 0.15,
+      "RangeYS": 0.0,
+      "RangeYR": 0.0,
+      "RangeZS": 0.0,
+      "RangeZR": 0.0,
+      "ShapeType": 0,
+      "RangeDivideNum": 0.0,
+      "DivideAxis": 0.0,
+      "LocalRotationX": 0.0,
+      "LocalRotationY": 0.0,
+      "LocalRotationZ": 0.0,
+      "InitialShapeRotationOrder": 3e-45,
       "boneName": "Neck3"
     },
     "TypeLightning3DExpression": {
@@ -16313,53 +16485,53 @@
         ]
       },
       "color": 2,
-      "unkn2": 2,
-      "unkn3": 2,
-      "unkn4": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "terminalPosX": 2,
-      "terminalPosY": 2,
-      "terminalPosZ": 4,
-      "unkn10": 2,
-      "unkn11": 2,
-      "unkn12": 2,
-      "unkn13": 2,
-      "unkn14": 2,
-      "unkn15": 2,
-      "unkn16": 2,
-      "unkn17": 2,
-      "unkn18": 2,
-      "unkn19": 2,
-      "unkn20": 2,
-      "unkn21": 2,
-      "unkn22": 2,
-      "unkn23": 2,
-      "unkn24": 2,
-      "unkn25": 2,
-      "unkn26": 2,
-      "unkn27": 2,
-      "unkn28": 2,
-      "unkn29": 2,
-      "unkn30": 2,
-      "unkn31": 2,
-      "unkn32": 2,
-      "unkn33": 2,
-      "unkn34": 2,
-      "unkn35": 2,
-      "unkn36": 2,
-      "unkn37": 2,
-      "unkn38": 2,
-      "unkn39": 2,
-      "unkn40": 2,
-      "unkn41": 2,
-      "unkn42": 2,
-      "unkn43": 2,
-      "unkn44": 2,
-      "unkn45": 2,
-      "unkn46": 2,
-      "unkn47": 2,
-      "unkn48": 2,
+      "ColorAlpha": 2,
+      "ColorRange": 2,
+      "ColorRangeAlpha": 2,
+      "ColorRateEmissionRateContrastRateInnerIntensityMultiplyColorRate": 2,
+      "BackIntensityOuterIntensityMultiplyBlackRate": 2,
+      "InitialPositionX": 2,
+      "InitialPositionY": 2,
+      "InitialPositionZ": 4,
+      "InitialWidth": 2,
+      "InitialWidthRange": 2,
+      "BetweenWidth": 2,
+      "BetweenWidthRange": 2,
+      "TerminalWidth": 2,
+      "TerminalWidthRange": 2,
+      "WidthScale": 2,
+      "WidthScaleRange": 2,
+      "AddVelocity": 2,
+      "AddVelocityRange": 2,
+      "AddVelocityCoef": 2,
+      "AddVelocityCoefRange": 2,
+      "RotationX": 2,
+      "RotationXRange": 2,
+      "RotationY": 2,
+      "RotationYRange": 2,
+      "RotationZ": 2,
+      "RotationZRange": 2,
+      "RingRadius": 2,
+      "RingRadiusRange": 2,
+      "RingStartAngle": 2,
+      "RingStartAngleRange": 2,
+      "SectionDivideNum": 2,
+      "SectionDivideNumRange": 2,
+      "SectionSinScale": 2,
+      "SectionSinScaleRange": 2,
+      "SectionCosScale": 2,
+      "SectionCosScaleRange": 2,
+      "SectionHeightScale": 2,
+      "SectionHeightScaleRange": 2,
+      "SubSectionDivideNum": 2,
+      "SubSectionDivideNumRange": 2,
+      "SubSectionSinScale": 2,
+      "SubSectionSinScaleRange": 2,
+      "SubSectionCosScale": 2,
+      "SubSectionCosScaleRange": 2,
+      "SubSectionHeightScale": 2,
+      "SubSectionHeightScaleRange": 2,
+      "TextureRepeatNum": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -16474,67 +16646,101 @@
       }
     },
     "TypeLightningExpensive": {
-      "data": [
-        0,
-        4294967295,
-        4294967295,
-        1065353216,
-        0,
-        0,
-        0,
-        3114,
-        1065353216,
-        1,
-        0,
-        1066192077,
-        1036831949,
-        1076887552,
-        1048576000,
-        1065353216,
-        0,
-        4,
-        0,
-        1056964608,
-        0,
-        1056964608,
-        0,
-        1065353216,
-        0,
-        1056964608,
-        1065353216,
-        0,
-        1065353216,
-        0,
-        1065353216,
-        0,
-        1065353216,
-        0,
-        2,
-        0,
-        4294967295,
-        1090519039,
-        1090519039,
-        1065353216,
-        1065353216,
-        1065353216,
-        1048576000,
-        1048576000,
-        1065353216,
-        1065353216
-      ]
+      "BlendTypeParamsFlags": 0,
+      "Color": {
+        "rgba": 4294967295
+      },
+      "ColorRange": {
+        "rgba": 4294967295
+      },
+      "ColorRate": 1.0,
+      "Intensity": 0.0,
+      "EdgeBlendRange": 0.0,
+      "AlphaRate": 0.0,
+      "Flags": 3114,
+      "ShadowMultiplier": 1.0,
+      "LightningType": 1,
+      "ShadowType": 0,
+      "UniformScale": {
+        "s": 1.1,
+        "r": 0.1
+      },
+      "Length": {
+        "s": 2.75,
+        "r": 0.25
+      },
+      "Width": {
+        "s": 1.0,
+        "r": 0.0
+      },
+      "DivNum": {
+        "s": 4,
+        "r": 0
+      },
+      "CurveWidth": {
+        "s": 0.5,
+        "r": 0.0
+      },
+      "CurveWidthCoef": {
+        "s": 0.5,
+        "r": 0.0
+      },
+      "FadeSharpness": {
+        "s": 1.0,
+        "r": 0.0
+      },
+      "TextureRepeatNum": 0.5,
+      "HNoiseAmp": {
+        "s": 1.0,
+        "r": 0.0
+      },
+      "VNoiseAmp": {
+        "s": 1.0,
+        "r": 0.0
+      },
+      "NoiseFrequency": {
+        "s": 1.0,
+        "r": 0.0
+      },
+      "DivergenceAngle": {
+        "s": 1.0,
+        "r": 0.0
+      },
+      "SectionNum": {
+        "s": 2,
+        "r": 0
+      },
+      "ColorPlaceHead": {
+        "rgba": 4294967295
+      },
+      "ColorPlacePlace1": {
+        "rgba": 1090519039
+      },
+      "ColorPlacePlace2": {
+        "rgba": 1090519039
+      },
+      "ColorPlacePlace1Ratio": 1.0,
+      "ColorPlacePlace2Ratio": 1.0,
+      "ScalePlaceHead": 1.0,
+      "ScalePlacePlace1": 0.25,
+      "ScalePlacePlace2": 0.25,
+      "ScalePlacePlace1Ratio": 1.0,
+      "ScalePlacePlace2Ratio": 1.0,
+      "LayerName": null,
+      "MaskName": null
     },
     "PtLightningColliderAction": {
       "Flags": 0,
-      "unkn2": 1.0,
+      "InvokeAlphaThreshold": 1.0,
       "unkn3": 2
     },
     "PtLightningBranchAction": {
-      "unkn0": 0,
-      "unkn1": 0.3,
-      "unkn2": 0.19999999,
-      "unkn3": 1,
-      "unkn4": 0,
-      "unkn5": 0.1,
+      "Flags": 0,
+      "SpawnPositionRangeS": 0.3,
+      "SpawnPositionRangeR": 0.19999999,
+      "SpawnActionNumS": 1,
+      "SpawnActionNumR": 0,
+      "InvokeAlphaThreshold": 0.1,
       "unkn6": 0
     },
     "TypeNoDrawExpression": {
@@ -16646,23 +16852,23 @@
         ]
       },
       "color": 2,
-      "colorRand": 2,
+      "ColorRange": 2,
       "alpha": 2,
-      "alphaRand": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "unkn7": 2,
-      "unkn8": 2,
-      "unkn9": 2,
-      "unkn10": 2,
-      "unkn11": 2,
-      "unkn12": 2,
-      "unkn13": 2,
-      "unkn14": 2,
-      "unkn15": 2,
-      "unkn16": 2,
-      "unkn17": 2,
-      "unkn18": 2,
+      "AlphaRange": 2,
+      "SizeX": 2,
+      "SizeXRange": 2,
+      "SizeY": 2,
+      "SizeYRange": 2,
+      "SizeZ": 2,
+      "SizeZRange": 2,
+      "SizeScalar": 2,
+      "SizeScalarRange": 2,
+      "RotationX": 2,
+      "RotationXRange": 2,
+      "RotationY": 2,
+      "RotationYRange": 2,
+      "RotationZ": 2,
+      "RotationZRange": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -16753,103 +16959,125 @@
     },
     "TypeStrainRibbon": {
       "ParentBone": "L_Hatbrim_CH_end",
-      "unkn0_0": 1024,
-      "unkn0_1": 0,
-      "unkn0_2": 0,
-      "unkn0_3": 0,
-      "unkn1_0": 0.025,
-      "unkn1_1": 0.0,
-      "unkn1_2": 0.0,
-      "unkn2": 20,
-      "unkn3_0": 0.01,
-      "unkn3_1": 0.0,
-      "unkn3_2": 0.1,
-      "unkn3_3": 0.0,
-      "unkn3_4": 1.0,
-      "unkn3_5": 0,
-      "unkn4_0": 4,
-      "unkn4_1": 0.0,
-      "unkn4_2": 0.0,
-      "color0": {
+      "Flags": 1152,
+      "InitialPosition": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0
+      },
+      "TerminalPosition": {
+        "X": 0.025,
+        "Y": 0.0,
+        "Z": 0.0
+      },
+      "DivisionNum": 20,
+      "Width": {
+        "s": 0.01,
+        "r": 0.0
+      },
+      "Length": {
+        "s": 0.1,
+        "r": 0.0
+      },
+      "ShadowMultiplier": 1.0,
+      "FrontDirectionType": 0,
+      "CatenaryAxis": 4,
+      "AxisRotation": {
+        "X": 0.0,
+        "Y": 0.0
+      },
+      "ColorPlaceHead": {
+        "rgba": 11311498
+      },
+      "ColorPlacePlace1": {
+        "rgba": 4283780937
+      },
+      "ColorPlacePlace2": {
+        "rgba": 2024577418
+      },
+      "ColorPlacePlace1Ratio": 0.0,
+      "ColorPlacePlace2Ratio": 1.0,
+      "ScalePlaceHead": 1.0,
+      "ScalePlacePlace1": 1.0,
+      "ScalePlacePlace2": 1.0,
+      "ScalePlacePlace1Ratio": 0.5,
+      "ScalePlacePlace2Ratio": 1.0,
+      "FadeByTwistMin": 1.0,
+      "FadeByTwistMax": 1.0,
+      "CutoffRatio": {
+        "s": 0.5,
+        "r": 0.0
+      },
+      "CutoffEnduranceLength": {
+        "s": 0.0,
+        "r": 0.0
+      },
+      "CutoffEnduranceFrame": {
+        "s": 0,
+        "r": 0
+      },
+      "CutoffGravity": {
+        "s": 10.0,
+        "r": 0.0
+      },
+      "CutoffBendScaleCoef": {
+        "s": 0.99,
+        "r": 0.0
+      },
+      "CutoffBendSmooth": {
+        "s": 0.9,
+        "r": 0.0
+      },
+      "TextureRepeatNum": 1.0,
+      "BlendTypeParamsFlags": 0,
+      "Color": {
         "rgba": 4294967295
       },
-      "color1": {
+      "ColorRange": {
         "rgba": 4294967295
       },
-      "color2": {
-        "rgba": 4294967295
+      "ColorRate": 1.0,
+      "Intensity": 0.0,
+      "EdgeBlendRange": 0.0,
+      "AlphaRate": 0.0,
+      "TerminalShapeItemId": 0,
+      "TerminalShapeRangeX": {
+        "s": 0.5,
+        "r": 1.0
       },
-      "unkn5_0": 0.5,
-      "unkn5_1": 1.0,
-      "unkn5_2": 1.0,
-      "unkn5_3": 1.0,
-      "unkn5_4": 1.0,
-      "unkn5_5": 0.5,
-      "unkn5_6": 1.0,
-      "unkn5_7": 1.0,
-      "unkn5_8": 1.0,
-      "unkn5_9": 0.5,
-      "unkn5_10": 0.0,
-      "unkn5_11": 0.0,
-      "unkn5_12": 0.0,
-      "wilds_Ukn1": 0,
-      "wilds_Ukn2": 0,
-      "unkn5_13": 10.0,
-      "unkn5_14": 0.0,
-      "unkn5_15": 0.99,
-      "unkn5_16": 0.0,
-      "unkn5_17": 0.9,
-      "unkn5_18": 0.0,
-      "unkn5_19": 1.0,
-      "unkn5_20": 0.0,
-      "wilds_Color1": {
-        "rgba": 4289503898
+      "TerminalShapeRangeY": {
+        "s": 0.5,
+        "r": 1.0
       },
-      "wilds_Color2": {
-        "rgba": 4294967295
+      "TerminalShapeRangeZ": {
+        "s": 0.5,
+        "r": 1.0
       },
-      "unkn5_21": 1.0,
-      "unkn5_22": 0.0,
-      "unkn5_23": 0.0,
-      "unkn5_24": 0,
-      "unkn5_25": 0.0,
-      "unkn5_26": 0.5,
-      "unkn5_27": 1.0,
-      "unkn5_28": 0.5,
-      "unkn5_29": 1.0,
-      "unkn5_30": 0.5,
-      "unkn5_31": 1.0,
-      "unkn6": 0,
-      "unkn7_0": 0.0,
-      "wilds_Ukn2_1": 0,
-      "unkn7_1": 0.0,
-      "unkn7_2": 0.0,
-      "unkn7_3": 0.0,
-      "unkn7_4": 0.0,
-      "unkn7_5": 0.0,
-      "wilds_Ukn3_1": 2,
-      "wilds_Ukn3_2": {
-        "value": 0
+      "TerminalShapeType": 0,
+      "TerminalShapeRangeDivideNum": 0,
+      "TerminalShapeDivideAxis": 0,
+      "TerminalShapeRangeDivideHorizontalNum": 0,
+      "TerminalShapeRangeDivideVerticalNum": 0,
+      "TerminalShapeLocalRotation": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0
       },
-      "wilds_Ukn3_3": {
-        "value": 0
+      "TerminalShapeRotationOrder": 2,
+      "TerminalShapeRotationCorrect": 0,
+      "TerminalShapeDivideEquidistant": 0,
+      "TerminalShapeDivideEquidistantCalcOuterCurveData": 0,
+      "TerminalShapeDivideEquidistantRecalcEveryFrameData": 0,
+      "TerminalShapeUseExtension": 0,
+      "TerminalShapeParam0": {
+        "s": 1.0,
+        "r": 0.0
       },
-      "wilds_Ukn3_4": {
-        "value": 1065353216
+      "TerminalShapeParam1": {
+        "s": 1.0,
+        "r": 0.0
       },
-      "wilds_Ukn3_5": 0.0,
-      "wilds_Ukn3_6": 1.0,
-      "wilds_UknLast": {
-        "value": 0
-      },
-      "boneName": "L_Hatbrim_CH_end",
-      "unkn8_0": 0,
-      "unkn8_color1": 0,
-      "unkn8_color2": 0,
-      "unkn8_3": 0.0,
-      "unkn8_4": 0.0,
-      "unkn8_5": 0,
-      "unkn8_6": 0.0
+      "TerminalJointName": "L_Hatbrim_CH_end"
     },
     "TypeStrainRibbonExpression": {
       "Expression": {
@@ -17197,30 +17425,30 @@
           20
         ]
       },
-      "unkn1": 2,
-      "unkn2": 2,
-      "posX": 2,
-      "posY": 2,
+      "Color": 2,
+      "ColorAlpha": 2,
+      "ColorRange": 2,
+      "ColorRangeAlpha": 2,
       "posZ": 2,
-      "unkn6": 2,
-      "unkn7": 2,
-      "unkn8": 2,
-      "unkn9": 2,
-      "unkn10": 2,
-      "unkn11": 2,
-      "unkn12": 2,
-      "unkn13": 4,
-      "unkn14": 4,
-      "unkn15": 4,
-      "unkn16": 4,
-      "unkn17": 4,
-      "unkn18": 4,
-      "unkn19": 2,
-      "unkn20": 2,
-      "unkn21": 4,
-      "unkn22": 2,
-      "unkn23": 2,
-      "unkn24": 4,
+      "BackIntensityOuterIntensityMultiplyBlackRate": 2,
+      "HeadColor": 2,
+      "HeadAlpha": 2,
+      "Place1Color": 2,
+      "Place1Alpha": 2,
+      "Place2Color": 2,
+      "Place2Alpha": 2,
+      "InitialPositionX": 4,
+      "InitialPositionY": 4,
+      "InitialPositionZ": 4,
+      "TerminalPositionX": 4,
+      "TerminalPositionY": 4,
+      "TerminalPositionZ": 4,
+      "Width": 2,
+      "WidthRange": 2,
+      "Length": 4,
+      "LengthRange": 2,
+      "AlphaRate": 2,
+      "TerminalJointName": 4,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -17597,20 +17825,20 @@
           2
         ]
       },
-      "positionX": 2,
-      "positionY": 2,
-      "positionZ": 0,
-      "unkn4": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "unkn7": 2,
-      "unkn8": 2,
-      "unkn9": 2,
-      "unkn10": 2,
-      "unkn11": 2,
-      "unkn12": 2,
-      "unkn13": 2,
-      "unkn14": 2,
+      "AreaOffsetX": 2,
+      "AreaOffsetY": 2,
+      "AreaOffsetZ": 0,
+      "AreaPosX": 2,
+      "AreaPosY": 2,
+      "AreaPosZ": 2,
+      "AreaScaleX": 2,
+      "AreaScaleY": 2,
+      "AreaScaleZ": 2,
+      "AreaAngleX": 2,
+      "AreaAngleY": 2,
+      "AreaAngleZ": 2,
+      "VanishFrame": 2,
+      "VanishFrameRange": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -17667,13 +17895,13 @@
         "r": 0.0
       },
       "InfluenceFrame": {
-        "r": 60,
-        "s": 0
+        "s": 60,
+        "r": 0
       }
     },
     "TypeGpuBillboard": {
       "instanceCount": 0,
-      "BlendFlags": 0,
+      "BlendTypeParameterFlags": 0,
       "unkn3": 0,
       "Color": {
         "rgba": 4294967295
@@ -17687,7 +17915,7 @@
       "AlphaRate": 0.0,
       "ParticleNum": 1,
       "Flags": 0,
-      "re4Ukn": 0,
+      "BufferType": 0,
       "Rotation": {
         "s": 0.0,
         "r": 0.0
@@ -17932,20 +18160,20 @@
           4
         ]
       },
-      "colorR": 4,
-      "colorG": 2,
-      "colorB": 2,
-      "colorA": 2,
-      "colorRate": 2,
-      "alpha2": 2,
-      "particleSize": 2,
-      "particleSizeRand": 2,
-      "unkn9": 2,
-      "unkn10": 2,
-      "unkn11": 2,
-      "unkn12": 2,
-      "unkn13": 2,
-      "unkn14": 2,
+      "Color": 4,
+      "ColorAlpha": 2,
+      "ColorRange": 2,
+      "ColorRangeAlpha": 2,
+      "ColorRate": 2,
+      "Intensity": 2,
+      "SizeScalar": 2,
+      "SizeScalarRange": 2,
+      "SizeX": 2,
+      "SizeXRange": 2,
+      "SizeY": 2,
+      "SizeYRange": 2,
+      "OffsetX": 2,
+      "OffsetY": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -18137,22 +18365,22 @@
     },
     "TypeGpuMesh": {
       "Flags": 2147483664,
-      "ParticleNum": 0,
-      "uknWilds0": 1.0,
-      "uknWilds1": 64,
-      "cbSize": 64,
-      "unkn3": 0,
+      "BufferType": 0,
+      "MeshAttribute": 0,
+      "ShadowMultiplier": 1.0,
+      "ParticleNum": 128,
+      "cbSize": 96,
       "Color": {
-        "rgba": 4284253083
+        "rgba": 4280291349
       },
       "ColorRange": {
         "rgba": 4294967295
       },
       "ColorRate": 1.0,
-      "MaxPartsNum": 4,
+      "MaxPartsNum": 1,
       "PartsStartNo": {
-        "r": 0,
-        "s": 1
+        "s": 0,
+        "r": 1
       },
       "PlaySpeed": {
         "s": 1.0,
@@ -18167,156 +18395,119 @@
       "RotationOrder": 2,
       "RotationX": {
         "s": 0.0,
-        "r": 0.0
+        "r": 3.1415927
       },
       "RotationY": {
         "s": 0.0,
-        "r": 0.0
+        "r": 3.1415927
       },
       "RotationZ": {
         "s": 0.0,
-        "r": 0.0
+        "r": 3.1415927
       },
-      "ScaleX": {
+      "SizeX": {
         "s": 1.0,
         "r": 0.0
       },
-      "ScaleY": {
+      "SizeY": {
         "s": 1.0,
         "r": 0.0
       },
-      "ScaleZ": {
+      "SizeZ": {
         "s": 1.0,
         "r": 0.0
       },
-      "ScaleMultiplier": {
-        "s": 0.6999999,
-        "r": 0.20000002
+      "SizeScalar": {
+        "s": 1.3000001,
+        "r": 0.6
       },
       "OrientDirectionUpVector": 1,
       "DirectionSmoothness": 1.0,
-      "texCount": 0,
+      "TextureNum": 0,
       "BufferNum": 0,
-      "MeshPath": "Art/VFX/Mesh/Common/Debris/stone/11_stone_00.mesh",
+      "MeshPath": "Art/VFX/Mesh/Common/Other/leaf/11_leaf_00.mesh",
       "MirrorMeshPath": "",
-      "MaterialPath": "Art/VFX/Mesh/Common/Debris/stone/11_stone_00.mdf2",
-      "unknDataSize": 0,
-      "unknData": "",
-      "texBlockLength": 0,
-      "texturePaths": []
+      "MaterialPath": "Art/VFX/Mesh/Common/Other/leaf/11_leaf_00.mdf2",
+      "unknDataSize": 32,
+      "unknData": "ZM3zaQMAAAABAAEAAAAAAAAAgD8AAIA/AAAAAAAAAAA=",
+      "texBlockLength": 0
     },
     "TypeGpuMeshTrail": {
-      "unknFlags": 2415919120,
-      "unkn1": 0,
-      "Wilds_Ukn1": 1.0,
-      "Wilds_Ukn2": 1,
-      "unkn2": 64,
-      "color1": {
+      "Flags": 2415919120,
+      "MeshAttribute": 0,
+      "ShadowMultiplier": 1.0,
+      "ParticleNum": 1,
+      "CbSize": 64,
+      "Color": {
         "rgba": 4279045382
       },
-      "color2": {
+      "ColorRange": {
         "rgba": 4288544846
       },
-      "unkn5": 1.0,
-      "unkn6": 100,
-      "unkn7": 0,
-      "unkn8": 1,
-      "unkn9": 1.0,
-      "unkn10": 1.0,
-      "unkn11": 1.0,
-      "unkn12": {
-        "value": 0
-      },
-      "unkn13": 1,
-      "unkn14": {
-        "value": 0
-      },
-      "unkn15": 2,
-      "unkn16": {
-        "value": 0
-      },
-      "unkn17": {
-        "value": 0
-      },
-      "unkn18": {
-        "value": 0
-      },
-      "unkn19": {
-        "value": 0
-      },
-      "unkn20": {
-        "value": 0
-      },
-      "unkn21": {
-        "value": 0
-      },
-      "unkn22": 1.0,
-      "unkn23": {
-        "value": 0
-      },
-      "unkn24": 1.0,
-      "unkn25": {
-        "value": 0
-      },
-      "unkn26": 1.0,
-      "unkn27": {
-        "value": 0
-      },
-      "unkn28": 1.0,
-      "unkn29": {
-        "value": 0
-      },
-      "unkn30": 1,
-      "unkn31": 1.0,
-      "Wilds_Ukn3": 21,
-      "Wilds_Ukn4": 0,
-      "Wilds_Ukn5": 10,
-      "Wilds_Ukn6": 0.0,
-      "texCount": 1,
-      "unkn32": 0,
+      "ColorRate": 1.0,
+      "MaxPartsNum": 100,
+      "PartsStartNoS": 0,
+      "PartsStartNoR": 1,
+      "PlaySpeedS": 1.0,
+      "PlaySpeedR": 1.0,
+      "PlaySpeedCoefS": 1.0,
+      "PlaySpeedCoefR": 0.0,
+      "PlayType": 1,
+      "PlayOrder": 0,
+      "RotationOrder": 2,
+      "RotationXS": 0.0,
+      "RotationXR": 0.0,
+      "RotationYS": 0.0,
+      "RotationYR": 0.0,
+      "RotationZS": 0.0,
+      "RotationZR": 0.0,
+      "SizeXS": 1.0,
+      "SizeXR": 0.0,
+      "SizeYS": 1.0,
+      "SizeYR": 0.0,
+      "SizeZS": 1.0,
+      "SizeZR": 0.0,
+      "SizeScalarS": 1.0,
+      "SizeScalarR": 0.0,
+      "OrientDirectionUpVector": 1,
+      "DirectionSmoothness": 1.0,
+      "AxisPacked": 21,
+      "TransPlaceType": 0,
+      "ControlPointNum": 10,
+      "StretchDistance": 0.0,
+      "IntervalFrame": 1,
+      "ReleaseFrameX": 0,
       "unkn33": 0,
       "unkn34": 0,
       "unkn35": 0,
       "unkn36": 0.0,
-      "unkn37": 0,
-      "unkn38": 0,
-      "Wilds_Ukn8": 1.0,
-      "Wilds_Ukn9": 1.0,
+      "ReleaseFrameY": 0,
+      "RemoveSectionPerFrame": 0.0,
+      "TransPlace1Ratio": 1.0,
+      "TransPlace2Ratio": 1.0,
       "unkn39": 0,
-      "unkn40": 0.0,
-      "unkn41": 0.0,
-      "unkn42": 0.0,
-      "unkn43": 0.0,
-      "unkn44": 0.0,
-      "unkn45": {
-        "value": 0
-      },
-      "unkn46": {
-        "value": 0
-      },
-      "unkn47": 0.0,
-      "unkn48": 0.6,
-      "unkn49": 0.0,
-      "unkn50": 0.5,
-      "unkn51": 0.0,
-      "unkn52": 1.0,
-      "unkn53": 1.0,
-      "Wilds_Ukn10": 1.0,
-      "Wilds_Ukn11": {
-        "value": 0
-      },
-      "unkn54": {
-        "value": 0
-      },
-      "unkn55": 0.0,
-      "Wilds_Ukn12": {
-        "value": 0
-      },
-      "Wilds_Ukn13": 0,
-      "Wilds_Ukn14": 1,
-      "unkn56": {
-        "value": 0
-      },
+      "TrailRotationS": 0.0,
+      "TrailRotationR": 0.0,
+      "HeadRotationS": 0.0,
+      "HeadRotationR": 0.0,
+      "Place1Rotation": 0.0,
+      "Place2Rotation": 0.0,
+      "TailRotationS": 0.0,
+      "TailRotationR": 0.0,
+      "TrailScaleS": 0.6,
+      "TrailScaleR": 0.0,
+      "HeadScaleS": 0.5,
+      "HeadScaleR": 0.0,
+      "Place1Scale": 1.0,
+      "Place2Scale": 1.0,
+      "TailScaleS": 1.0,
+      "TailScaleR": 0.0,
+      "HeadDirectionOffsetS": 0.0,
+      "HeadDirectionOffsetR": 0.0,
+      "TailDirectionOffsetS": 0.0,
+      "TailDirectionOffsetR": 0.0,
+      "TextureNum": 1,
+      "BufferNum": 0,
       "meshPath": "Art/VFX/Mesh/Common/Other/liquid/11_liquidshell_001.mesh",
       "unkPath": "",
       "mdfPath": "Art/VFX/Mesh/Common/Debris/parts/11_parts_00.mdf2",
@@ -18358,7 +18549,7 @@
       ]
     },
     "TypeGpuPolygon": {
-      "BlendFlags": 0,
+      "BlendTypeParamsFlags": 0,
       "unkn1": 0,
       "unkn2": 0,
       "Color": {
@@ -18369,10 +18560,10 @@
       },
       "ColorRate": 1.0,
       "Intensity": 0.0,
-      "EdgeBlendRate": 0.0,
+      "EdgeBlendRange": 0.0,
       "AlphaRate": 0.0,
-      "Flags": 128,
-      "ParticleNum": 0,
+      "ParticleNum": 128,
+      "BufferType": 0.0,
       "RotationX": {
         "s": 0.0,
         "r": 3.1415927
@@ -18487,25 +18678,25 @@
           13
         ]
       },
-      "unkn1": 2,
-      "unkn2": 2,
-      "unkn3": 2,
-      "unkn4": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "unkn7": 2,
-      "unkn8": 2,
-      "unkn9": 2,
-      "unkn10": 2,
-      "unkn11": 2,
-      "unkn12": 2,
-      "unkn13": 2,
-      "unkn14": 1,
-      "unkn15": 2,
-      "unkn16": 2,
-      "unkn17": 2,
-      "unkn18": 2,
-      "unkn19": 2,
+      "Color": 2,
+      "ColorAlpha": 2,
+      "ColorRange": 2,
+      "ColorRangeAlpha": 2,
+      "ColorRateEmissionRateContrastRateInnerIntensityMultiplyColorRate": 2,
+      "BackIntensityOuterIntensityMultiplyBlackRate": 2,
+      "AlphaRate": 2,
+      "RotationX": 2,
+      "RotationXRange": 2,
+      "RotationY": 2,
+      "RotationYRange": 2,
+      "RotationZ": 2,
+      "RotationZRange": 2,
+      "SizeScalar": 1,
+      "SizeScalarRange": 2,
+      "WidthScale": 2,
+      "WidthScaleRange": 2,
+      "HeightScale": 2,
+      "HeightScaleRange": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -18581,7 +18772,7 @@
       }
     },
     "TypeGpuRibbonFollow": {
-      "BlendFlags": 0,
+      "BlendTypeParamsFlags": 0,
       "unkn1": 0,
       "unkn2": 0,
       "unkn3": 0,
@@ -18596,11 +18787,11 @@
       "Intensity": 0.0,
       "EdgeBlendRange": 0.0,
       "AlphaRate": 0.0,
-      "FollowFlags": 0,
+      "Flags": 0,
+      "BufferType": 0,
       "ParticleNum": 128,
       "SegmentNum": 2,
       "ControlPointNum": 3,
-      "re4_unkn5": 0,
       "SizeScalar": {
         "s": 0.05,
         "r": 0.02
@@ -18934,15 +19125,15 @@
           1
         ]
       },
-      "color": 2,
-      "alpha": 2,
-      "unkn3": 2,
-      "unkn4": 2,
-      "colorRate": 2,
-      "unkn6": 2,
-      "unkn7": 2,
-      "size": 2,
-      "sizeRange": 2,
+      "Color": 2,
+      "ColorAlpha": 2,
+      "ColorRange": 2,
+      "ColorRangeAlpha": 2,
+      "ColorRate": 2,
+      "Intensity": 2,
+      "AlphaRate": 2,
+      "SizeScalar": 2,
+      "SizeScalarRange": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -19231,7 +19422,7 @@
       }
     },
     "TypeGpuRibbonLength": {
-      "BlendFlags": 0,
+      "BlendTypeParamsFlags": 0,
       "unkn1": 0,
       "Color": {
         "rgba": 4294967295
@@ -19244,6 +19435,7 @@
       "EdgeBlendRange": 0.0,
       "AlphaRate": 0.0,
       "Flags": 152,
+      "BufferType": 0,
       "SizeScalar": {
         "s": 0.035,
         "r": 0.01
@@ -19252,8 +19444,7 @@
         "s": 1.0,
         "r": 0.0
       },
-      "TextureRepeatNum": 1.0,
-      "unkn_Re4": 0.0,
+      "TexRepeatNum": 1.0,
       "ParticleNum": 150,
       "Length": {
         "s": 1.0,
@@ -19430,18 +19621,18 @@
         ]
       },
       "color": 2,
-      "alpha": 2,
-      "alphaRate": 2,
-      "unkn4": 2,
-      "unkn5": 2,
-      "unkn6": 2,
-      "unkn7": 2,
-      "unkn8": 2,
-      "unkn9": 2,
-      "unkn10": 2,
-      "unkn12": 2,
-      "unkn13": 2,
-      "unkn14": 2,
+      "ColorAlpha": 2,
+      "ColorRange": 2,
+      "ColorRangeAlpha": 2,
+      "ColorRateEmissionRateContrastRateInnerIntensityMultiplyColorRate": 2,
+      "BackIntensityOuterIntensityMultiplyBlackRate": 2,
+      "AlphaRate": 2,
+      "SizeScalar": 2,
+      "SizeScalarRange": 2,
+      "WidthSize": 2,
+      "WidthSizeRange": 2,
+      "Length": 2,
+      "LengthRange": 2,
       "expressions": {
         "version": 5571972,
         "parsedExpressions": null,
@@ -19574,26 +19765,24 @@
     },
     "PointCloudEmitter": {
       "Flags": 7,
-      "Unkn1": 0
+      "PointListID": 0
     },
     "FluidParticleEmitter": {
       "Flags": 1,
-      "Unkn0": 1.0,
-      "Unkn1": 1.0,
-      "Unkn2": 1.0,
-      "Unkn3": 1.0
+      "DensityScale": 1.0,
+      "VelocityScale": 1.0,
+      "SizeScale": 1.0,
+      "PressureScale": 1.0
     },
     "FluidParticleEmitterTarget": {
       "Flags": 1,
-      "Unkn1": 256,
-      "Unkn2": 256,
-      "Unkn3": 256,
-      "Unkn4": 256,
+      "ResolutionX": 256,
+      "ResolutionY": 256,
+      "DensityResolutionX": 256,
+      "DensityResolutionY": 256,
       "UserDataFilePath": "Art/VFX/Texture/Enemy/em0162/11_em0162_000.user"
     },
-    "FluidParticle2DSimulatorExpression": {
-      "unknownData": "DwAAAAQAAAAEAAAABAAAAAQAAACAAAAAAQAAAAEAAAAAAAAAJNRoOAAAAAAAAAAABAAAACTUaDgBAAAAAQAAAAAAAACfnhq8AAAAAAAAAAAEAAAAn54avAEAAAABAAAAAAAAAOl02akAAAAAAAAAAAQAAADpdNmpAQAAAAEAAAAAAAAA0lfviwAAAAAAAAAABAAAANJX74s="
-    }
+    "FluidParticle2DSimulatorExpression": {}
   },
   "evidence": {
     "FixRandomGenerator": {

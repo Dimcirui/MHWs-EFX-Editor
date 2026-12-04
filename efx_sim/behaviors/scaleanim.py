@@ -22,11 +22,11 @@ efx_sim/behaviors/scaleanim.py —— `ScaleAnim`（逐帧缩放动画，写 `p.
 
 `ScaleAnimDelayFrame`（TypeID 89，独立的伴生属性，不是 `ScaleAnim` 自己的字段）
 ------------------------------------------------------------------------------
-只有 `frameDelay`/`unkn2` 两个字段，没有实机验证，但"某某DelayFrame 是主属性的整体启动
+只有 `DelayFrameS`/`DelayFrameR` 两个字段（REasy 里是一对 static/random 的两半），没有实机验证，但"某某DelayFrame 是主属性的整体启动
 延迟"在这个格式里是常见命名思路（`Velocity3D.SpeedDelayFrame`/`GravityDelayFrame`、
 `Spawn.EmitterDelayFrame` 都是这个思路）。这里按**整体延迟**处理——两组（整体/逐轴）
-一起等 `frameDelay` 帧，等完了逐轴那组再单独叠加自己的 `SizeDelayFrame`。`unkn2` 非 0 时
-note，不消费。
+一起等 `DelayFrameS` 帧，等完了逐轴那组再单独叠加自己的 `SizeDelayFrame`。`DelayFrameR`
+非 0 时 note，不消费。
 
 这个属性没有自己的模拟逻辑——它的数据由 `ScaleAnim` 在 spawn 时顺手读一下
 （`em.f("ScaleAnimDelayFrame")`），但仍然要注册一个空壳类占住这个类型名：不注册的话
@@ -62,9 +62,9 @@ class ScaleAnim(Behavior):
         if em.f(TYPE_NAME) is None:
             return
         delay_f = em.f(DELAY_TYPE_NAME)
-        if delay_f is not None and delay_f.i("unkn2"):
-            em.note("ScaleAnimDelayFrame.unkn2=%d 未参与模拟（取值语义未确认）"
-                    % delay_f.i("unkn2"))
+        if delay_f is not None and delay_f.i("DelayFrameR"):
+            em.note("ScaleAnimDelayFrame.DelayFrameR=%d 未参与模拟（随机部分的取法未确认）"
+                    % delay_f.i("DelayFrameR"))
 
     def on_particle_spawn(self, p, em, rng):
         f = em.f(TYPE_NAME)
@@ -72,9 +72,9 @@ class ScaleAnim(Behavior):
             return
         mode = em.config.random_dist
 
-        # `frameDelay` 是 U32（**不是** Range），没有随机分量，直接读整数。
+        # 只取 `DelayFrameS`，随机部分 `DelayFrameR` 不消费（见模块说明）。
         delay_f = em.f(DELAY_TYPE_NAME)
-        start_delay = max(0, delay_f.i("frameDelay")) if delay_f is not None else 0
+        start_delay = max(0, delay_f.i("DelayFrameS")) if delay_f is not None else 0
 
         uv = f.roll("SizeScalarAdd", rng, mode)
         ua = f.roll("SizeScalarCoef", rng, mode, default=(1.0, 0.0))

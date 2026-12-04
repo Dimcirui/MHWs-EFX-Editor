@@ -3,8 +3,8 @@
 efx_sim/behaviors/gpuribbonlength.py —— `TypeGpuRibbonLength`（GPU 批量渲染的定长直条带）
 
 字段是 `TypeRibbonLength` 的子集——`P0 只画等宽等色直条带`那批已经没消费的字段
-（`LengthFlags`/`ReleaseFixEnd`/`HeadColor`/`ColorPlace1-2`/`HeadScale`/`ScalePlace1-2`/
-`GhostStretch`/`ShadowMultiplier`/`FadeSide`）在这边压根不存在，几何/染色照抄
+（`FlagsLength`/`ReleaseFixEnd`/`ColorPlaceHead`/`ColorPlacePlace1-2`/`ScalePlaceHead`/
+`ScalePlacePlace1-2`/`GhostStretch`/`ShadowMultiplier`/`FadeSide`）在这边压根不存在，几何/染色照抄
 `ribbonlength.py` 的读法（`SizeScalar`/`Width`/`Length`/`ShapeDivision`/`DirectionX-Y-Z`/
 `Color`/`ColorRange`）。
 
@@ -18,7 +18,7 @@ efx_sim/behaviors/gpuribbonlength.py —— `TypeGpuRibbonLength`（GPU 批量�
 `TypeGpuRibbonLength` 的文件级共现率 ≥99.8%）。**这仍然是推断，不是实机确认**，P0 不消费、
 只 note。
 
-`BasingPoint`/`Flags`/`BlendFlags`/`TextureRepeatNum` 同 `ribbonlength.py` 的处境：语义
+`BasingPoint`/`Flags`/`BlendTypeParamsFlags`/`TexRepeatNum` 同 `ribbonlength.py` 的处境：语义
 未确认，不消费。
 
 约束：纯 Python，**禁 import bpy**；零第三方依赖。
@@ -60,7 +60,7 @@ class TypeGpuRibbonLength(Behavior):
         f = em.f(TYPE_NAME)
         if f is None:
             return
-        for key in ("Flags", "BlendFlags"):
+        for key in ("Flags", "BlendTypeParamsFlags"):
             if f.i(key):
                 em.note("TypeGpuRibbonLength.%s=%d 未参与模拟（疑似混合/形状变体，取值语义"
                         "未确认）" % (key, f.i(key)))
@@ -68,10 +68,10 @@ class TypeGpuRibbonLength(Behavior):
             em.note("TypeGpuRibbonLength.ParticleNum=%d 未参与模拟（疑似 GPU 侧缓冲区容量，"
                     "不是逐粒子实例数，见模块说明）" % f.i("ParticleNum"))
         for key in ("ColorRate", "Intensity", "AlphaRate", "EdgeBlendRange",
-                    "TextureRepeatNum"):
+                    "TexRepeatNum"):
             if f.has(key):
                 em.note("TypeGpuRibbonLength.%s 未参与模拟（P0 只画等宽等色的直条带）" % key)
-        if f.has("BasingPoint") and f.sr("BasingPoint") != (0.0, 0.0):
+        if f.has("BasingPoint") and f.pair("BasingPoint") != (0.0, 0.0):
             em.note("TypeGpuRibbonLength.BasingPoint 非默认值，未参与模拟（语义未确认）")
 
     def on_particle_spawn(self, p, em, rng):

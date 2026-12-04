@@ -246,6 +246,40 @@ def _graph_socket_order(tree, rows):
 # 样本层
 # ---------------------------------------------------------------------------
 
+def _clip_tangent_tolerant_diff(a_path: pathlib.Path, b_path: pathlib.Path) -> list:
+    """两份产物字节不同时的退路：dump 成 JSON 深比较，**只有** Clip 切线（路径里含
+    `tangents` / `interpolationData`）的 float 按 `rel_tol=1e-4` 判等，其余叶子必须完全
+    相等。返回不相等的路径（空 = 只差切线精度）。
+
+    Clip 曲线走 Blender 原生 fcurve，切线句柄按 float32 绝对坐标存，一去一回必有一次舍入
+    （`verify_blender_clip_fcurve.py` 模块文档，2026-09-19 用户确认接受）。这里不放宽别处：
+    公式常量掉精度正是这条门禁要抓的，容差不能盖到它。"""
+    import math
+
+    def walk(a, b, path, diffs):
+        if isinstance(a, dict) and isinstance(b, dict):
+            for key in a.keys() | b.keys():
+                if key not in a or key not in b:
+                    diffs.append(f"{path}.{key}: 只有一边有这个键")
+                else:
+                    walk(a[key], b[key], f"{path}.{key}", diffs)
+        elif isinstance(a, list) and isinstance(b, list):
+            if len(a) != len(b):
+                diffs.append(f"{path}: 长度 {len(a)} != {len(b)}")
+            else:
+                for i, (x, y) in enumerate(zip(a, b)):
+                    walk(x, y, f"{path}[{i}]", diffs)
+        elif (isinstance(a, float) or isinstance(b, float)) and (
+                ".tangents." in path or ".interpolationData[" in path):
+            if not math.isclose(float(a), float(b), rel_tol=1e-4, abs_tol=1e-6):
+                diffs.append(f"{path}: {a!r} != {b!r}")
+        elif a != b:
+            diffs.append(f"{path}: {a!r} != {b!r}")
+        return diffs
+
+    return walk(bridge.dump_efx(a_path), bridge.dump_efx(b_path), "$", [])
+
+
 def verify_sample(orig: pathlib.Path, workdir: pathlib.Path, report: Report,
                   stats: dict) -> int:
     stem = orig.name.split(".efx.")[0]
@@ -344,10 +378,12 @@ def verify_sample(orig: pathlib.Path, workdir: pathlib.Path, report: Report,
         return len(pairs)
     bridge.load_efx(out_data, out_path)
     out = pathlib.Path(out_path)
-    same = out.read_bytes() == cli_out.read_bytes()
-    report.check(f"[{stem}] 过一遍节点图后导出，字节 == 纯 CLI 往返基线", same,
-                 f"{out}（{out.stat().st_size} 字节） != "
-                 f"{cli_out}（{cli_out.stat().st_size} 字节）")
+    diffs = [] if out.read_bytes() == cli_out.read_bytes() else _clip_tangent_tolerant_diff(out, cli_out)
+    if diffs == [] and out.read_bytes() != cli_out.read_bytes():
+        print(f"  [NOTE] [{stem}] 字节不同，只差 Clip 切线的 float32 精度（容差内），不算失败")
+    same = not diffs
+    report.check(f"[{stem}] 过一遍节点图后导出，字节 == 纯 CLI 往返基线（Clip 切线容差内）", same,
+                 f"{out} != {cli_out}：{len(diffs)} 处，首例 {diffs[:2]}")
     if same:
         try:
             bridge.dump_efx(out)

@@ -11,7 +11,7 @@ schema，vendor 升级新增字段类型也不用改代码。
 
 四种 ~TYPE 对象各自的"结构性字段"（Groups 标签、attr_type、bookkeeping 标量）直接建成 Blender
 Object 上的具名属性，只有"内容"字段（即 EFXAttribute 除 $type/UniqueID/Version/IsTypeAttribute/
-type/efxrData/efxrSize 之外的其余字段）才走 EFXValueNode 通用树。哪些字段算"结构性"、哪些算
+type/efxrData/StreamSize 之外的其余字段）才走 EFXValueNode 通用树。哪些字段算"结构性"、哪些算
 "内容"，两边（io_tree.py 的 import/export）必须共用同一份判断依据，所以相关键名常量集中放在这里。
 
 命名对齐 RE-Engine-Lib（vendor 的 `EfxFile.Entries: List<EFXEntry>`）：这里统一叫 Entry，不叫
@@ -94,7 +94,20 @@ def short_attr_name(attr_type: str) -> str:
     short = attr_type.rsplit(".", 1)[-1]
     if short.startswith("EFXAttribute"):
         short = short[len("EFXAttribute"):]
+    short = _RIBBON_V2_SHORT_NAMES.get(short, short)
     return short or attr_type
+
+
+#: MHWilds 起四种条带按 REasy 5571972 布局另立了 V2 类（同一个 TypeID，`$type` 名带 V2）。
+#: 短名并回基础名，面板、模拟、轴分组这些按短名查的表不用为 V2 再写一遍。按全名键的
+#: 语义表（`semantics/*.json`）照样是 V2 全名。`TypeMeshV2` / `MeshEmitterV2` 是另一回事
+#: （真的是不同类型），不在这里。
+_RIBBON_V2_SHORT_NAMES = {
+    "TypeRibbonFollowV2": "TypeRibbonFollow",
+    "TypeRibbonLengthV2": "TypeRibbonLength",
+    "TypeRibbonChainV2": "TypeRibbonChain",
+    "TypeRibbonFixEndV2": "TypeRibbonFixEnd",
+}
 
 
 # ---------------------------------------------------------------------------
@@ -172,14 +185,14 @@ def refresh_entry_display_name(entry_obj: Object | None) -> None:
 
 
 # EFXAttribute 字典里，不进入通用 EFXValueNode 树、而是映射到 Object 具名属性的键。
-# efxrData/efxrSize 是 PlayEmitter 类内嵌完整 EfxFile 的特殊情况，靠"字典里有没有 efxrData 键"
-# 这个结构信号识别（见 io_tree.py），不靠 $type 类名单——efxrSize 是内嵌数据的字节长度，
+# efxrData/StreamSize 是 PlayEmitter 类内嵌完整 EfxFile 的特殊情况，靠"字典里有没有 efxrData 键"
+# 这个结构信号识别（见 io_tree.py），不靠 $type 类名单——StreamSize 是内嵌数据的字节长度，
 # 大概率和 Header 里那些 xxxCount 字段一样由后端在 Write() 时重算，但没有实测验证过，
 # 保守起见原样透传进 efx_opaque_text，不主动丢弃。
 ATTRIBUTE_BOOKKEEPING_KEYS = frozenset({
     "$type", "UniqueID", "Version", "IsTypeAttribute", "type",
 })
-ATTRIBUTE_NESTED_ROOT_KEYS = frozenset({"efxrData", "efxrSize"})
+ATTRIBUTE_NESTED_ROOT_KEYS = frozenset({"efxrData", "StreamSize"})
 
 # IClipAttribute/IMaterialClipAttribute 接口在具体 attribute 类上暴露的只读计算属性
 # （`Clip => clipData`/`ClipBits => clipBits`/`MaterialClip => clipData`），纯粹是对同一份
@@ -787,7 +800,7 @@ def _on_field_edited(self, context) -> None:
     from . import sim_preview
     sim_preview.mark_dirty()
     if short_attr_name(obj.efx_attr_type) == "EmitterShape3D":
-        # ⚠ 不要在这儿列字段白名单：RangeX/Y/Z、ScaleHorizontal/Vertical、LocalRotation*、
+        # ⚠ 不要在这儿列字段白名单：RangeX/Y/Z、BoxScaleX/Vertical、LocalRotation*、
         # RotationOrder 全都进线框，漏一个就是"改了参数框不动"。整个 attribute 一律标脏。
         from . import es3d_overlay
         es3d_overlay.invalidate()
@@ -1062,110 +1075,80 @@ def xyz_child_order(node: EFXValueNode):
     return None
 
 
+#: 语义化成对数值的键 -> 面板两列的标签。键序 = 文件存储顺序（第一个是主值）。
+#: 0.4 起 EFX 结构按 REasy / re4.exe 读码给大多数成对数值起了这些键名，形状本身就说明语义；
+#: 还是 `{s, r}` 的是语义没核对过的 via.Range / RangeI。镜像：`efx_sim/shapes.py::PAIR_SHAPES`。
+PAIR_KEY_LABELS = (
+    (("center", "spread"), ("Center", "Spread")),
+    (("min", "max"), ("Min", "Max")),
+    (("min", "maxExclusive"), ("Min", "Max (excl.)")),
+    (("min", "extra"), ("Min", "+Extra")),
+    (("inner", "outer"), ("Inner", "Outer")),
+    (("start", "span"), ("Start", "Span")),
+    (("width", "length"), ("Width", "Length")),
+)
+
+
+def typed_pair_info(node: EFXValueNode):
+    """语义化成对数值节点 -> `(主值子节点, 副值子节点, (主标签, 副标签), (主键, 副键))`。
+    `{s, r}` 和其他形状返回 `None`。"""
+    if node.data_type != "OBJECT" or len(node.children) != 2:
+        return None
+    by_key = {c.key: c for c in node.children}
+    for keys, labels in PAIR_KEY_LABELS:
+        if keys[0] in by_key and keys[1] in by_key:
+            return by_key[keys[0]], by_key[keys[1]], labels, keys
+    return None
+
+
 def is_sr_shaped(node: EFXValueNode) -> bool:
-    """一个 OBJECT 节点是不是 `{s, r}` 这个序列化形状（`via.Range` 或 `via.RangeI`，
-    vendor `RszValueType.cs`）。**只判形状，不判语义**——语义分四种，见
-    `sr_children_ordered()` / `is_static_random_node()` / `is_pair_min_max_node()` /
-    `is_sr_index_node()` / `is_sr_min_max_node()`。"""
+    """一个 OBJECT 节点是不是 `{s, r}`（语义没核对过的 `via.Range` / `via.RangeI`）。
+    **只判形状，不判语义**，语义见 `is_static_random_node()` / `is_pair_min_max_node()` /
+    `is_sr_min_max_node()`。"""
     if node.data_type != "OBJECT" or len(node.children) != 2:
         return False
     return {c.key for c in node.children} == {"s", "r"}
 
 
 def sr_children_ordered(node: EFXValueNode):
-    """`{s,r}` 节点 -> `(主值子节点, 副值子节点)`。形状不对时返回 `None`。
+    """成对数值节点 -> `(主值子节点, 副值子节点)`；不是成对数值返回 `None`。
 
-    **主值是二进制首字段，不是固定的 `s`。** vendor 的两个结构体字段声明顺序相反
-    （`RszValueType.cs:226` / `:264`）：`Range`(float) 是 `{s, r}`、`RangeI`(int) 是
-    `{r, s}`，而全语料证据表明**首字段恒为主值**（静态值 / min），第二个是副值
-    （随机量 / max）：
-
-    - `Spawn.LoopNum`（RangeI）：高频对 `(r=1,s=0)` 占 55%，`s != 0` 只占 1.4%——主值在 `r`。
-      若按 `s` 当主值，98.6% 的发射器都成了"循环 0 次"。
-    - `Velocity3D.SpeedCoef`（Range）：高频对 `(s=1,r=0)` / `(s=0.99,r=0)`——主值在 `s`。
-
-    这条规律还统一了下面三个"例外"：`PatternNo`(RangeI, 主值 r = Min) 和
-    `PlaySpeed`(Range, 主值 s = Min) 的"s/r 顺序相反"其实就是两个结构体声明顺序相反的
-    表现，**主值恒为 min**，不是两套独立规则；`SequenceNo`(RangeI) 的"`r` 才是实际生效的
-    索引"同样自洽。详细数据见 docs/SIM_PORT_PLAN.md §8.6。
-
-    类型判定看子节点的 `data_type`：两个都是 `INT` 就是 `RangeI`。**不能看 key 集合**
-    ——`Range` 和 `RangeI` 的 key 集合完全相同，这正是这个 bug 藏了这么久的原因。
+    主值恒为文件里的第一个数：语义化的键按 `PAIR_KEY_LABELS` 的顺序，`{s, r}` 是 `s`。
+    （0.4 之前 vendor 的 `RangeI` 把 `r` 声明在前，所以旧版要按 int/float 分别挑主键；
+    新版 `RangeI` 也是 `s` 在前，规则统一了。）
     """
+    info = typed_pair_info(node)
+    if info is not None:
+        return info[0], info[1]
     if not is_sr_shaped(node):
         return None
     by_key = {c.key: c for c in node.children}
-    s_child, r_child = by_key["s"], by_key["r"]
-    is_ranged_int = s_child.data_type == "INT" and r_child.data_type == "INT"
-    return (r_child, s_child) if is_ranged_int else (s_child, r_child)
+    return by_key["s"], by_key["r"]
 
 
-#: `{s,r}` 但语义是 **(min, max)** 而不是 (静态值, 随机量) 的字段，键是 `(短类型名, 字段名)`。
+#: 仍是 `{s,r}`、语料判出是 (min, max) 的字段，键是 `(短类型名, 字段名)`。判据：副值 < 主值
+#: 0 例，且"副值 == 主值且主值 ≠ 0"占比高——static/random 下那等于"浮动幅度恰好等于基值"，
+#: 不可能成规模。括号里是那个占比。
 #:
-#: 必须按 (类型, 字段) 而不是裸字段名——`VanishFrame` 在 `Life` 上是 `RangeI`、在
-#: `VanishArea3D` 上是 `Range`，裸名会误伤后者。
+#: 必须按 (类型, 字段) 键：同名字段在别的属性上可能是确证的 static/random。
 #:
-#: 语料判据（`EfxBridge condstats`，91178 个 `Life` 实例）：四个字段**全部 100% 满足
-#: `r <= s`，`r > s` 出现 0 次**。而同为 `RangeI` 的 `Spawn.LoopNum` 有 74.7% 是 `r > s`、
-#: `Velocity3D.GravityDelayFrame` 9.6%、`Spawn.SpawnFrame` 11.5%——所以这不是 `RangeI` 的
-#: 通性，是 `Life` 独有的硬不变式，只有 min/max 语义能强制它。非相等的取值对也长得像区间
-#: 而不像"基值+浮动"：`VanishFrame` 的 `(30,40) (60,80) (80,100) (100,120)`、`KeepFrame`
-#: 的 `(150,200)`，而 `r==s`（两端填一样 = 不随机）占 71~99.8%。
-#:
-#: ⚠ **同概念不等于同语义**：`RgbCommon.*AppearFrame/KeepFrame/VanishFrame` 全族看着和 `Life`
-#: 那四个一模一样，实测却是 static/random——`副值<主值` 大量出现（1 万~2 万例），高频组合
-#: `(5,0)` `(10,0)` `(30,0)` 就是"值 5、不随机"。`VanishArea3D.VanishFrame` 同理
-#: （1018/1319 副值<主值）。所以这张表只收**逐个查过**的，不按名字外推。
+#: 同一批语料判据当年还判出了 Life 的四个 Frame、EmitterShape3D.Range*、PtCollision、
+#: UVSequenceModifier 的区间，REasy 在新结构里都给了 min/max 或 inner/outer 类型，结论一致，
+#: 这里不再列。
 #:
 #: 镜像在 `efx_sim/shapes.py::PAIR_MIN_MAX_FIELDS`，由 `tests/test_sim_core.py` 钉住一致。
 _PAIR_MIN_MAX_FIELDS = frozenset({
-    ("Life", "AppearFrame"),
-    ("Life", "KeepFrame"),
-    ("Life", "VanishFrame"),
-    ("Life", "KeepHoldFrame"),
-    # --- `EmitterShape3D` 的三个逐轴区间。2026-09-13 全语料定的，判据是**外边界是 `q`
-    # 还是 `p+q`**（min+max vs MHWI 那种 min+offset），不是 static/random：
-    #   `q < p` 0/62492，而主值非零的有 36590/20748/36840 例（58.6%/33.2%/59.0%）——
-    #   min+offset 下 `q` 是**厚度**，半径 1.0 厚 0.1 的薄壳就该写成 `(1.0, 0.1)` 即 `q < p`，
-    #   这种组合一次都没出现，等于说"从来没人做过半径大于厚度的壳"，讲不通。
-    #   反过来看"厚度"：读作 min+max 时 `q-p == 0`（粒子正好落在壳面上）占 69.2%/33.3%/60.0%，
-    #   是最常见的写法；读作 min+offset 时 `q == 0` 占 0.0%/11.1%/0.0%——没人做过纯表面
-    #   发射器，每个都非得有个中位 0.5~1.0 的厚度，不成立。
-    #   另有 Y 轴的对称负数对 `(-0.1,0.1)×588` `(-0.5,0.5)×507` `(-1,1)×489`：min+max 读作
-    #   "以原点为中心上下对称"，min+offset 则要求作者恰好挑一个等于 |min| 的 offset，挑了 1584 次。
-    ("EmitterShape3D", "RangeX"),
-    ("EmitterShape3D", "RangeY"),
-    ("EmitterShape3D", "RangeZ"),
-    # --- 以下 13 个是 2026-09-13 用 `EfxBridge pairstats` + `tools/audit_range_fields.py`
-    # 全语料排查出来的（223 个二元字段扫了一遍），此前一直被当成 (静态值, 随机量) 读。
-    # 共同判据：**副值 < 主值 0 例**（min/max 的必要条件），且**"副值==主值且主值≠0"占比高**
-    # ——static/random 下那等于"浮动幅度恰好等于基值"，不可能成规模。括号里是那个占比。
-    #
-    # ⚠ **必须按 (类型, 字段) 键**，这批里真有撞名的：`AngularVelocity3D.Radius`（1796 例）
-    # 和 `PtVortexelPhysics.BounceRate`（2192 例）都是**确证的 static/random**，用裸字段名会
-    # 把它们一起误伤。
-    ("PtCollision", "Radius"),                       # 94.7%  (0.1,0.1)×869
-    ("PtCollision", "BounceNum"),                    # 81.4%  (2,2) (1,1) (3,3) (2,3)
-    ("PtCollision", "BounceRate"),                   # 70.0%  (0.1,0.1) (0.1,0.2)
     ("PlaneCollider", "BounceNum"),                  # 54.0%  (1,1) (1,2) (2,3)
     ("PlaneCollider", "BounceRate"),                 # 16.1%  (0.4,0.5) (0.5,0.8)
     ("PlaneCollider", "IdleTime"),                   # 12.6%  (10,10) (60,60) (500,500)
-    ("UVSequenceModifier", "PlaySpeedInit"),         # 83.4%  (1,1) (2,2) (1.5,1.5)
-    ("UVSequenceModifier", "PlaySpeedFinal"),        # 74.5%  (0.5,0.5) (0.3,0.3)
-    ("UVSequenceModifier", "PlaySpeedChangeTimeCoef"),  # 93.4%  (0.97,0.97) (0.98,0.98)
     ("EmitterHSV", "Range1"),                        # 77.5%  (100,100) (100,650)
     ("EmitterHSV", "Range3"),                        # 75.0%  (100,100) (240,650)
     ("TexelChannelOperator", "Keep"),                # 26.3%  (20,60) (100,100) (0,5)
     ("TexelChannelOperator", "Vanish"),              # 73.7%  (80,80) (20,20)
-    # --- `EFXAttributeAttractor.ShapeRangeX/Y/Z`（2026-09-18，用户实机测试）：给三轴各自的
-    # 主值设置不同数值，观测到的是形状沿该轴伸缩到"主值±副值"这个区间，不是"主值+随机抖动"。
-    # 语料复核（`EfxBridge pairstats`）不是教科书式的零违例：`secondLtFirst` 分别是 4/1105、
-    # 5/1105、0/1105——个别文件副值小于主值，比 `_PAIR_MIN_MAX_FIELDS` 其余条目噪声大，
-    # 参考 `boneName` 95204 次里 1 次不一致仍判 confirmed 的先例，判定是语料里的个别脏数据，
-    # 不是模型错误，但比表里其余条目的证据弱，标注置信度时要如实体现。
-    ("Attractor", "ShapeRangeX"),
-    ("Attractor", "ShapeRangeY"),
-    ("Attractor", "ShapeRangeZ"),
+    # 2026-09-18 用户实机测试：改这一对会让衰减区沿对应轴伸缩到这个区间。
+    ("Attractor", "AttractShapeSizeX"),
+    ("Attractor", "AttractShapeSizeY"),
+    ("Attractor", "AttractShapeSizeZ"),
 })
 
 
@@ -1178,17 +1161,11 @@ def is_pair_min_max_node(node: EFXValueNode, attr_type: str | None) -> bool:
 
 
 def is_static_random_node(node: EFXValueNode, attr_type: str | None = None) -> bool:
-    """一个 OBJECT 节点是不是"(静态值, 随机量)"语义的 `{s,r}`。供 panels.py 画成两列并排，
-    不画成"2 items"折叠框。
+    """一个 `{s,r}` 节点是不是按 (静态值, 随机量) 读。语义化的 `{center, spread}` 不走这里，
+    由 `typed_pair_info()` 处理。
 
-    Static/Random 是 REE 惯例命名，不是姊妹项目 EFX-Editor（MHWI）社区习惯用的 Value/Jitter
-    （这套 REE 命名以后计划回哺到 EFX-Editor，是两边统一的方向）。
-
-    ⚠ **哪个子节点是 Static 不是固定的**，走 `sr_children_ordered()`，别写死 `s`。
-
-    三类例外不算在这里：`SequenceNo` 走 `is_sr_index_node()`、`PatternNo`/`PlaySpeed` 走
-    `is_sr_min_max_node()`、`Life` 的四个 Frame 走 `is_pair_min_max_node()`。
-    `attr_type` 省略时不做最后那一类的排除（那类必须知道属性类型才能判）。
+    名单里的例外不算：`_SR_MIN_MAX_FIELD_NAMES`、`_PAIR_MIN_MAX_FIELDS`（后者要知道属性类型，
+    `attr_type` 省略时不排除）。
     """
     if not is_sr_shaped(node):
         return False
@@ -1199,36 +1176,12 @@ def is_static_random_node(node: EFXValueNode, attr_type: str | None = None) -> b
     return True
 
 
-# 2026-09-10 用户实机测试 + EfxBridge relstats 全语料复核（详细证据见
-# mhws_field_labels.json 里这两个字段各自的 evidence）：`SequenceNo`/`PatternNo` 序列化形状
-# 跟 `via.Range{s,r}` 一样，但都不是 static/random 语义。
-# - `SequenceNo`：全语料 66146 例 s 恒等于 r+1（或 r+4，4 例），随机实际只在 [0,r] 里选，
-#   s 疑似只是配套的计数字段——画成 Index(r)/UnknIndex(s)，不是 Static/Random。
-# - `PatternNo`：全语料 s>r 恒成立但差值自由变化（不像 SequenceNo 钉死在 1），是真正的
-#   min/max 范围，只是 s/r 顺序和 `is_min_max_node()` 的 x/y 相反——画成 Max(s)/Min(r)。
-# `PlaySpeed` 反过来 s<=r 恒成立、顺序跟 x/y 一致，画成 Min(s)/Max(r)。
-# - `PartsStartNo`（`TypeMesh`/`TypeGpuMesh`，`RangeI`，主值 `r`）：全语料 10886 个实例
-#   （TypeMesh 7366 + TypeGpuMesh 3520）里 **`s <= r` 0 例、`s == 0` 0 例**——静态/随机语义
-#   下"随机量=0"本该是多数（大部分实例不随机），一例都没有直接把那条假说排除掉。
-#   另有 `s <= MaxPartsNum` 7361/7366 成立（唯一的越界是 `MaxPartsNum=44, s=45`，5 例），
-#   说明 `s` 跟的是部件总数、是**左闭右开的上界**，不是一个和静态值无关的随机幅度。
-#   高频组合 `(0,1)` / `(0,4)` / `(2,3)` / `(12,15)` 读作"用第 0 个部件"/"用第 0~3 个"
-#   /"用第 2 个"/"用第 12~14 个"，和 `PatternNo` 完全同构。
-# `{s,r}` 形状、语义是 **(起始角, 扫描跨度)** 的字段（弧度）。
-#
-# `EmitterShape3D.ScaleHorizontal/ScaleVertical` 的两个数不是 static/random，也不是
-# min/max：全语料按 `ShapeType` 分桶，球的 `ScaleHorizontal` 96.7% 是 `(0, 2π)`、
-# `ScaleVertical` 63.4% 是 `(-π/2, π)`。`(0, 2π)` 两种读法都讲得通，但 `(-π/2, π)` 只有
-# 读成"从 -90° 起、扫 180°"才是完整的纵向全扫；读成 min/max 会得到 -90°~+180° 这种
-# 270° 的怪区间。逐条依据见 `efx_sim/behaviors/emittershape3d.py` 的模块说明。
-#
-# ⚠ **标成 Static/Random 会直接把人带沟里**：实测有人想要"水平 360 度"，于是把 360
-# 填进了 Static 那一格——那是**起始角**，而跨度留在 0，扫描范围为零，整个形状塌成一条
-# 辐条。标成 Start/Span 之后这个误填不可能发生。
-_SR_START_SPAN_FIELD_NAMES = frozenset({"ScaleHorizontal", "ScaleVertical"})
+# 保留接口：旧版 `EmitterShape3D.ScaleHorizontal/ScaleVertical` 的 `{s,r}` 是 (起始角, 跨度)，
+# 新版已是 `{start, span}`，名单为空。
+_SR_START_SPAN_FIELD_NAMES = frozenset()
 
 
-#: 这两个字段只在 `EmitterShape3D` 上是 (起始角, 跨度)；别的属性上同名字段不适用
+#: 保留接口：旧版 (起始角, 跨度) 只在 `EmitterShape3D` 上，新版已是 `{start, span}`。
 _SR_START_SPAN_ATTR = "EmitterShape3D"
 
 
@@ -1239,25 +1192,23 @@ def is_sr_start_span_node(node, attr_type: str = "") -> bool:
     return short_attr_name(attr_type) == _SR_START_SPAN_ATTR
 
 
-_SR_INDEX_FIELD_NAMES = frozenset({"SequenceNo"})
-_SR_MIN_MAX_FIELD_NAMES = frozenset({"PatternNo", "PlaySpeed", "PartsStartNo"})
+# 仍是 `{s,r}` 的 min/max 字段（按字段名）。`TypeGpuMesh` 的这两个 REasy 还没给类型；
+# 同名字段在 TypeMesh / TypeMeshV2 上已经是 `{min, max}` / `{min, maxExclusive}`。
+# - `PartsStartNo`：全语料 10886 个实例里 `s <= r` 0 例、`s == 0` 0 例，`s` 跟的是部件总数、
+#   是左闭右开的上界；高频组合 `(0,1)` / `(0,4)` 读作"用第 0 个部件"/"用第 0~3 个"。
+# - `PlaySpeed`：s <= r 恒成立，Min(s) / Max(r)。
+# 旧版名单里还有 `SequenceNo` / `PatternNo`，新结构里已是 `{min, maxExclusive}`，和本仓当年的
+# 判断一致。`_SR_INDEX_FIELD_NAMES` 因此为空，保留接口。
+_SR_INDEX_FIELD_NAMES = frozenset()
+_SR_MIN_MAX_FIELD_NAMES = frozenset({"PlaySpeed", "PartsStartNo"})
 
-# min/max 字段里**上界取不到**（左闭右开 `[Min, Max)`）的那些。
+# `{s,r}` 的 min/max 字段里上界取不到（左闭右开 `[Min, Max)`）的那些。判据是"`Max == Min`
+# 在语料里出现过没有"——闭区间里那是"固定一个值"，半开区间里是空区间，作者不会写：
 #
-# 判据是"`Max == Min` 在语料里出现过没有"——闭区间里 `Max == Min` 是"固定一个值"的常规写法，
-# 半开区间里它恰好是**空区间**，作者永远不会写。全语料（`EfxBridge pairstats` +
-# `tools/audit_range_fields.py`）两边没有灰带：
-#
-#     PatternNo      66165 例   Max==Min 0 例      Max==Min+1 23085 例  -> 半开
 #     PartsStartNo   10886 例   Max==Min 0 例      Max==Min+1  5943 例  -> 半开
-#     Life.*Frame    91248 例   Max==Min 65051~91026 例                 -> 闭
-#     Spawn.*        91147 例   Max==Min 80160~89813 例                 -> 闭
 #
-# **只对整数字段有意义**：`PlaySpeed` 这种浮点区间的开闭是零测度，不进这张名单。
-#
-# 这张名单同时供三处用，别在别处再算一遍：面板按它提示"Max 取不到"、
-# `efx_sim/shapes.py` 的 `roll_sr_min_max_int()` 按它决定取样上界、镜像由单测钉住。
-_HALF_OPEN_MAX_FIELD_NAMES = frozenset({"PatternNo", "PartsStartNo"})
+# 语义化的 `{min, maxExclusive}` 本身就是半开，不用进名单。只对整数字段有意义。
+_HALF_OPEN_MAX_FIELD_NAMES = frozenset({"PartsStartNo"})
 
 
 def is_half_open_max_node(node: EFXValueNode) -> bool:
@@ -1269,22 +1220,15 @@ def is_half_open_max_node(node: EFXValueNode) -> bool:
 
 
 def is_sr_index_node(node: EFXValueNode) -> bool:
-    """`SequenceNo` 专用：形状和 `is_static_random_node()` 一样是 `{s,r}`，但 s/r 不是
-    静态/随机，是"配套计数(s)/实际生效的随机上限索引(r)"。供 panels.py 画成
-    Index / UnknIndex 两列——它是 `RangeI`，主值正好也是 `r`，和 `sr_children_ordered()`
-    的统一规律自洽，所以画的时候照样走主值在左。"""
+    """保留接口：旧版 `SequenceNo` 的 `{s,r}` 是 (计数, 索引)，新版已是 `{min, maxExclusive}`，
+    名单为空。"""
     if not is_sr_shaped(node):
         return False
     return node.key in _SR_INDEX_FIELD_NAMES
 
 
 def is_sr_min_max_node(node: EFXValueNode) -> bool:
-    """`PatternNo`/`PlaySpeed` 专用：形状和 `is_static_random_node()` 一样是 `{s,r}`，但实测
-    是 min/max 范围而不是静态/随机。
-
-    **哪个是 Min 不需要按字段名分别处理**：`PatternNo` 是 `RangeI`（主值 `r`）、`PlaySpeed`
-    是 `Range`（主值 `s`），走 `sr_children_ordered()` 取主值即 Min。早先记的"两个字段 s/r
-    顺序相反"其实就是这两个结构体声明顺序相反的表现，不是两套独立规则。"""
+    """`{s,r}` 形状、实测是 min/max 的字段（`_SR_MIN_MAX_FIELD_NAMES`），主值即 Min。"""
     if not is_sr_shaped(node):
         return False
     return node.key in _SR_MIN_MAX_FIELD_NAMES
@@ -1341,13 +1285,9 @@ def read_xyz_node(node: EFXValueNode):
     return tuple(node_scalar(by_key[k]) for k in order)
 
 
-# `EFXAttributeSpawn`（vendor EfxBasics.cs）里三个 `via.Int2`（序列化形状跟普通二维向量
-# 一模一样，都是 {x, y}）字段——2026-09-10 用户实测确认：这几个字段的第二个值（max）比第
-# 一个值（min）小时游戏会崩溃，是 min/max 范围，不是随便的二维数值对。结构上跟"普通二维
-# 向量"完全没区别，唯一能分辨的只有字段名本身，所以按名单硬判断（同 is_bone_reference_field()
-# 的做法），不是结构判定。EFXAttributeLife 的计时字段已经是正经的 `via.RangeI`（S/R 那一套），
-# 不在这个问题里；vendor 里其它 Vector2 字段（EmitterShape 的尺寸、UV 偏移等）看起来是正经
-# 二维量，没有跟这三个一样的"min/max"证据，先不动它们，避免瞎猜挂错标签。
+# `EFXAttributeSpawn` 的 SpawnNum / IntervalFrame / EmitterDelayFrame：2026-09-10 用户实测
+# 第二个值（max）比第一个值（min）小时游戏会崩溃。新版这三个已是 `{min, max}`，旧数据是
+# `{x, y}`；面板按这张名单在 max < min 时给崩溃提示。
 _MIN_MAX_FIELD_NAMES = frozenset({"SpawnNum", "IntervalFrame", "EmitterDelayFrame"})
 
 

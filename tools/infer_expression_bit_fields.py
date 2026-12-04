@@ -170,8 +170,8 @@ def component_count(hist):
 
 
 #: bit 名的"副值"后缀。有这类后缀 = 它和相邻那一位共用一个字段的主/副值
-#: （`speed`/`speedRand`、`rangeXMin`/`rangeXMax`、`appearLife`/`appearLifeRand`——
-#: 四个已知类型全是这个形状），于是目标字段必须是个**两分量**字段。
+#: （`Speed`/`SpeedRange`、`RangeX`/`RangeXRange`、`AppearFrame`/`AppearFrameRange`；
+#: 0.4 之前的旧位名是 `speedRand` / `rangeXMax` / `appearLifeRand` 这类后缀），于是目标字段必须是个**两分量**字段。
 _SECONDARY_SUFFIX_RE = re.compile(r"(?:Rand|Random|Range|Max)$")
 
 

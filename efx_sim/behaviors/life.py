@@ -4,15 +4,14 @@ efx_sim/behaviors/life.py —— `Life`（寿命与淡入淡出）
 
 字段（[ATTRIBUTE_TYPES.md](../../ATTRIBUTE_TYPES.md) `Life`，TypeID 87）：
 
-    AppearFrame / KeepFrame / VanishFrame / KeepHoldFrame   RangeI
+    AppearFrame / KeepFrame / VanishFrame / KeepHoldFrame   {min, max}
     Flags                                                   U32
 
-四个 `RangeI` 是 **(min, max) 区间**，不是 (静态值, 随机量)
-----------------------------------------------------------
-全语料 91178 个实例里 `r > s` 出现 **0 次**（同为 `RangeI` 的 `Spawn.LoopNum` 有 74.7%），
-而且 `r == s`（两端填一样 = 不随机）占 71~99.8%——所以绝大多数文件的寿命是**定值**，
-"寿命有随机性"这件事很少发生。证据见 docs/SIM_PORT_PLAN.md §8.6，读法走
-`FieldView.min_max_pair()`（`shapes.PAIR_MIN_MAX_FIELDS` 里有这四个）。
+四个 Frame 是 **(min, max) 区间**，不是 (静态值, 随机量)
+------------------------------------------------------
+新版结构直接给了 `{min, max}`。本仓当年按语料判出的是同一个结论：全语料 91178 个实例里
+max < min 出现 0 次，两端相等（= 不随机）占 71~99.8%，绝大多数文件的寿命是**定值**。
+证据见 docs/SIM_PORT_PLAN.md §8.6，读法走 `FieldView.min_max_pair()`。
 
 待标定
 ------

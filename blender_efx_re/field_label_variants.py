@@ -3,7 +3,7 @@
 blender_efx_re/field_label_variants.py —— 按模式字段切换 label/tooltip/unit（纯 UI 层）
 
 某些字段的底层字节在不同模式值下代表完全不同的量——同一个 `{s,r}` 存储槽位，
-`EmitterShape3D` 的 `ScaleHorizontal`/`ScaleVertical` 按 `ShapeType` 分别是"角度"
+`EmitterShape3D` 的 `BoxScaleX`/`BoxScaleZ` 按 `ShapeType` 分别是"角度"
 （Sphere/Cylinder 的方位角、Sphere 的立体角补角）和"缩放系数"（Cylinder 的径向锥度、Box 的
 X/Z 轴锥度），套同一条 label/tooltip/角度显示开关会文不对题——"水平扫描"这个名字在 Box 上
 根本不是扫描，"角度转度数"开关在 Box 上会把缩放系数误显示成假的度数。见
@@ -20,7 +20,7 @@ X/Z 轴锥度），套同一条 label/tooltip/角度显示开关会文不对题�
 
 FIELD_LABEL_VARIANTS = {
     "ReeLib.Efx.Structs.Transforms.EFXAttributeEmitterShape3D": {
-        "ScaleHorizontal": ("ShapeType", {
+        "BoxScaleX": ("ShapeType", {
             0: {"label_zh": "水平锥度",
                 "tooltip_zh": "沿高度线性变化的 X 轴缩放系数；需勾选“启用扩展”才生效。",
                 "unit": None},
@@ -31,7 +31,7 @@ FIELD_LABEL_VARIANTS = {
                 "tooltip_zh": "弧度制方位角，起始角+跨度；需勾选“启用扩展”才生效。",
                 "unit": "angle_radians"},
         }),
-        "ScaleVertical": ("ShapeType", {
+        "BoxScaleZ": ("ShapeType", {
             0: {"label_zh": "垂直锥度",
                 "tooltip_zh": "沿高度线性变化的 Z 轴缩放系数；需勾选“启用扩展”才生效。",
                 "unit": None},

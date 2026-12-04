@@ -5,15 +5,15 @@ efx_sim/behaviors/velocity3d.py —— `Velocity3D`（初速度 + 逐帧积分�
 字段（[ATTRIBUTE_TYPES.md](../../ATTRIBUTE_TYPES.md) `Velocity3D`，TypeID 84）。这是全表标注
 质量最高的属性：14 个字段里 6 个 confirmed、6 个 likely。⚠ 但**单位没定**，见下。
 
-    DirectionVectorX/Y/Z  Range   运动方向。**仅 VelocityType=Direction/Spread 生效**
-    Offset                Vec3    全体粒子共同的方向分量。**仅 Normal 生效**
-    Size                  Vec3    逐轴发散强度（1=该轴无效果 >1 向外 <1 向内）。**仅 Normal 生效**
-    Spread                Range   锥角（弧度）。**仅 Spread 生效**
-    Speed                 Range   初速度（时间基见下）
-    SpeedCoef             Range   每帧对速度乘一次的系数（无量纲）：1=匀速 >1 加速 <1 减速
-    GravityRate           Range   下坠加速度：**正值向下**（时间基见下，符号见下方 note）
-    SpeedDelayFrame       RangeI  开始运动前的延迟帧数
-    GravityDelayFrame     RangeI  重力开始生效前的延迟帧数
+    DirectionVectorX/Y/Z  {center, spread}  运动方向。**仅 VelocityType=Direction/Spread 生效**
+    Offset                Vec3              全体粒子共同的方向分量。**仅 Normal 生效**
+    Size                  Vec3              逐轴发散强度（1=该轴无效果 >1 向外 <1 向内）。**仅 Normal 生效**
+    Spread                {min, extra}      锥角（弧度）。**仅 Spread 生效**
+    Speed                 {center, spread}  初速度（时间基见下）
+    SpeedCoef             {center, spread}  每帧对速度乘一次的系数（无量纲）：1=匀速 >1 加速 <1 减速
+    GravityRate           {center, spread}  下坠加速度：**正值向下**（时间基见下，符号见下方 note）
+    SpeedDelayFrame       {center, spread}  开始运动前的延迟帧数（整数）
+    GravityDelayFrame     {center, spread}  重力开始生效前的延迟帧数（整数）
     VelocityType          enum    0=Direction 1=Normal 2=Radial 3=Spread 4=ScreenSpace
     InheritRate / InheritDistance 继承发射器自身位移，未实现
 
@@ -183,9 +183,9 @@ class Velocity3D(Behavior):
                 em.note("Velocity3D.VelocityType=Normal 但 Size 三轴全 1、Offset 三轴全 0，"
                         "方向恒为零——这个 entry 的粒子本来就不动")
         for key in ("InheritRate", "InheritDistance"):
-            if f.has(key) and f.sr(key) != (0.0, 0.0):
+            if f.has(key) and f.pair(key) != (0.0, 0.0):
                 em.note("Velocity3D.%s 非 0，未参与模拟" % key)
-        if f.sr("GravityRate") != (0.0, 0.0):
+        if f.pair("GravityRate") != (0.0, 0.0):
             em.note("Velocity3D.GravityRate 按绝对加速度处理；它也可能是标准重力的倍率"
                     "（名字是 Rate），语料分不出来")
 

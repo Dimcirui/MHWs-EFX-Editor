@@ -14,9 +14,9 @@ entry 自身的一根固定轴伸出的直条带，**不朝相机**——这是�
     Axis     S32(AxisType)   固定轴：0=+X 1=+Y 2=+Z 3=-X 4=-Y 5=-Z（`EFXEnums.cs`，
                              无歧义）。全语料分布 5(17)/0(7)/2(6)/1(4)/3(1)，六档里
                              五档都出现过，是个真的在用的方向选择，不是摆设。
-    Length   Range           总长度（游戏单位）。`.r` 全语料 35/35 恒为 0——这个字段在
-                             实践中几乎总是"静态值"，但读法仍按标准 Range 处理
-                             （`roll()`），不写死成纯标量。
+    Length   {center, spread}  总长度（游戏单位）。spread 全语料 35/35 恒为 0——这个字段
+                             在实践中几乎总是"静态值"，但读法仍按 `roll()` 处理，
+                             不写死成纯标量。
     Color/ColorRange         染色模型同 `TypeBillboard3D`，P0 只取 `Color`。
 
 **"不朝相机"这一点是本仓这次唯一敢下的结构判断，依据是命名对照**：`Axis` 是一个
@@ -45,7 +45,7 @@ DirectionX/Y/Z`）也不是"跟踪历史轨迹"（`TypeRibbonFollow`）——"Po
     Flags / re4_unkn / ColorRate / Intensity / EdgeBlendRate / AlphaRate
         同 `TypeRibbonLength`/`TypeRibbonFollow` 的处境：P0 只画纯色片，不做光照/
         混合模式/边缘渐变。
-    HeadColor / Place1 / Place2 / Place1Ratio / Place2Ratio
+    Head / Place1 / Place2 / Place1Ratio / Place2Ratio
         同 `TypeRibbonLength` 的沿长度渐变家族，语义未定，不实现。
 
 **宽度没有任何字段可用**（`TypePolygonTrail` 不像 `TypeRibbonLength` 那样有独立的
@@ -73,8 +73,8 @@ _AXIS_VECS = {
 #: 宽度没有确认字段，纯显示占位（见模块说明）：宽度 = 长度 × 这个比例。
 _FALLBACK_WIDTH_RATIO = 0.15
 
-_NOT_CONSUMED_ALWAYS = ("ColorRate", "Intensity", "EdgeBlendRate", "AlphaRate")
-_NOT_CONSUMED_GRADIENT = ("HeadColor", "Place1", "Place2", "Place1Ratio", "Place2Ratio")
+_NOT_CONSUMED_ALWAYS = ("ColorRate", "Intensity", "EdgeBlendRange", "AlphaRate")
+_NOT_CONSUMED_GRADIENT = ("Head", "Place1", "Place2", "Place1Ratio", "Place2Ratio")
 _NOT_CONSUMED_DIVISION = ("NumTrailDivision", "NumVerticalDivision", "NumSplineDivision")
 
 
@@ -106,11 +106,11 @@ class TypePolygonTrail(Behavior):
         f = em.f(TYPE_NAME)
         if f is None:
             return
+        if f.i("BlendTypeParamsFlags"):
+            em.note("TypePolygonTrail.BlendTypeParamsFlags=%d 未参与模拟（混合参数位，取值语义"
+                    "未确认）" % f.i("BlendTypeParamsFlags"))
         if f.i("Flags"):
-            em.note("TypePolygonTrail.Flags=%d 未参与模拟（疑似混合/形状变体，取值语义"
-                    "未确认）" % f.i("Flags"))
-        if f.i("re4_unkn"):
-            em.note("TypePolygonTrail.re4_unkn=%d 未参与模拟（语义未知）" % f.i("re4_unkn"))
+            em.note("TypePolygonTrail.Flags=%d 未参与模拟" % f.i("Flags"))
         for key in _NOT_CONSUMED_ALWAYS:
             if f.has(key):
                 em.note("TypePolygonTrail.%s 未参与模拟（P0 只画等宽等色的直条带）" % key)

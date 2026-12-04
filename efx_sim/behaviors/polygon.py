@@ -41,7 +41,7 @@ game (0,1,0)——与实机样本精确吻合。
 P0 只画纯色片（同 `TypeBillboard3D`）
 -------------------------------------
 `ColorRate` / `Intensity` / `AlphaRate` / `EdgeBlendRange` / `ShadowMultiplier` 未消费；
-`Flags` / `Flags2` 疑似控制混合/形状变体，取值语义未确认，`blend` 恒为 `ALPHA`；`Offset`
+`BlendTypeParamsFlags` / `Flags` 疑似控制混合/形状变体，取值语义未确认，`blend` 恒为 `ALPHA`；`Offset`
 未消费。都照 `TypeBillboard3D` 的先例处理，理由同那边的模块说明。
 
 `RotateAnim` 叠加
@@ -121,12 +121,12 @@ class TypePolygon(Behavior):
         if f is None:
             return
         self._has_rotate = em.f("RotateAnim") is not None
+        if f.i("BlendTypeParamsFlags"):
+            em.note("TypePolygon.BlendTypeParamsFlags=%d 未参与模拟（混合参数位，取值语义未确认）"
+                    % f.i("BlendTypeParamsFlags"))
         if f.i("Flags"):
-            em.note("TypePolygon.Flags=%d 未参与模拟（疑似混合类型，取值语义未确认）"
-                    % f.i("Flags"))
-        if f.i("Flags2"):
-            em.note("TypePolygon.Flags2=%d 未参与模拟（取值语义未确认）" % f.i("Flags2"))
-        if f.sr("Offset") != (0.0, 0.0):
+            em.note("TypePolygon.Flags=%d 未参与模拟（取值语义未确认）" % f.i("Flags"))
+        if f.pair("Offset") != (0.0, 0.0):
             em.note("TypePolygon.Offset 非 0，未参与模拟")
         for key in ("ColorRate", "Intensity", "AlphaRate", "EdgeBlendRange",
                     "ShadowMultiplier"):

@@ -22,7 +22,7 @@ bl_info = {
     "author": "Dimcirui",
     "version": (0, 1, 0),
     "blender": (4, 3, 0),
-    "location": "View3D > Sidebar > Wilds EFX / MHWilds UVS",
+    "location": "View3D > Sidebar > MHWilds EFX / MHWilds UVS",
     "description": "Import and export Monster Hunter Wilds EFX effect files and UVS texture atlases",
     "category": "Import-Export",
 }
