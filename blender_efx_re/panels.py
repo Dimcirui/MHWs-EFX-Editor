@@ -69,15 +69,13 @@ class EFX_RE_OT_field_info(bpy.types.Operator):
 def _field_label(entry: dict | None, key: str) -> str:
     """一个字段该显示的名字。
 
-    知识表目前只有中文标注（`label_zh`/`tooltip_zh`），英文那一侧**故意退回原始 JSON 键名**
-    （`RelationPos` 这种）——键名本来就是英文，而且是这个字段在 RE-Engine-Lib / 010 模板 /
-    社区讨论里的权威名字，比现编一个英文意译更有用。表里以后要是补了 `label_en`，这里自动优先用。
+    英文界面显示原始 JSON 键名：键名就是引擎的字段名。中文界面先看知识表条目的 `label_zh`
+    （按类型区分的少数例外），再查按引擎名翻译的译名表（`semantics.field_name_zh()`），
+    都没有（占位名）就显示键名。
     """
-    if entry is None:
-        return key
     if i18n.get_lang() == "EN":
-        return entry.get("label_en") or key
-    return entry.get("label_zh") or key
+        return (entry or {}).get("label_en") or key
+    return (entry or {}).get("label_zh") or semantics.field_name_zh(key) or key
 
 
 def _field_tooltip(entry: dict | None) -> str:

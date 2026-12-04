@@ -48,6 +48,7 @@ _FACTORY_JSON = Path(__file__).resolve().parent / "mhws_field_labels.json"
 _ATTR_DEFAULTS_JSON = Path(__file__).resolve().parent / "mhws_attribute_defaults.json"
 _INSTANCE_DEFAULTS_JSON = Path(__file__).resolve().parent / "mhws_attribute_instance_defaults.json"
 _BIT_NAMES_JSON = Path(__file__).resolve().parent / "mhws_bit_names.json"
+_FIELD_NAMES_ZH_JSON = Path(__file__).resolve().parent / "mhws_field_names_zh.json"
 
 
 def _user_json_path() -> Path:
@@ -209,11 +210,27 @@ def get_clip_bit_names(attr_type: str) -> Optional[list]:
     return _bit_names_table()["clipAttributes"].get(attr_type)
 
 
+_field_names_zh_cache: Optional[dict] = None
+
+
+def field_name_zh(field_key: str) -> Optional[str]:
+    """引擎字段名的中文译名，按名字查、不分 attribute 类型（同名字段含义相同）。
+
+    字段名就是引擎的名字，中文直接照它翻译，存在 `mhws_field_names_zh.json`。知识表条目里写了
+    `label_zh` 的字段以条目为准（`panels._field_label()`），用于少数同名但要按类型区分的情况。
+    占位名（`unkn1` 这类不是引擎名的）没有译名，返回 None。"""
+    global _field_names_zh_cache
+    if _field_names_zh_cache is None:
+        _field_names_zh_cache = _load_table(_FIELD_NAMES_ZH_JSON).get("names") or {}
+    return _field_names_zh_cache.get(field_key)
+
+
 def reload_tables() -> None:
     """清空缓存，下次查询时重新读盘。插件 register() 时调用一次，供未来"Reload semantics"
     operator 复用。"""
-    global _cache, _hash_cache, _attr_defaults_cache, _bit_names_cache
+    global _cache, _hash_cache, _attr_defaults_cache, _bit_names_cache, _field_names_zh_cache
     _cache = None
+    _field_names_zh_cache = None
     _hash_cache = None
     _attr_defaults_cache = None
     _bit_names_cache = None

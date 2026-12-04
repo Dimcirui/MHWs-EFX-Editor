@@ -38,8 +38,8 @@ from bpy.types import Operator
 
 from . import i18n, model
 
-# 槽位池上限。目前最多的是 UVSequence.Flags 的 6 段，留点余量。
-_MAX_SEGMENTS = 10
+# 槽位池上限。目前最多的是 DepthOperatorV2.Attribute 的 24 段，留点余量。
+_MAX_SEGMENTS = 32
 
 # 动态 EnumProperty 的 items 必须被 Python 侧持有：Blender 只存指向字符串的指针、不复制内容，
 # 回调返回的临时元组被回收后界面就是乱码（官方文档明写的坑）。按 (spec_json, 段序号) 缓存。
