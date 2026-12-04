@@ -169,9 +169,10 @@ class EFX_RE_OT_entry_preset_new(Operator):
         if not io_tree.has_current_field_schema(root_col):
             self.report({"ERROR"}, io_tree.FIELD_SCHEMA_STALE_MESSAGE)
             return {"CANCELLED"}
-        # 旧版插件存的预设是旧字段名：升级后连同版本号写回预设文件，下次不用再升级。
-        if preset.get("field_schema") != io_tree.FIELD_SCHEMA_VERSION:
-            io_tree.upgrade_payload_data(preset)
+        # 旧版插件存的预设是旧字段名：升级（或修好）后连同版本号写回预设文件，下次不用再升级。
+        before = json.dumps(preset, sort_keys=True)
+        io_tree.upgrade_payload_data(preset)
+        if json.dumps(preset, sort_keys=True) != before:
             _write_presets(load_presets())
         entries_collection, _ = io_tree.root_collections(root_col)
         siblings = io_tree.root_entries(root_col)

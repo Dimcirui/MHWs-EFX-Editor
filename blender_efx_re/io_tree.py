@@ -1336,17 +1336,20 @@ def has_current_field_schema(root_col: Collection | None) -> bool:
 
 def upgrade_exported_data(root_col: Collection | None, data) -> list[str]:
     """`data` 是从 `root_col` 这棵树导出的 dict。旧树就原地改成新名，返回丢弃的旧路径；
-    新树什么都不做。"""
+    新树只做 `legacy_fields.repair()`。"""
     from . import legacy_fields
     if has_current_field_schema(root_col):
+        legacy_fields.repair(data)
         return []
     return legacy_fields.migrate(data)
 
 
 def upgrade_payload_data(payload: dict) -> list[str]:
-    """剪贴板 / 预设里存的 `{"data": ..., "field_schema": ...}`：没有版本号的是旧名，原地升级。"""
+    """剪贴板 / 预设里存的 `{"data": ..., "field_schema": ...}`：没有版本号的是旧名，原地升级；
+    已是新版本号的只做 `legacy_fields.repair()`。"""
     from . import legacy_fields
     if payload.get("field_schema") == FIELD_SCHEMA_VERSION:
+        legacy_fields.repair(payload.get("data"))
         return []
     dropped = legacy_fields.migrate(payload.get("data"))
     payload["field_schema"] = FIELD_SCHEMA_VERSION

@@ -85,5 +85,26 @@ class PathTranslateTests(unittest.TestCase):
         self.assertEqual(dropped, [])
 
 
+class RepairTests(unittest.TestCase):
+    """0.4.0 草稿版升级过、已标成新版本号的数据。"""
+
+    def test_half_migrated_spawn_is_fixed(self):
+        attr = {"$type": _SPAWN, "UseSpawnFrameInt": 0, "re4_unkn0": 0, "re4_unkn1": 0,
+                "re4_unkn3": 0, "IgnoreParentExternParameters": True,
+                "RevivalNum": {"s": 3, "min": 2, "extra": 0},
+                "RevivalInterval": {"r": 10, "s": 5, "extra": 0}}
+        legacy_fields.repair(attr)
+        self.assertEqual(attr, {"$type": _SPAWN, "IgnoreParentExternParameters": True,
+                                "RevivalNum": {"min": 2, "extra": 3},
+                                "RevivalInterval": {"min": 10, "extra": 5}})
+
+    def test_clean_data_is_unchanged(self):
+        attr = {"$type": _SPAWN, "LoopNumDmc5": {"s": 1, "r": 2},
+                "RevivalNum": {"min": 2, "extra": 3}}
+        legacy_fields.repair(attr)
+        self.assertEqual(attr, {"$type": _SPAWN, "LoopNumDmc5": {"s": 1, "r": 2},
+                                "RevivalNum": {"min": 2, "extra": 3}})
+
+
 if __name__ == "__main__":
     unittest.main()

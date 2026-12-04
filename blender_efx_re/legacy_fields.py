@@ -213,6 +213,45 @@ def _migrate_ptbehavior(attr: dict) -> None:
             migrate_ptbehavior_variable(prop["variable"], prop.get("dataType"))
 
 
+# 0.4.0 草稿版按错的映射表升级过的数据（已标成新版本号）：这几处旧名当时没改过来，留在了
+# dict 里。它们都不是新结构的字段名，对新数据再跑一遍也不会误改。
+_REPAIRED = {
+    "ReeLib.Efx.Structs.Basic.EFXAttributeSpawn": (
+        "RevivalNum.s", "RevivalInterval.r", "RevivalInterval.s"),
+    **{f"ReeLib.Efx.Structs.Main.EFXAttribute{c}": (
+        "MaterialClip.mdfProperties[*].unkn1", "clipData.mdfProperties[*].unkn1")
+       for c in ("TypeBillboard3DMaterialClip", "TypeGpuMeshClip", "TypeMeshClip",
+                 "TypeRibbonLengthMaterialClip")},
+    "ReeLib.Efx.Structs.Pt.EFXAttributePtPathTranslate": tuple(
+        f"substruct2[*].unkn{i}" for i in range(1, 7)),
+}
+
+
+def repair(data) -> None:
+    """原地修好已经是新版本号、但当时没升级干净的数据：补上 `_REPAIRED` 里的改名，删掉映射表
+    里标为丢弃的旧字段。干净的新数据不受影响。"""
+    classes = _load()
+
+    def walk(node):
+        if isinstance(node, dict):
+            entry = classes.get(node.get("$type", ""))
+            if entry:
+                keep = _REPAIRED.get(node["$type"], ())
+                sub = {
+                    "fields": {k: v for k, v in entry.get("fields", {}).items() if k in keep},
+                    "floatToBits": [k for k in entry.get("floatToBits", ()) if k in keep],
+                    "dropped": entry.get("dropped", ()),
+                }
+                _migrate_attribute(node, sub, [])
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+
+    walk(data)
+
+
 def migrate(data) -> list[str]:
     """原地把旧字段名改成新字段名，返回被丢弃的旧路径（`类型名.路径`，去重排序）。"""
     classes = _load()
