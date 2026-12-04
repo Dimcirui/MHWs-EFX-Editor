@@ -5,7 +5,7 @@ type    = "add-on"
 
 name     = "MHWs EFX Editor"
 tagline  = "Import and export Monster Hunter Wilds EFX effect files"
-version  = "0.3.0"
+version  = "0.4.0"
 
 maintainer = "Dimcirui"
 
@@ -64,6 +64,8 @@ paths_exclude_pattern = [
     "tools/EfxBridge/*.cs",
     "tools/EfxBridge/*.csproj",
     "tools/EfxBridge/obj/",
+    # 本地语料回归门禁（dotnet 工具 + 基线），开发期用，不随插件分发。
+    "tools/EfxCorpusGate/",
     # 已退役的 vendor 补丁（0.4 起 vendor 是仓内副本，补丁都已在里面），最终用户用不上，
     # 只需要已经编译好、已经应用过这些补丁的 EfxBridge.dll。
     "tools/vendor-patches/",
